@@ -1,105 +1,631 @@
 <!DOCTYPE html>
 <html lang="es-ES">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guía Completa de FiscoIA España — Facturas AEAT, VeriFactu, Carpetas Q1–Q4 y Holded/Contasol</title>
-<meta name="description" content="Guía paso a paso para dominar FiscoIA España: acceso con Google, lotes de 50 facturas en EUR, QR VeriFactu, carpetas trimestrales Q1–Q4, Modelos 303/130/347 y exportación a AEAT, Holded, Quipu, Contasol y A3/Sage.">
-<link rel="canonical" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
-<link rel="alternate" hreflang="es-ES" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
-<link rel="icon" href="./favicon.ico">
-<link rel="manifest" href="./manifest.json">
-<style>
-  :root{--bg:#070C17;--surface:#111A2A;--surface2:#182338;--border:#23324A;--text:#EAF0F8;--dim:#94A3B8;--green:#10B981;--blue:#60A5FA}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:24px 16px 80px}
-  .wrap{max-width:900px;margin:0 auto}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:28px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:17px}
-  .brand img{width:28px;height:28px;border-radius:7px}
-  .btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;font-weight:700;font-size:13px;padding:9px 15px;border-radius:9px;text-decoration:none}
-  .btn-sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-  h1{font-size:clamp(26px,4vw,38px);line-height:1.18;margin-bottom:12px}
-  h2{font-size:21px;color:#34D399;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
-  h3{font-size:16px;color:#fff;margin:16px 0 6px}
-  p{color:var(--dim);margin-bottom:12px;font-size:14.5px}
-  ul,ol{margin:0 0 14px 20px;color:var(--dim);font-size:14.5px}
-  li{margin-bottom:6px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
-  code{background:var(--surface2);padding:2px 6px;border-radius:5px;color:#93C5FD;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+  <title>Guía Completa de FiscoIA España — Facturas AEAT, VeriFactu, Carpetas Q1–Q4 y Modelos 303/130</title>
+  <meta name="description" content="Manual práctico y roadmap en 5 días para dominar FiscoIA España: lotes de hasta 50 facturas en EUR, validación QR VeriFactu, carpetas trimestrales Q1–Q4, Modelos 303/130/347/349 y exportación a AEAT, Holded, Quipu, Contasol y A3/Sage.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
+  <link rel="alternate" hreflang="es-ES" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
+  <meta property="og:title" content="Guía Completa de FiscoIA España — Escritorio Fiscal con IA">
+  <meta property="og:description" content="Cierra el trimestre de tu gestoría en minutos: lotes PDF/foto, VeriFactu, Modelos 303/130/347 y exportación a Holded, Quipu, Contasol y A3/Sage.">
+  <meta property="og:image" content="https://labstudiopna.github.io/FiscoIA-ES/og-image.png">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon-180.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0A101C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FiscoIA ES">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1B3A6B;
+      --navy-dark: #102544;
+      --blue: #2563EB;
+      --green: #10B981;
+      --green-dark: #059669;
+      --teal: #0F766E;
+      --amber: #D97706;
+      --bg-page: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --text: #0F172A;
+      --mid: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg-page: #0A101C;
+      --surface: #111A2A;
+      --surface-2: #182338;
+      --text: #EAF0F8;
+      --mid: #A3B3C9;
+      --muted: #7C8EA8;
+      --border: #1F2C40;
+      --border-strong: #2E405C;
+      --shadow: none;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg-page); color: var(--text); line-height: 1.65; font-size: 15.5px; transition: background .2s, color .2s; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    [data-theme="dark"] a { color: #60A5FA; }
+    code { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2); border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; color: var(--teal); }
+    [data-theme="dark"] code { color: #34D399; }
+
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    [data-theme="dark"] .topbar { background: rgba(10,16,28,0.92); }
+    .topbar-inner { max-width: 1140px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none !important; }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    .brand em { font-style: normal; color: var(--green); }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 500; }
+    .top-links a { color: var(--mid); }
+    .top-links a:hover { color: var(--text); text-decoration: none; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: 9px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: transform .12s, background .15s, border-color .15s; text-decoration: none !important; white-space: nowrap; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--navy); color: #fff !important; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    [data-theme="dark"] .btn-primary { background: var(--green); color: #062118 !important; }
+    .btn-outline { background: var(--surface); color: var(--text) !important; border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--navy); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; cursor: pointer; font-size: 15px; color: var(--text); }
+
+    .hero { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1F4E8C 100%); color: #fff; padding: 56px 20px 48px; }
+    .hero-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+    .hero-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6EE7B7; margin-bottom: 12px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(30px, 4.6vw, 46px); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { font-size: clamp(15px, 1.8vw, 17.5px); color: rgba(255,255,255,0.88); max-width: 700px; margin: 0 auto 24px; }
+    .search-wrap { max-width: 560px; margin: 0 auto 22px; position: relative; }
+    .search-input { width: 100%; padding: 13px 18px 13px 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; font-family: var(--sans); font-size: 14.5px; outline: none; backdrop-filter: blur(6px); }
+    .search-input::placeholder { color: rgba(255,255,255,0.72); }
+    .search-input:focus { background: rgba(255,255,255,0.2); border-color: #6EE7B7; }
+    .search-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: .85; font-size: 16px; }
+    .hero-ctas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-hero-green { background: var(--green); color: #052016 !important; }
+    .btn-hero-green:hover { background: #34D399; }
+    .btn-hero-ghost { background: rgba(255,255,255,0.12); color: #fff !important; border-color: rgba(255,255,255,0.28); }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,0.2); }
+
+    .layout { max-width: 1140px; margin: 0 auto; padding: 36px 20px 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
+    .sidebar { position: sticky; top: 84px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .sidebar-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 10px; }
+    .toc-list { list-style: none; display: grid; gap: 4px; }
+    .toc-list a { display: block; padding: 7px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--mid); text-decoration: none; }
+    .toc-list a:hover { background: var(--surface-2); color: var(--text); }
+    .sidebar-progress { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--mid); }
+    .prog-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 8px 0 6px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy), var(--green)); transition: width .25s ease; }
+
+    .content section { margin-bottom: 52px; scroll-margin-top: 84px; }
+    .sec-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--green-dark); margin-bottom: 6px; display: block; }
+    [data-theme="dark"] .sec-eyebrow { color: #34D399; }
+    .content h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 31px); color: var(--text); margin-bottom: 12px; line-height: 1.22; }
+    .content h3 { font-size: 18px; font-weight: 700; color: var(--text); margin: 22px 0 8px; }
+    .lead-p { color: var(--mid); font-size: 15.5px; margin-bottom: 20px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .callout { padding: 15px 18px; border-radius: 10px; font-size: 14.5px; margin: 16px 0; border: 1px solid var(--border); background: var(--surface-2); }
+    .callout-green { border-left: 4px solid var(--green); }
+    .callout-navy { border-left: 4px solid var(--navy); }
+
+    .step-list { display: grid; gap: 14px; margin: 18px 0; }
+    .step-card { display: grid; grid-template-columns: 40px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .step-num { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+    [data-theme="dark"] .step-num { background: var(--green); color: #052016; }
+    .step-card h4 { font-size: 16px; margin-bottom: 5px; }
+    .step-card p { font-size: 14.5px; color: var(--mid); }
+
+    .roadmap-level { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .level-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .level-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(27,58,107,0.1); color: var(--navy); }
+    [data-theme="dark"] .level-badge { background: rgba(16,185,129,0.16); color: #34D399; }
+    .level-time { font-size: 12.5px; font-family: var(--mono); color: var(--muted); }
+    .task-list { list-style: none; display: grid; gap: 10px; }
+    .task-item label { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; font-size: 14.5px; color: var(--text); padding: 6px 8px; border-radius: 8px; transition: background .15s; }
+    .task-item label:hover { background: var(--surface-2); }
+    .task-item input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+    .task-item.done label span { text-decoration: line-through; color: var(--muted); }
+    .task-meta { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; text-decoration: none !important; }
+
+    .tab-guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .tab-pill { display: inline-block; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: var(--surface-2); color: var(--navy); margin-bottom: 8px; }
+    [data-theme="dark"] .tab-pill { color: #93C5FD; }
+    .tab-guide-card p { font-size: 14px; color: var(--mid); margin-top: 6px; }
+    .tab-guide-card ul { margin: 10px 0 0 18px; font-size: 13.8px; color: var(--mid); }
+    .tab-guide-card li { margin-bottom: 5px; }
+
+    .prompt-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .prompt-box { font-family: var(--mono); font-size: 12.8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); white-space: pre-wrap; line-height: 1.5; }
+
+    details.faq { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; }
+    details.faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq summary::after { content: '+'; font-size: 18px; color: var(--green); font-weight: 700; }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--mid); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mid); }
+    tr:last-child td { border-bottom: none; }
+
+    .hidden-search { display: none !important; }
+    #search-empty { text-align: center; padding: 36px 20px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--mid); margin-bottom: 24px; }
+
+    footer { border-top: 1px solid var(--border); padding: 34px 20px; text-align: center; color: var(--muted); font-size: 13.5px; background: var(--surface); }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .top-links { display: none; }
+    }
+    @media print {
+      .topbar, .sidebar, .hero-ctas, .search-wrap, .btn { display: none !important; }
+      .layout { display: block; padding: 0; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <a href="./index.html" class="brand"><img src="./icon-192.png" alt="FiscoIA España"> FiscoIA España</a>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a href="./index.html" class="btn btn-sec">← Inicio</a>
-      <a href="./agente-contador.html" class="btn">Abrir Escritorio Fiscal →</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./favicon.svg" alt="FiscoIA España">
+        Fisco<em>IA</em> <span style="font-family:var(--mono);font-size:12px;opacity:.75;">ES</span>
+      </a>
+      <nav class="top-links" aria-label="Navegación de la guía">
+        <a href="#roadmap">Roadmap 5 días</a>
+        <a href="#modulos">Los 7 módulos</a>
+        <a href="#prompts">Prompts AEAT</a>
+        <a href="#planes">Planes (€)</a>
+        <a href="#faq">Ayuda</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+        <button class="btn btn-outline btn-sm" onclick="descargarPDF()">📄 PDF</button>
+        <a href="./agente-contador.html" class="btn btn-primary btn-sm">Abrir Agente →</a>
+      </div>
     </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">🇪🇸 Manual Oficial · FiscoIA España (AEAT · VeriFactu)</span>
+      <h1>Guía Completa y Roadmap para Dominar FiscoIA España desde Cero</h1>
+      <p>Procesa lotes de hasta 50 facturas PDF o fotos en euros, verifica QR VeriFactu, organiza expedientes Q1–Q4 y exporta directo a Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage.</p>
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar en la guía (ej: VeriFactu, Modelo 303, 130, 347, Holded, RGPD, trimestral...)" oninput="filtrarGuia(this.value)" aria-label="Buscar en la guía">
+      </div>
+      <div class="hero-ctas">
+        <a href="./agente-contador.html" class="btn btn-hero-green">🚀 Abrir FiscoIA España (5 días gratis)</a>
+        <a href="#roadmap" class="btn btn-hero-ghost">🗺️ Empezar Roadmap de 5 días</a>
+        <a href="./index.html" class="btn btn-hero-ghost">← Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Contenido de la guía</div>
+      <ul class="toc-list">
+        <li><a href="#que-es">1. ¿Qué es FiscoIA España?</a></li>
+        <li><a href="#primer-acceso">2. Acceso en 10 segundos</a></li>
+        <li><a href="#roadmap">3. Roadmap en 5 días</a></li>
+        <li><a href="#modulos">4. Los 7 módulos</a></li>
+        <li><a href="#carpetas-pwa">5. Carpetas Q1–Q4 y PWA</a></li>
+        <li><a href="#prompts">6. Prompts listos AEAT</a></li>
+        <li><a href="#planes">7. Planes en EUR (€)</a></li>
+        <li><a href="#faq">8. ¿Qué hago si...?</a></li>
+        <li><a href="#glosario">9. Glosario fiscal ES</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--text);">
+          <span>Tu progreso</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <div id="prog-count">0 de 15 pasos completados</div>
+        <button class="btn btn-outline btn-sm" style="width:100%;margin-top:10px;" onclick="resetRoadmap()">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <main class="content" id="pdf-content">
+      <div id="search-empty" class="hidden-search">
+        No encontramos secciones para esa búsqueda. Prueba con palabras como <strong>VeriFactu</strong>, <strong>303</strong>, <strong>347</strong>, <strong>Holded</strong> o <strong>RGPD</strong>.
+      </div>
+
+      <section id="que-es" class="searchable-sec">
+        <span class="sec-eyebrow">Resumen ejecutivo</span>
+        <h2>¿Qué es FiscoIA España? (Explicado en 1 minuto)</h2>
+        <p class="lead-p">FiscoIA España es un escritorio fiscal con inteligencia artificial diseñado para gestorías, asesorías fiscales, autónomos y pymes en España. Automatiza la lectura masiva de facturas, la auditoría previa al cierre trimestral y la exportación contable sin necesidad de subir tu Certificado Digital FNMT.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>📄 Lotes de hasta 50 facturas</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Extrae NIF/CIF, base imponible, IVA (21/10/4%), IRPF (15/7%), Recargo de Equivalencia y valida QR VeriFactu.</p>
+          </div>
+          <div class="card">
+            <h3>⚖️ Auditoría AEAT al instante</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Detecta avisos del Modelo 347 (&gt; 3.005,06 €), operaciones intracomunitarias ROI (Mod. 349) y diferencias de IVA.</p>
+          </div>
+          <div class="card">
+            <h3>📊 Puentes en 1 clic</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Organiza expedientes por cliente y trimestre Q1–Q4 y exporta a Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage.</p>
+          </div>
+        </div>
+        <div class="callout callout-green">
+          <strong>RGPD cero-logs y cero API keys:</strong> tus facturas se procesan en memoria sin almacenamiento en servidores ni entrenamiento de modelos. No hace falta Certificado Digital FNMT ni cuentas API externas.
+        </div>
+      </section>
+
+      <section id="primer-acceso" class="searchable-sec">
+        <span class="sec-eyebrow">Arranque rápido</span>
+        <h2>Cómo entrar por primera vez (tarda 10 segundos)</h2>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Abre el escritorio fiscal</h4>
+              <p>Accede a <a href="./agente-contador.html">agente-contador.html</a> desde cualquier navegador moderno en ordenador, tablet o móvil.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Pulsa «Continuar con Google»</h4>
+              <p>Activas automáticamente <strong>5 días gratis (50 consultas IA)</strong> sin tarjeta y recibes tu clave personal (<code>FIA-XXXX-XXXX-XXXX-XXXX</code>).</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Prueba una factura española en 1 clic</h4>
+              <p>Sube un PDF/foto real o usa el botón de <strong>Factura española de ejemplo</strong> en el Chat Fiscal IA para comprobar extracción de NIF, IVA, IRPF y QR VeriFactu.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="searchable-sec">
+        <span class="sec-eyebrow">Plan paso a paso</span>
+        <h2>🗺️ Roadmap en 5 Días para Dominar FiscoIA España</h2>
+        <p class="lead-p">Marca cada paso completado; tu progreso se guarda localmente en este navegador.</p>
+
+        <div class="roadmap-level">
+          <div class="level-head">
+            <span class="level-badge">Día 1 · Primer contacto</span>
+            <span class="level-time">~15 minutos</span>
+          </div>
+          <h3 style="margin-top:0;">Acceso Google, primera consulta fiscal y primera factura</h3>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="es1-1"><span>Iniciar sesión con Google en <strong>agente-contador.html</strong> y verificar 5 días de prueba activos.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es1-2"><span>Subir tu primera factura PDF o foto en euros y validar base imponible, IVA 21/10/4% y retención IRPF.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es1-3"><span>Comprobar la lectura local del código QR VeriFactu (RD 1007/2023) si el comprobante lo incluye.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-level">
+          <div class="level-head">
+            <span class="level-badge">Día 2 · Cartera y Carpetas Q1–Q4</span>
+            <span class="level-time">~20 minutos</span>
+          </div>
+          <h3 style="margin-top:0;">Crea clientes y organiza expedientes trimestrales</h3>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="es2-1"><span>Dar de alta tus primeros clientes (NIF/CIF, régimen de IVA, IRPF y Recargo de Equivalencia).</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es2-2"><span>Seleccionar la carpeta activa del cliente y trimestre (Q1, Q2, Q3 o Q4) antes de procesar facturas.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es2-3"><span>Procesar un lote múltiple (hasta 50 facturas juntas) y revisar el cuadro de auditoría instantánea.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-level">
+          <div class="level-head">
+            <span class="level-badge">Día 3 · Conciliación y Puentes</span>
+            <span class="level-time">~20 minutos</span>
+          </div>
+          <h3 style="margin-top:0;">Exportación a Libro Registro AEAT y software de gestoría</h3>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="es3-1"><span>Revisar alertas automáticas del <strong>Modelo 347</strong> (terceros &gt; 3.005,06 €) y facturas rectificativas R1–R5.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es3-2"><span>Exportar el trimestre a CSV oficial de <strong>Libro Registro AEAT</strong> o Excel estructurado.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es3-3"><span>Probar los formatos puente para <strong>Holded, Quipu, Contasol o A3/Sage</strong>.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-level">
+          <div class="level-head">
+            <span class="level-badge">Día 4 · Modelos 303/130 y Calendario</span>
+            <span class="level-time">~15 minutos</span>
+          </div>
+          <h3 style="margin-top:0;">Cálculo previo de liquidaciones y divisas</h3>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="es4-1"><span>Simular el resumen previo de <strong>Modelo 303 (IVA)</strong> y <strong>Modelo 130 (IRPF)</strong> con IVA soportado y repercutido.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es4-2"><span>Revisar calendario fiscal AEAT, operaciones intracomunitarias ROI (Mod. 349) y tablas IGIC/IPSI/TicketBAI.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es4-3"><span>Convertir facturas en moneda extranjera (USD, GBP, CHF) a euros con tipo de cambio de referencia.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-level">
+          <div class="level-head">
+            <span class="level-badge">Día 5 · Multi-PC, PWA y Suscripción</span>
+            <span class="level-time">~10 minutos</span>
+          </div>
+          <h3 style="margin-top:0;">Respaldo JSON, App instalada y pase a Plan Pro</h3>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="es5-1"><span>Exportar tu respaldo JSON Multi-PC para sincronizar entre el despacho y casa bajo RGPD.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es5-2"><span>Instalar FiscoIA España como App (PWA) en el móvil u ordenador.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="es5-3"><span>Activar Plan Mensual Pro (49 €/mes) o Plan Trimestral AEAT (100 €/3 meses, ahorro de 47 €).</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="modulos" class="searchable-sec">
+        <span class="sec-eyebrow">Recorrido funcional</span>
+        <h2>Qué hace cada uno de los 7 módulos del escritorio fiscal</h2>
+        <div class="grid-2">
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 1 · Chat Fiscal IA</span>
+            <h3>Consulta viva y lectura de comprobantes</h3>
+            <p>Analiza facturas individuales PDF/foto, valida QR VeriFactu y resuelve dudas sobre LIVA, LIRPF, ISP y normativa AEAT.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 2 · Lote 50 Facturas</span>
+            <h3>Extracción masiva y auditoría</h3>
+            <p>Procesa hasta 50 comprobantes seguidos clasificando F1 completas, F2 simplificadas, R1–R5 rectificativas y ROI.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 3 · Modelos 303 &amp; 130</span>
+            <h3>IVA dinámico y pago fraccionado</h3>
+            <p>Consolida bases, cuotas soportadas/repercutidas, Recargo de Equivalencia y retenciones IRPF 15%/7%.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 4 · Control 347 &amp; 349</span>
+            <h3>Alertas de terceros e intracomunitarias</h3>
+            <p>Detecta automáticamente proveedores o clientes que superan 3.005,06 € anuales y operaciones intracomunitarias ROI.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 5 · Carpetas Q1–Q4</span>
+            <h3>Expedientes por cliente y trimestre</h3>
+            <p>Acumula facturas factura por factura y descarga el cierre trimestral completo en Excel, CSV AEAT o ZIP.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 6 · Puentes Contables</span>
+            <h3>Exportación a software de gestoría</h3>
+            <p>Formatos listos para importar en Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage en un clic.</p>
+          </div>
+          <div class="tab-guide-card">
+            <span class="tab-pill">Módulo 7 · Divisas, IGIC y Multi-PC</span>
+            <h3>Regímenes forales y respaldo RGPD</h3>
+            <p>Conversión a EUR (USD, GBP, CHF), referencias de IGIC Canarias, IPSI, TicketBAI y copia local JSON cifrable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="carpetas-pwa" class="searchable-sec">
+        <span class="sec-eyebrow">Flujo trimestral</span>
+        <h2>📁 Carpetas Q1–Q4, RGPD y App Instalable (PWA)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Privacidad RGPD sin Certificado FNMT</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">Tus expedientes viven en tu navegador local y jamás se guardan en los servidores del proxy IA. Tampoco necesitas subir tu Certificado Digital FNMT ni credenciales de la Sede Electrónica.</p>
+          </div>
+          <div class="card">
+            <h3>Instala FiscoIA España como App</h3>
+            <p style="font-size:14px;color:var(--mid);margin-top:6px;">En Android y PC pulsa el botón <strong>📲 Instalar App</strong>; en iPhone abre Safari → <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong>. Incluye bot de soporte fiscal 24/7 integrado.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompts" class="searchable-sec">
+        <span class="sec-eyebrow">Productividad inmediata</span>
+        <h2>📋 Prompts listos para copiar y pegar en el Chat Fiscal IA</h2>
+        <div class="grid-2">
+          <div class="prompt-card">
+            <h3 style="margin:0;">1. Auditoría completa de factura española</h3>
+            <div class="prompt-box" id="p1">Audita esta factura emitida en España: valida NIF/CIF, tipo de factura (F1/F2/R1), tipo de IVA (21/10/4%), retención IRPF aplicable, posible inversión del sujeto pasivo y si cumple requisitos VeriFactu.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p1', this)">📋 Copiar prompt</button>
+          </div>
+          <div class="prompt-card">
+            <h3 style="margin:0;">2. Explicar el resultado del 303 y 130 al cliente</h3>
+            <div class="prompt-box" id="p2">Redacta un mensaje claro y cercano para enviar por WhatsApp a un autónomo explicando su resultado trimestral del Modelo 303 (a ingresar 1.940 €) y Modelo 130, recordando la fecha límite de domiciliación bancaria.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p2', this)">📋 Copiar prompt</button>
+          </div>
+          <div class="prompt-card">
+            <h3 style="margin:0;">3. Factura intracomunitaria y ROI (Mod. 349)</h3>
+            <div class="prompt-box" id="p3">Un cliente autónomo dado de alta en el ROI recibió una factura de servicios SaaS desde Irlanda por 420 € sin IVA. Indícame cómo contabilizar la inversión del sujeto pasivo en el Modelo 303 y cómo declararla en el Modelo 349.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p3', this)">📋 Copiar prompt</button>
+          </div>
+          <div class="prompt-card">
+            <h3 style="margin:0;">4. Estudio autónomo vs. Sociedad Limitada</h3>
+            <div class="prompt-box" id="p4">Un arquitecto técnico en Estimación Directa estima un beneficio neto anual de 58.000 €. Compárame de forma orientativa carga fiscal IRPF vs. Impuesto sobre Sociedades (15% nueva creación / 23% pyme) y qué gastos estructurales evaluar antes de pasar a S.L.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p4', this)">📋 Copiar prompt</button>
+          </div>
+          <div class="prompt-card">
+            <h3 style="margin:0;">5. Revisión de Recargo de Equivalencia</h3>
+            <div class="prompt-box" id="p5">Revisa esta factura de proveedor mayorista para un comercio minorista en Recargo de Equivalencia: verifica que aplique el 5,2% sobre base al 21% y dime qué reclamar si el proveedor omitió el recargo.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p5', this)">📋 Copiar prompt</button>
+          </div>
+          <div class="prompt-card">
+            <h3 style="margin:0;">6. Reclamación de facturas pendientes al cliente</h3>
+            <div class="prompt-box" id="p6">Redacta un correo breve y amable para reclamar a un cliente las 3 facturas de gastos que faltan para cerrar el trimestre antes del día 15, indicando cómo puede enviarlas en PDF o foto nítida.</div>
+            <button class="btn btn-outline btn-sm" onclick="copiarPrompt('p6', this)">📋 Copiar prompt</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="planes" class="searchable-sec">
+        <span class="sec-eyebrow">Suscripción transparente</span>
+        <h2>Planes en Euros (€) y prueba gratuita sin tarjeta</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Plan</th><th>Precio</th><th>Incluye</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Prueba Gratuita</strong></td><td>0 € / 5 días</td><td>50 consultas IA, acceso a los 7 módulos, sin tarjeta ni API keys.</td></tr>
+              <tr><td><strong>Plan Mensual Pro</strong></td><td>49 € / mes</td><td>1.000 consultas IA mensuales, lotes de 50 facturas, VeriFactu, carpetas Q1–Q4 y todos los puentes contables.</td></tr>
+              <tr><td><strong>Plan Trimestral AEAT</strong></td><td>100 € / 3 meses</td><td>Solo 33,33 €/mes (ahorras 47 € frente al pago mensual). Cubre tu cierre trimestral completo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-navy">
+          <strong>Sin renovaciones sorpresa:</strong> si renuevas antes del vencimiento, los días nuevos se acumulan; si decides pausar, el acceso se detiene conservando intactos tus expedientes locales en tu ordenador.
+        </div>
+      </section>
+
+      <section id="faq" class="searchable-sec">
+        <span class="sec-eyebrow">Resolución rápida</span>
+        <h2>🛠️ ¿Qué hago si...? (Respuestas rápidas)</h2>
+        <details class="faq"><summary>¿Necesito subir mi Certificado Digital FNMT?</summary><p>No. FiscoIA España no solicita tu Certificado Digital ni accede a tu Sede Electrónica AEAT. Genera los libros y borradores listos para que tu gestoría revise y presente con total control.</p></details>
+        <details class="faq"><summary>¿Dónde se guardan las facturas de mis clientes bajo RGPD?</summary><p>Las facturas se procesan en memoria a través de un proxy privado con registros desactivados (cero-logs) y el resultado queda únicamente en el almacenamiento local de tu navegador.</p></details>
+        <details class="faq"><summary>¿Qué software de gestoría es compatible con los exportables?</summary><p>Puedes descargar CSV en formato Libro Registro AEAT, Excel detallado y archivos adaptados para importar en Holded, Quipu, Contasol y A3/Sage.</p></details>
+        <details class="faq"><summary>¿Puedo trabajar desde el despacho y desde casa (Multi-PC)?</summary><p>Sí. Con tu cuenta de Google accedes desde cualquier ordenador y puedes exportar/importar tu archivo de respaldo JSON en segundos.</p></details>
+        <details class="faq"><summary>¿Sustituye al asesor fiscal o gestor colegiado?</summary><p>No. FiscoIA España acelera la carga, validación y auditoría previa, pero toda declaración tributaria ante la AEAT debe ser revisada por el profesional responsable.</p></details>
+      </section>
+
+      <section id="glosario" class="searchable-sec">
+        <span class="sec-eyebrow">Vocabulario fiscal España</span>
+        <h2>📚 Glosario rápido para gestorías y autónomos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Término</th><th>Significado práctico dentro de FiscoIA España</th></tr></thead>
+            <tbody>
+              <tr><td><strong>VeriFactu (RD 1007/2023)</strong></td><td>Reglamento de sistemas informáticos de facturación con código QR verificable; FiscoIA España lee el QR localmente al subir la factura.</td></tr>
+              <tr><td><strong>Modelo 303 / 130</strong></td><td>Autoliquidación trimestral de IVA (303) y pago fraccionado de IRPF en Estimación Directa (130).</td></tr>
+              <tr><td><strong>Modelo 347 / 349</strong></td><td>Declaración anual de operaciones con terceros &gt; 3.005,06 € (347) y recapitulativa de operaciones intracomunitarias ROI (349).</td></tr>
+              <tr><td><strong>Recargo de Equivalencia</strong></td><td>Régimen especial de IVA obligatorio para comerciantes minoristas autónomos (5,2% / 1,4% / 0,5%).</td></tr>
+              <tr><td><strong>IGIC / IPSI / TicketBAI</strong></td><td>Impuestos indirectos y sistemas específicos de Canarias, Ceuta/Melilla y País Vasco contemplados en el escritorio.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="text-align:center;margin-top:28px;padding:30px">
+          <h3 style="margin-top:0;font-size:21px">¿Listo para cerrar tu primer lote trimestral en minutos?</h3>
+          <p style="color:var(--mid);margin:8px auto 18px;max-width:520px">Abre el escritorio con Google y completa el Día 1 del roadmap en menos de 15 minutos.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a href="./agente-contador.html" class="btn btn-primary">Abrir FiscoIA España →</a>
+            <a href="https://wa.me/5493435344597?text=Hola%2C%20necesito%20ayuda%20con%20FiscoIA%20Espa%C3%B1a" target="_blank" rel="noopener" class="btn btn-outline">💬 Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <h1>Guía Completa de FiscoIA España</h1>
-  <p>Todo lo que necesitas para exprimir el escritorio fiscal con IA para gestorías, asesorías, autónomos y pymes de España (AEAT · VeriFactu · Modelos 303, 130 y 347).</p>
+  <footer>
+    <div class="footer-links">
+      <a href="./index.html">Inicio</a>
+      <a href="./agente-contador.html">Abrir Agente</a>
+      <a href="./terminos.html">Términos y RGPD</a>
+      <a href="https://wa.me/5493435344597" target="_blank" rel="noopener">WhatsApp Soporte</a>
+    </div>
+    <p>© 2026 FiscoIA España · Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a></p>
+  </footer>
 
-  <h2>1. Acceso en 10 segundos (cero API keys)</h2>
-  <div class="card">
-    <ol>
-      <li>Abre <a href="./agente-contador.html" style="color:#34D399">agente-contador.html</a> y pulsa <strong>Continuar con Google</strong>.</li>
-      <li>El sistema activa automáticamente tus <strong>5 días gratuitos (50 consultas IA)</strong> sin pedir tarjeta de crédito y genera tu clave personal (<code>FIA-XXXX-XXXX-XXXX-XXXX</code>).</li>
-      <li>No necesitas contratar ni pegar ninguna API key de Anthropic ni subir tu Certificado Digital FNMT.</li>
-    </ol>
-  </div>
-
-  <h2>2. Los 7 módulos del escritorio fiscal</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>💬 Chat Fiscal IA</h3>
-      <p>Analiza facturas PDF o fotos, detecta QR VeriFactu en local y responde dudas sobre LIVA, LIRPF, VeriFactu y AEAT. Incluye botón de <strong>Factura española de ejemplo en 1 clic</strong>.</p>
-    </div>
-    <div class="card">
-      <h3>📦 Facturas y Lotes (50 PDFs)</h3>
-      <p>Arrastra hasta 50 facturas juntas (Recibidas o Emitidas), extrae NIF/CIF, Base, IVA (21/10/4%), IRPF (15/7%) y Recargo de Equivalencia, y exporta a <strong>AEAT, Holded, Quipu, Contasol o A3/Sage</strong>.</p>
-    </div>
-    <div class="card">
-      <h3>🔍 Cruce Libro AEAT / SII</h3>
-      <p>Sube el CSV/Excel de tu Libro Registro o programa contable para cruzarlo 1 a 1 contra el lote sin gastar cupo IA y detectar faltantes, diferencias de IVA y avisos del <strong>Modelo 347 (&gt; 3.005,06 €)</strong>.</p>
-    </div>
-    <div class="card">
-      <h3>📁 Carpetas Q1–Q4 y YYYY-MM</h3>
-      <p>Cada factura analizada se suma automáticamente a la carpeta trimestral y mensual del cliente. Descarga un Excel o un <strong>ZIP consolidado de toda la gestoría</strong> con todos los puentes contables.</p>
-    </div>
-    <div class="card">
-      <h3>📅 Calendario AEAT + Simulador</h3>
-      <p>Plazos oficiales de los Modelos 303, 130, 111, 115, 349, 390, 347, 100 y 200, más el simulador en tiempo real de <strong>Modelo 303 + Modelo 130 + Cuota RETA + Autónomo vs. S.L.</strong></p>
-    </div>
-    <div class="card">
-      <h3>💶 Divisas BCE y Tipos ES</h3>
-      <p>Conversor de facturas extranjeras a EUR y tabla interactiva de IVA (21/10/4/0%), IRPF (15/7/19%), Recargo de Equivalencia (5,2/1,4/0,5%) y regímenes territoriales (Canarias IGIC, IPSI, TicketBAI, Navarra).</p>
-    </div>
-  </div>
-
-  <h2>3. Privacidad RGPD y trabajo Multi-PC</h2>
-  <div class="card">
-    <ul>
-      <li><strong>Proxy privado cero-logs:</strong> tus facturas viajan cifradas por HTTPS hacia Claude Haiku 4.5 con el guardado de ejecuciones desactivado.</li>
-      <li><strong>Datos en tu ordenador:</strong> clientes, análisis y carpetas Q1–Q4 viven localmente en tu navegador. Desde la pestaña <strong>Clientes</strong> puedes pulsar <em>Exportar Gestoría (.json)</em> para mover todo a otro PC en segundos.</li>
-      <li><strong>App instalable (PWA):</strong> instala FiscoIA España en Android, iPhone o escritorio desde el botón 📲 del asistente inferior.</li>
-    </ul>
-  </div>
-
-  <h2>4. Planes en Euros (49 €/mes o 100 € / trimestre)</h2>
-  <div class="card">
-    <p>Al terminar la prueba gratuita de <strong>5 días (50 consultas sin tarjeta)</strong> puedes elegir el plan que mejor encaje con tu despacho:</p>
-    <ul>
-      <li><strong>Plan Mensual:</strong> <strong>49 €/mes</strong> (1.000 consultas IA/mes, motor Anthropic incluido, sin permanencia).</li>
-      <li><strong>Plan Trimestral AEAT (3 meses · Recomendado):</strong> <strong>100 € por trimestre</strong> (<strong>33,33 €/mes · ahorras 47 €</strong>), pensado para cubrir todo tu cierre trimestral de Modelos 303 y 130 con 1.000 consultas IA mensuales.</li>
-    </ul>
-    <p style="margin-bottom:0">Pago en euros con tarjeta europea/Apple Pay/SEPA y factura europea válida mediante Merchant of Record (Lemon Squeezy / Stripe). ¿Necesitas ayuda? Escríbenos por <a href="https://wa.me/5493435344597" target="_blank" rel="noopener" style="color:#34D399">WhatsApp</a> o a <a href="mailto:labstudio.pna@gmail.com" style="color:#34D399">labstudio.pna@gmail.com</a>.</p>
-  </div>
-</div>
-<script src="./bot-widget.js" defer></script>
-<script src="./tracker.js" defer></script>
+  <script>
+    const ROADMAP_KEY = 'fiscoia_es_roadmap_v1';
+    function applyTheme(theme) {
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('fiscoia_es_theme', next);
+      applyTheme(next);
+    }
+    function updateRoadmapProgress() {
+      const boxes = Array.from(document.querySelectorAll('input[data-task]'));
+      const saved = {};
+      let done = 0;
+      boxes.forEach((cb) => {
+        const li = cb.closest('.task-item');
+        if (cb.checked) { done++; saved[cb.dataset.task] = true; if (li) li.classList.add('done'); }
+        else if (li) li.classList.remove('done');
+      });
+      try { localStorage.setItem(ROADMAP_KEY, JSON.stringify(saved)); } catch (_) {}
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      const pctEl = document.getElementById('prog-pct');
+      const fillEl = document.getElementById('prog-fill');
+      const cntEl = document.getElementById('prog-count');
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (cntEl) cntEl.textContent = `${done} de ${boxes.length} pasos completados`;
+    }
+    function initRoadmap() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(ROADMAP_KEY) || '{}'); } catch (_) {}
+      document.querySelectorAll('input[data-task]').forEach((cb) => {
+        if (saved[cb.dataset.task]) cb.checked = true;
+        cb.addEventListener('change', updateRoadmapProgress);
+      });
+      updateRoadmapProgress();
+    }
+    function resetRoadmap() {
+      if (!confirm('¿Reiniciar todas las casillas de tu roadmap de aprendizaje?')) return;
+      document.querySelectorAll('input[data-task]').forEach((cb) => { cb.checked = false; });
+      updateRoadmapProgress();
+    }
+    async function copiarPrompt(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = btn.textContent;
+      try { await navigator.clipboard.writeText(el.textContent.trim()); btn.textContent = '✅ ¡Copiado! Pégalo en el Chat IA'; }
+      catch (_) {
+        const ta = document.createElement('textarea'); ta.value = el.textContent.trim();
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        btn.textContent = '✅ ¡Copiado!';
+      }
+      setTimeout(() => { btn.textContent = prev; }, 2200);
+    }
+    function filtrarGuia(q) {
+      const term = (q || '').trim().toLowerCase();
+      const secs = document.querySelectorAll('.searchable-sec');
+      let visibles = 0;
+      secs.forEach((sec) => {
+        const match = !term || sec.textContent.toLowerCase().includes(term);
+        sec.classList.toggle('hidden-search', !match);
+        if (match) visibles++;
+      });
+      const empty = document.getElementById('search-empty');
+      if (empty) empty.classList.toggle('hidden-search', visibles > 0);
+    }
+    function descargarPDF() {
+      if (typeof html2pdf === 'undefined') { window.print(); return; }
+      html2pdf().set({
+        margin: 10, filename: 'FiscoIA-Espana-Guia-Completa-y-Roadmap.pdf',
+        image: { type: 'jpeg', quality: 0.96 }, html2canvas: { scale: 2 },
+        jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+      }).from(document.getElementById('pdf-content')).save();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(localStorage.getItem('fiscoia_es_theme') || 'light');
+      initRoadmap();
+    });
+  </script>
+  <script src="./tracker.js" defer></script>
+  <script src="./bot-widget.js" defer></script>
 </body>
 </html>
