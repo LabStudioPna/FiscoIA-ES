@@ -793,8 +793,8 @@ table.compare td strong{color:#34D399}
    PRICING CARDS
    ========================================================================== */
 .pgrid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;
-  max-width:940px;margin:0 auto;align-items:stretch;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  max-width:1120px;margin:0 auto;align-items:stretch;
 }
 .plan{
   background:rgba(15,23,40,.84);border:1px solid rgba(148,163,184,.16);

@@ -16,7 +16,8 @@
 
 ## Precios y Prueba Gratis (EUR)
 - **Prueba gratuita:** 5 días naturales (hasta 50 consultas IA), sin tarjeta de crédito y sin necesidad de API key propia. Acceso en 10 segundos con Google Sign-In.
-- **Plan Gestoría & Autónomo Pro:** 49 €/mes abonados en euros mediante Lemon Squeezy (Merchant of Record con factura europea válida). Incluye 1.000 consultas IA mensuales con motor Anthropic incluido y sin permanencia.
+- **Plan Mensual Pro:** 49 €/mes (1.000 consultas IA/mes con motor Anthropic incluido, sin permanencia).
+- **Plan Trimestral AEAT (3 meses — Recomendado):** 120 € por trimestre (equivale a 40 €/mes, ahorro de 27 € frente al pago mensual). Ideal para cubrir el ciclo trimestral de los Modelos 303 y 130. Factura europea válida vía Lemon Squeezy (Merchant of Record).
 
 ## Enlaces Oficiales
 - Sitio web: https://labstudiopna.github.io/FiscoIA-ES/

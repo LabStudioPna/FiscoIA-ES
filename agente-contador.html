@@ -77,9 +77,12 @@
     <div id="paywall-box" style="display:none;margin:16px 0;padding:18px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.5);border-radius:12px;text-align:center;">
       <div id="paywall-icon" style="font-size:32px;margin-bottom:8px;">⏰</div>
       <div id="paywall-titulo" style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Tu prueba gratuita ha finalizado</div>
-      <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">Activa el Plan Gestoría &amp; Autónomo Pro para seguir analizando hasta 1.000 facturas/mes con IA incluida.</div>
-      <button type="button" id="eur-pay-link" onclick="return window.iniciarPagoEUR(event, this)" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:10px;">💶 Activar Plan Pro — 49 €/mes (Tarjeta / SEPA · Sin permanencia)</button>
-      <div style="font-size:11.5px;color:var(--text-dim);">Pago seguro en euros con factura europea automática (Merchant of Record) · Si no renuevas, se pausa el día 31.</div>
+      <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px;color:var(--text-dim);margin-bottom:14px;">Elige tu plan en euros para seguir analizando hasta 1.000 facturas/mes con IA incluida.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button type="button" id="eur-pay-trimestral" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_120')" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:10px;padding:11px 10px;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3;">⭐ Trimestral (3 meses)<br><span style="font-size:15px;">120 €</span> <small style="font-weight:700;">(40 €/mes · -27 €)</small></button>
+        <button type="button" id="eur-pay-link" onclick="return window.iniciarPagoEUR(event, this, 'mensual_49')" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--green);border-radius:10px;padding:11px 10px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3;">Plan Mensual<br><span style="font-size:15px;">49 €/mes</span> <small style="color:var(--text-dim);">sin permanencia</small></button>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-dim);">Pago seguro en EUR (Tarjeta / SEPA) con factura europea automática (Lemon Squeezy / Stripe).</div>
     </div>
 
     <div id="clave-section">
@@ -90,7 +93,7 @@
       </div>
       <div class="key-hint">
         <strong>Cero API keys:</strong> nunca necesitas contratar API de Anthropic aparte.<br>
-        5 días gratis (50 consultas IA) sin tarjeta · Plan Pro 49 €/mes (1.000 consultas IA/mes).
+        5 días gratis (50 consultas) · Mensual 49 €/mes · <strong>Trimestral 120 € (3 meses · ahorra 27 €)</strong>.
       </div>
 
       <div class="key-error" id="key-error">⚠️ Comprueba haber iniciado sesión con Google y que tu clave personal (<code>FIA-XXXX-...</code>) corresponda a tu correo.</div>
@@ -123,7 +126,7 @@
     <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA ES</span>
     </div>
-    <button type="button" id="btn-header-pagar-eur" onclick="return window.iniciarPagoEUR(event, this)" title="Contratar o renovar Plan Pro España (49 €/mes)" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--sans);box-shadow:0 4px 12px rgba(16,185,129,0.28);">💶 Plan Pro · 49 €/mes</button>
+    <button type="button" id="btn-header-pagar-eur" onclick="abrirModalPlanesEUR()" title="Ver planes en EUR: 49 €/mes o 120 € / 3 meses" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--sans);box-shadow:0 4px 12px rgba(16,185,129,0.28);">💶 Planes · 49€/m · 120€/3m</button>
   </div>
 </header>
 
@@ -155,7 +158,7 @@
 <div id="upsell-80-banner" style="display:none;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.45);padding:9px 20px;font-size:13px;color:var(--text);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
   <span id="upsell-80-text">⚡ Ya has utilizado más del 80% de tus consultas IA de este período.</span>
   <div style="display:flex;gap:8px;align-items:center;">
-    <button type="button" onclick="return window.iniciarPagoEUR(event, this)" style="background:#F59E0B;color:#1F2937;border:none;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Activar / Ampliar Plan Pro →</button>
+    <button type="button" onclick="abrirModalPlanesEUR()" style="background:#F59E0B;color:#1F2937;border:none;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Ver planes (49 €/m · 120 €/3m) →</button>
     <button type="button" onclick="document.getElementById('upsell-80-banner').style.display='none'" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:15px;">✕</button>
   </div>
 </div>
@@ -2170,16 +2173,63 @@ async function importarGestoriaCompleta(e) {
   }
 }
 
-// === COBRO EN EUROS (LEMON SQUEEZY / STRIPE VIA N8N) ===
-window.iniciarPagoEUR = async function (ev, triggerBtn) {
+// === COBRO EN EUROS (LEMON SQUEEZY / STRIPE VIA N8N · 49 €/MES O 120 € / 3 MESES) ===
+window.abrirModalPlanesEUR = function () {
+  let m = document.getElementById('modal-planes-eur');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'modal-planes-eur';
+    m.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(4,8,16,.76);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    m.innerHTML = `
+      <div style="background:var(--surface);border:1.5px solid var(--green);border-radius:18px;max-width:560px;width:100%;padding:24px;color:var(--text);box-shadow:0 24px 64px rgba(0,0,0,.55);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase;">FiscoIA España · Planes en EUR</div>
+            <h3 style="margin:4px 0 0;font-size:20px;">Elige tu plan (sin permanencia)</h3>
+          </div>
+          <button type="button" onclick="document.getElementById('modal-planes-eur').style.display='none'" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:15px;">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+          <div style="background:rgba(16,185,129,.1);border:1.5px solid var(--green);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <span style="background:#10B981;color:#03150E;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;">⭐ RECOMENDADO · AHORRA 27 €</span>
+              <div style="font-size:15px;font-weight:800;margin-top:8px;">Plan Trimestral AEAT</div>
+              <div style="font-size:28px;font-weight:800;color:var(--green);margin:4px 0;">120 € <span style="font-size:13px;font-weight:500;color:var(--text-dim);">/ 3 meses</span></div>
+              <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">Equivale a <strong>40 €/mes</strong> · Cubre todo tu trimestre fiscal (Modelos 303 y 130) · 1.000 consultas IA/mes.</div>
+            </div>
+            <button type="button" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_120')" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:9px;padding:11px;font-weight:800;font-size:13px;cursor:pointer;">Activar Trimestral (120 €) →</button>
+          </div>
+          <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <span style="background:var(--surface);border:1px solid var(--border);color:var(--text-dim);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;">FLEXIBLE MES A MES</span>
+              <div style="font-size:15px;font-weight:800;margin-top:8px;">Plan Mensual Pro</div>
+              <div style="font-size:28px;font-weight:800;color:var(--text);margin:4px 0;">49 € <span style="font-size:13px;font-weight:500;color:var(--text-dim);">/ mes</span></div>
+              <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">30 días de acceso · 1.000 consultas IA/mes con motor Claude Haiku 4.5 incluido.</div>
+            </div>
+            <button type="button" onclick="return window.iniciarPagoEUR(event, this, 'mensual_49')" style="width:100%;background:var(--surface);color:var(--text);border:1.5px solid var(--green);border-radius:9px;padding:11px;font-weight:700;font-size:13px;cursor:pointer;">Activar Mensual (49 €) →</button>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-dim);margin-top:12px;text-align:center;">🔒 Pago en EUR con tarjeta europea / Apple Pay / SEPA y factura deducible (Lemon Squeezy / Stripe).</div>
+      </div>`;
+    m.addEventListener('click', (e) => { if (e.target === m) m.style.display = 'none'; });
+    document.body.appendChild(m);
+  }
+  m.style.display = 'flex';
+};
+
+window.iniciarPagoEUR = async function (ev, triggerBtn, planTipo = 'trimestral_120') {
   if (ev && ev.preventDefault) ev.preventDefault();
-  const btn = triggerBtn || document.getElementById('eur-pay-link') || document.getElementById('btn-header-pagar-eur');
+  const btn = triggerBtn || document.getElementById('eur-pay-trimestral') || document.getElementById('eur-pay-link');
   const origHtml = btn ? btn.innerHTML : '';
   const sesion = obtenerSesionFiscoIA();
   const email = (sesion && sesion.email ? String(sesion.email).trim().toLowerCase() : '');
   const nombre = (sesion && sesion.nombre ? String(sesion.nombre).trim() : 'Gestoría España');
+  const esTrimestral = planTipo === 'trimestral_120';
+  const etiquetaPlan = esTrimestral ? 'Plan Trimestral (120 € / 3 meses)' : 'Plan Mensual (49 €/mes)';
   if (!email) {
     alert('Primero inicia sesión con Google para vincular tu suscripción en euros a tu cuenta.');
+    const m = document.getElementById('modal-planes-eur');
+    if (m) m.style.display = 'none';
     changeKey();
     return false;
   }
@@ -2188,21 +2238,21 @@ window.iniciarPagoEUR = async function (ev, triggerBtn) {
     const resp = await fetch(FISCOIA_ES_CHECKOUT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, nombre, moneda: 'EUR', plan: 'pro_es_49' })
+      body: JSON.stringify({ email, nombre, moneda: 'EUR', plan: planTipo })
     });
     const data = await resp.json().catch(() => ({}));
     if (resp.ok && data && data.ok && data.checkout_url) {
-      if (btn) btn.textContent = '✓ Abriendo pasarela EUR (49 €/mes)...';
+      if (btn) btn.textContent = `✓ Abriendo ${etiquetaPlan}...`;
       window.open(data.checkout_url, '_blank', 'noopener');
       return false;
     }
     const msg = (data && data.error) || 'Pasarela automática en EUR lista para activar checkout.';
-    if (confirm(msg + '\n\n¿Quieres abrir soporte directo por WhatsApp para recibir tu enlace de pago en EUR (Lemon Squeezy / Stripe) y factura europea al instante?')) {
-      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar FiscoIA España Plan Pro (49 EUR/mes) para mi cuenta ' + email), '_blank', 'noopener');
+    if (confirm(msg + `\n\n¿Quieres abrir soporte directo por WhatsApp para recibir tu enlace de pago del ${etiquetaPlan} y factura europea al instante?`)) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent(`Hola! Quiero activar FiscoIA España — ${etiquetaPlan} para mi cuenta ${email}`), '_blank', 'noopener');
     }
   } catch (_) {
-    if (confirm('No pudimos conectar con la pasarela en este instante.\n\n¿Quieres abrir WhatsApp para recibir tu enlace de pago en EUR al momento?')) {
-      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar FiscoIA España (49 EUR/mes) para ' + email), '_blank', 'noopener');
+    if (confirm(`No pudimos conectar con la pasarela en este instante.\n\n¿Quieres abrir WhatsApp para recibir tu enlace del ${etiquetaPlan} al momento?`)) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent(`Hola! Quiero activar FiscoIA España — ${etiquetaPlan} para ${email}`), '_blank', 'noopener');
     }
   } finally {
     if (btn) setTimeout(() => { btn.style.pointerEvents = ''; btn.style.opacity = ''; btn.innerHTML = origHtml; }, 1200);
@@ -2232,7 +2282,7 @@ window.iniciarPagoEUR = async function (ev, triggerBtn) {
     const estado = params.get('pago');
     if (estado === 'aprobado') {
       setTimeout(() => {
-        alert('✅ ¡Pago en euros confirmado! Tus 30 días y 1.000 consultas IA en FiscoIA España ya están activos.');
+        alert('✅ ¡Pago en euros confirmado! Tu plan (mensual o trimestral) y tus 1.000 consultas IA/mes en FiscoIA España ya están activos.');
         if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
         revalidarUsuario();
       }, 600);

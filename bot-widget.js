@@ -284,8 +284,8 @@
     if (s.includes('app') || s.includes('instala') || s.includes('móvil') || s.includes('movil')) {
       return 'Puedes instalar FiscoIA España como App PWA gratis en 10 segundos:\n• Android (Chrome): pulsa "📲 Instalar como App" abajo o menú ⋮ → Instalar aplicación.\n• iPhone (Safari): pulsa Compartir → "Añadir a pantalla de inicio".';
     }
-    if (s.includes('cuesta') || s.includes('precio') || s.includes('euro') || s.includes('pag')) {
-      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA), sin tarjeta ni API key propia.\n• Plan Gestoría & Autónomo Pro: 49 €/mes en euros con tarjeta europea (Lemon Squeezy Merchant of Record con factura válida). Incluye 1.000 consultas IA/mes y API Anthropic incluida, sin permanencia.';
+    if (s.includes('cuesta') || s.includes('precio') || s.includes('euro') || s.includes('pag') || s.includes('trimestr')) {
+      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA, sin tarjeta ni API key).\n• Plan Mensual: 49 €/mes (1.000 consultas IA/mes).\n• Plan Trimestral (Recomendado): 120 € por 3 meses (40 €/mes · ahorras 27 € y cubre todo tu trimestre fiscal AEAT).\nPago en euros con tarjeta/SEPA y factura europea válida, sin permanencia.';
     }
     if (s.includes('holded') || s.includes('quipu') || s.includes('contasol') || s.includes('sage') || s.includes('a3')) {
       return 'Sí, FiscoIA España se integra como acelerador previo: procesas lotes de hasta 50 facturas y exportas directo a Excel (.xlsx), Libro Registro AEAT (.csv), Holded, Quipu, Contasol y A3/Sage.';
