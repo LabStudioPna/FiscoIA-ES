@@ -125,7 +125,7 @@
     #fia-bot-panel{
       position:fixed;right:20px;bottom:80px;z-index:10060;
       width:376px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100dvh - 110px);
-      background:rgba(10,16,29,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+      background:rgba(10,16,29,.97);
       border:1px solid rgba(52,211,153,.32);border-radius:20px;
       box-shadow:0 28px 70px rgba(0,0,0,.68);
       display:flex;flex-direction:column;overflow:hidden;
@@ -169,7 +169,7 @@
     .fia-bot-foot a,.fia-bot-foot button{color:#34D399;text-decoration:none;font-weight:600;background:none;border:none;cursor:pointer;font-size:11px}
     #fia-pwa-modal{position:fixed;inset:0;z-index:10080;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
     #fia-pwa-modal.open{opacity:1;visibility:visible}
-    .fia-modal-backdrop{position:absolute;inset:0;background:rgba(4,8,16,.76);backdrop-filter:blur(8px)}
+    .fia-modal-backdrop{position:absolute;inset:0;background:rgba(4,8,16,.76);}
     .fia-modal-card{position:relative;z-index:1;width:100%;max-width:440px;background:#0E1728;border:1px solid rgba(52,211,153,.35);border-radius:20px;padding:22px;color:#EAF0F8;font-family:Inter,system-ui,sans-serif;box-shadow:0 28px 70px rgba(0,0,0,.65)}
     .fia-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
     .fia-modal-kicker{display:block;font-size:10.5px;font-weight:700;color:#34D399;letter-spacing:.1em;margin-bottom:4px}
@@ -285,7 +285,7 @@
       return 'Puedes instalar FiscoIA España como App PWA gratis en 10 segundos:\n• Android (Chrome): pulsa "📲 Instalar como App" abajo o menú ⋮ → Instalar aplicación.\n• iPhone (Safari): pulsa Compartir → "Añadir a pantalla de inicio".';
     }
     if (s.includes('cuesta') || s.includes('precio') || s.includes('euro') || s.includes('pag') || s.includes('trimestr')) {
-      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA, sin tarjeta ni API key).\n• Plan Mensual: 49 €/mes (1.000 consultas IA/mes).\n• Plan Trimestral (Recomendado): 120 € por 3 meses (40 €/mes · ahorras 27 € y cubre todo tu trimestre fiscal AEAT).\nPago en euros con tarjeta/SEPA y factura europea válida, sin permanencia.';
+      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA, sin tarjeta ni API key).\n• Plan Mensual: 49 €/mes (1.000 consultas IA/mes).\n• Plan Trimestral (Recomendado): 100 € por 3 meses (33,33 €/mes · ahorras 47 € y cubre todo tu trimestre fiscal AEAT).\nPago en euros con tarjeta/SEPA y factura europea válida, sin permanencia.';
     }
     if (s.includes('holded') || s.includes('quipu') || s.includes('contasol') || s.includes('sage') || s.includes('a3')) {
       return 'Sí, FiscoIA España se integra como acelerador previo: procesas lotes de hasta 50 facturas y exportas directo a Excel (.xlsx), Libro Registro AEAT (.csv), Holded, Quipu, Contasol y A3/Sage.';

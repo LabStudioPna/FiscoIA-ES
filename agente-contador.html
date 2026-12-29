@@ -31,13 +31,13 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./agente.css">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
 </head>
 <body>
 <script>
@@ -79,7 +79,7 @@
       <div id="paywall-titulo" style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Tu prueba gratuita ha finalizado</div>
       <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px;color:var(--text-dim);margin-bottom:14px;">Elige tu plan en euros para seguir analizando hasta 1.000 facturas/mes con IA incluida.</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-        <button type="button" id="eur-pay-trimestral" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_120')" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:10px;padding:11px 10px;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3;">⭐ Trimestral (3 meses)<br><span style="font-size:15px;">120 €</span> <small style="font-weight:700;">(40 €/mes · -27 €)</small></button>
+        <button type="button" id="eur-pay-trimestral" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_100')" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:10px;padding:11px 10px;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3;">⭐ Trimestral (3 meses)<br><span style="font-size:15px;">100 €</span> <small style="font-weight:700;">(~33 €/mes · -47 €)</small></button>
         <button type="button" id="eur-pay-link" onclick="return window.iniciarPagoEUR(event, this, 'mensual_49')" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--green);border-radius:10px;padding:11px 10px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3;">Plan Mensual<br><span style="font-size:15px;">49 €/mes</span> <small style="color:var(--text-dim);">sin permanencia</small></button>
       </div>
       <div style="font-size:11.5px;color:var(--text-dim);">Pago seguro en EUR (Tarjeta / SEPA) con factura europea automática (Lemon Squeezy / Stripe).</div>
@@ -93,7 +93,7 @@
       </div>
       <div class="key-hint">
         <strong>Cero API keys:</strong> nunca necesitas contratar API de Anthropic aparte.<br>
-        5 días gratis (50 consultas) · Mensual 49 €/mes · <strong>Trimestral 120 € (3 meses · ahorra 27 €)</strong>.
+        5 días gratis (50 consultas) · Mensual 49 €/mes · <strong>Trimestral 100 € (3 meses · ahorra 47 €)</strong>.
       </div>
 
       <div class="key-error" id="key-error">⚠️ Comprueba haber iniciado sesión con Google y que tu clave personal (<code>FIA-XXXX-...</code>) corresponda a tu correo.</div>
@@ -126,7 +126,7 @@
     <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA ES</span>
     </div>
-    <button type="button" id="btn-header-pagar-eur" onclick="abrirModalPlanesEUR()" title="Ver planes en EUR: 49 €/mes o 120 € / 3 meses" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--sans);box-shadow:0 4px 12px rgba(16,185,129,0.28);">💶 Planes · 49€/m · 120€/3m</button>
+    <button type="button" id="btn-header-pagar-eur" onclick="abrirModalPlanesEUR()" title="Ver planes en EUR: 49 €/mes o 100 € / 3 meses" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--sans);box-shadow:0 4px 12px rgba(16,185,129,0.28);">💶 Planes · 49€/m · 100€/3m</button>
   </div>
 </header>
 
@@ -158,7 +158,7 @@
 <div id="upsell-80-banner" style="display:none;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.45);padding:9px 20px;font-size:13px;color:var(--text);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
   <span id="upsell-80-text">⚡ Ya has utilizado más del 80% de tus consultas IA de este período.</span>
   <div style="display:flex;gap:8px;align-items:center;">
-    <button type="button" onclick="abrirModalPlanesEUR()" style="background:#F59E0B;color:#1F2937;border:none;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Ver planes (49 €/m · 120 €/3m) →</button>
+    <button type="button" onclick="abrirModalPlanesEUR()" style="background:#F59E0B;color:#1F2937;border:none;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Ver planes (49 €/m · 100 €/3m) →</button>
     <button type="button" onclick="document.getElementById('upsell-80-banner').style.display='none'" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:15px;">✕</button>
   </div>
 </div>
@@ -811,41 +811,80 @@ function aplicarHabilitacion(datos) {
   }
 }
 
+let _gsiRetries = 0;
+
 async function manejarLoginGoogle(response) {
-  const credential = response && response.credential;
-  if (!credential) return;
+  const idToken = response && response.credential;
+  if (!idToken) return;
   clearError();
   const trialEl = document.getElementById('google-trial-banner');
-  if (trialEl) { trialEl.textContent = '⏳ Verificando tu cuenta con Google...'; trialEl.style.display = 'block'; }
+  if (trialEl) {
+    trialEl.style.color = 'var(--green)';
+    trialEl.textContent = '⏳ Verificando tu cuenta con Google...';
+    trialEl.style.display = 'block';
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 16000);
   try {
     const res = await fetch(FISCOIA_ES_AUTH_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ credential, product: 'FiscoIA-ES' })
+      body: JSON.stringify({ idToken, credential: idToken, product: 'FiscoIA-ES' }),
+      signal: ctrl.signal
     });
-    const data = await res.json();
+    clearTimeout(timer);
+    const data = await res.json().catch(() => ({}));
     if (!res.ok || data.ok === false || !data.email) {
-      mostrarErrorClave(data.error || data.mensaje || 'No se pudo validar tu sesión de Google.');
+      if (trialEl) { trialEl.style.display = 'none'; trialEl.textContent = ''; }
+      mostrarErrorClave(data.error || data.mensaje || 'No se pudo validar tu cuenta de Google. Inténtalo de nuevo.');
       return;
     }
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(data));
-    if (data.codigoAcceso) {
-      USER_API_KEY = data.codigoAcceso;
-      localStorage.setItem(CODE_STORAGE_KEY, data.codigoAcceso);
+    const userObj = {
+      email: data.email,
+      nombre: data.nombre || data.email,
+      plan: data.plan || 'gratis',
+      codigoAcceso: data.codigoAcceso || '',
+      acceso: data.acceso !== false,
+      motivo: data.motivo || (data.trialExpirado ? 'trial_vencido' : 'trial_activo'),
+      mensaje: data.mensaje || '',
+      trialExpirado: Boolean(data.trialExpirado),
+      diasRestantes: data.diasRestantes ?? 5,
+      usadasMesActual: data.usadasMesActual ?? 0,
+      limiteMensual: data.limiteMensual ?? ((data.plan === 'trial' || data.plan === 'gratis') ? 50 : 1000),
+      fechaVencimientoPago: data.fechaVencimientoPago || null,
+      verificadoEn: data.verificadoEn || new Date().toISOString()
+    };
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userObj));
+    if (userObj.codigoAcceso) {
+      USER_API_KEY = userObj.codigoAcceso;
+      localStorage.setItem(CODE_STORAGE_KEY, userObj.codigoAcceso);
     }
-    mostrarUsuarioLogueado(data);
-    aplicarHabilitacion(data);
-    if (data.acceso !== false && data.codigoAcceso) {
-      document.getElementById('onboarding').style.display = 'none';
+    mostrarUsuarioLogueado(userObj);
+    aplicarHabilitacion(userObj);
+    if (userObj.acceso !== false && userObj.codigoAcceso) {
+      const onb = document.getElementById('onboarding');
+      if (onb) onb.style.display = 'none';
     }
   } catch (err) {
-    mostrarErrorClave('Error de conexión con el servidor de acceso. Inténtalo de nuevo.');
+    clearTimeout(timer);
+    if (trialEl) { trialEl.style.display = 'none'; trialEl.textContent = ''; }
+    mostrarErrorClave(err && err.name === 'AbortError'
+      ? 'La verificación tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.'
+      : 'Error de conexión con el servidor de acceso. Inténtalo de nuevo.');
   }
 }
 
 function inicializarGoogleLogin() {
   if (typeof google === 'undefined' || !google.accounts || !google.accounts.id) {
-    setTimeout(inicializarGoogleLogin, 400);
+    if (_gsiRetries < 25) {
+      _gsiRetries += 1;
+      setTimeout(inicializarGoogleLogin, 350);
+    } else {
+      const btnContainer = document.getElementById('google-signin-btn');
+      if (btnContainer && !btnContainer.innerHTML.trim()) {
+        btnContainer.innerHTML = '<div style="font-size:12px;color:#F87171;">No se pudo cargar el botón de Google (revisa si tienes un bloqueador de anuncios activo y recarga la página).</div>';
+      }
+    }
     return;
   }
   google.accounts.id.initialize({
@@ -875,13 +914,17 @@ async function tryEnter() {
   const txt = document.getElementById('enter-text');
   if (btn) btn.disabled = true;
   if (txt) txt.textContent = 'Validando acceso...';
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 14000);
   try {
     const resp = await fetch(FISCOIA_ES_PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, codigoAcceso: clave, product: 'FiscoIA-ES', modo: 'validar' })
+      body: JSON.stringify({ email, codigoAcceso: clave, product: 'FiscoIA-ES', modo: 'validar' }),
+      signal: ctrl.signal
     });
-    const data = await resp.json();
+    clearTimeout(timer);
+    const data = await resp.json().catch(() => ({}));
     if (!resp.ok || data.ok === false || data.acceso === false) {
       aplicarHabilitacion({ ...sesion, acceso: false, motivo: data.motivo, mensaje: data.error || data.mensaje });
       mostrarErrorClave(data.error || data.mensaje || 'Clave no válida o suscripción inactiva.');
@@ -894,6 +937,7 @@ async function tryEnter() {
     actualizarIndicadorCuenta(upd);
     document.getElementById('onboarding').style.display = 'none';
   } catch (e) {
+    clearTimeout(timer);
     mostrarErrorClave('No se pudo conectar para validar la clave. Comprueba tu conexión.');
   } finally {
     if (btn) btn.disabled = false;
@@ -904,14 +948,21 @@ async function tryEnter() {
 async function revalidarUsuario() {
   const sesion = obtenerSesionFiscoIA();
   if (!sesion || !sesion.email || !sesion.codigoAcceso) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
   try {
-    const url = `${FISCOIA_ES_ESTADO_WEBHOOK}?email=${encodeURIComponent(sesion.email)}&codigoAcceso=${encodeURIComponent(sesion.codigoAcceso)}`;
-    const resp = await fetch(url);
-    const data = await resp.json();
+    const resp = await fetch(FISCOIA_ES_ESTADO_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: sesion.email, codigoAcceso: sesion.codigoAcceso }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    const data = await resp.json().catch(() => ({}));
     if (resp.ok && data && typeof data.acceso === 'boolean') {
       aplicarHabilitacion({ ...sesion, ...data });
     }
-  } catch (_) {}
+  } catch (_) { clearTimeout(timer); }
 }
 
 // === TABS ===
@@ -2173,13 +2224,13 @@ async function importarGestoriaCompleta(e) {
   }
 }
 
-// === COBRO EN EUROS (LEMON SQUEEZY / STRIPE VIA N8N · 49 €/MES O 120 € / 3 MESES) ===
+// === COBRO EN EUROS (LEMON SQUEEZY / STRIPE VIA N8N · 49 €/MES O 100 € / 3 MESES) ===
 window.abrirModalPlanesEUR = function () {
   let m = document.getElementById('modal-planes-eur');
   if (!m) {
     m = document.createElement('div');
     m.id = 'modal-planes-eur';
-    m.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(4,8,16,.76);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    m.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(4,8,16,.84);display:flex;align-items:center;justify-content:center;padding:16px;';
     m.innerHTML = `
       <div style="background:var(--surface);border:1.5px solid var(--green);border-radius:18px;max-width:560px;width:100%;padding:24px;color:var(--text);box-shadow:0 24px 64px rgba(0,0,0,.55);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;">
@@ -2192,12 +2243,12 @@ window.abrirModalPlanesEUR = function () {
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
           <div style="background:rgba(16,185,129,.1);border:1.5px solid var(--green);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
-              <span style="background:#10B981;color:#03150E;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;">⭐ RECOMENDADO · AHORRA 27 €</span>
+              <span style="background:#10B981;color:#03150E;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;">⭐ RECOMENDADO · AHORRA 47 €</span>
               <div style="font-size:15px;font-weight:800;margin-top:8px;">Plan Trimestral AEAT</div>
-              <div style="font-size:28px;font-weight:800;color:var(--green);margin:4px 0;">120 € <span style="font-size:13px;font-weight:500;color:var(--text-dim);">/ 3 meses</span></div>
-              <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">Equivale a <strong>40 €/mes</strong> · Cubre todo tu trimestre fiscal (Modelos 303 y 130) · 1.000 consultas IA/mes.</div>
+              <div style="font-size:28px;font-weight:800;color:var(--green);margin:4px 0;">100 € <span style="font-size:13px;font-weight:500;color:var(--text-dim);">/ 3 meses</span></div>
+              <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">Equivale a <strong>33,33 €/mes</strong> · Cubre todo tu trimestre fiscal (Modelos 303 y 130) · 1.000 consultas IA/mes.</div>
             </div>
-            <button type="button" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_120')" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:9px;padding:11px;font-weight:800;font-size:13px;cursor:pointer;">Activar Trimestral (120 €) →</button>
+            <button type="button" onclick="return window.iniciarPagoEUR(event, this, 'trimestral_100')" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:9px;padding:11px;font-weight:800;font-size:13px;cursor:pointer;">Activar Trimestral (100 €) →</button>
           </div>
           <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
@@ -2217,15 +2268,15 @@ window.abrirModalPlanesEUR = function () {
   m.style.display = 'flex';
 };
 
-window.iniciarPagoEUR = async function (ev, triggerBtn, planTipo = 'trimestral_120') {
+window.iniciarPagoEUR = async function (ev, triggerBtn, planTipo = 'trimestral_100') {
   if (ev && ev.preventDefault) ev.preventDefault();
   const btn = triggerBtn || document.getElementById('eur-pay-trimestral') || document.getElementById('eur-pay-link');
   const origHtml = btn ? btn.innerHTML : '';
   const sesion = obtenerSesionFiscoIA();
   const email = (sesion && sesion.email ? String(sesion.email).trim().toLowerCase() : '');
   const nombre = (sesion && sesion.nombre ? String(sesion.nombre).trim() : 'Gestoría España');
-  const esTrimestral = planTipo === 'trimestral_120';
-  const etiquetaPlan = esTrimestral ? 'Plan Trimestral (120 € / 3 meses)' : 'Plan Mensual (49 €/mes)';
+  const esTrimestral = planTipo.includes('trimestral') || planTipo.includes('100');
+  const etiquetaPlan = esTrimestral ? 'Plan Trimestral (100 € / 3 meses)' : 'Plan Mensual (49 €/mes)';
   if (!email) {
     alert('Primero inicia sesión con Google para vincular tu suscripción en euros a tu cuenta.');
     const m = document.getElementById('modal-planes-eur');
@@ -2260,7 +2311,7 @@ window.iniciarPagoEUR = async function (ev, triggerBtn, planTipo = 'trimestral_1
   return false;
 };
 
-// === ARRANQUE ===
+// === ARRANQUE LIGERO SIN BLOQUEOS ===
 (function initApp() {
   applyTheme(localStorage.getItem('fiscoia_es_theme') || 'light');
   const sesion = obtenerSesionFiscoIA();
@@ -2271,12 +2322,13 @@ window.iniciarPagoEUR = async function (ev, triggerBtn, planTipo = 'trimestral_1
     }
   }
   inicializarGoogleLogin();
-  renderVencimientos();
-  calcularSimuladorEspana();
-  filtrarTiposEspana();
-  setTimeout(revalidarUsuario, 800);
 
-  // Retorno tras pago EUR (?pago=aprobado)
+  // Diferir renderizado de pestañas ocultas para apertura instantánea sin lag
+  setTimeout(() => {
+    try { renderVencimientos(); } catch (_) {}
+    try { revalidarUsuario(); } catch (_) {}
+  }, 600);
+
   try {
     const params = new URLSearchParams(window.location.search);
     const estado = params.get('pago');

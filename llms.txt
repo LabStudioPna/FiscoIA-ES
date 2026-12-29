@@ -17,7 +17,7 @@
 ## Precios y Prueba Gratis (EUR)
 - **Prueba gratuita:** 5 días naturales (hasta 50 consultas IA), sin tarjeta de crédito y sin necesidad de API key propia. Acceso en 10 segundos con Google Sign-In.
 - **Plan Mensual Pro:** 49 €/mes (1.000 consultas IA/mes con motor Anthropic incluido, sin permanencia).
-- **Plan Trimestral AEAT (3 meses — Recomendado):** 120 € por trimestre (equivale a 40 €/mes, ahorro de 27 € frente al pago mensual). Ideal para cubrir el ciclo trimestral de los Modelos 303 y 130. Factura europea válida vía Lemon Squeezy (Merchant of Record).
+- **Plan Trimestral AEAT (3 meses — Recomendado):** 100 € por trimestre (equivale a 33,33 €/mes, ahorro de 47 € frente al pago mensual). Ideal para cubrir el ciclo trimestral de los Modelos 303 y 130. Factura europea válida vía Lemon Squeezy (Merchant of Record).
 
 ## Enlaces Oficiales
 - Sitio web: https://labstudiopna.github.io/FiscoIA-ES/

@@ -49,7 +49,7 @@
     justify-content: center;
     cursor: pointer;
     font-size: 14px;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   #theme-toggle { color: var(--text-dim); }
@@ -214,7 +214,7 @@
     color: #fff;
     cursor: pointer;
     font-family: var(--sans);
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -266,7 +266,7 @@
     font-family: var(--mono);
     color: var(--text-dim);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .key-indicator:hover { border-color: var(--green); color: var(--green); }
@@ -362,7 +362,7 @@
     color: var(--text-dim);
     cursor: pointer;
     border-bottom: 2px solid transparent;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -514,7 +514,7 @@
     padding: 6px 14px;
     font-size: 12px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     color: var(--text-dim);
   }
 
@@ -574,7 +574,7 @@
     cursor: pointer;
     color: var(--text-dim);
     font-size: 18px;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     flex-shrink: 0;
   }
 
@@ -612,7 +612,7 @@
     cursor: pointer;
     color: #fff;
     font-size: 18px;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     flex-shrink: 0;
   }
 
@@ -642,7 +642,7 @@
     padding: 48px 24px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .drop-zone:hover, .drop-zone.dragover {
@@ -699,7 +699,7 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     font-family: var(--sans);
   }
 
@@ -764,7 +764,7 @@
     font-weight: 500;
     cursor: pointer;
     color: var(--text-dim);
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     font-family: var(--sans);
   }
 
@@ -864,7 +864,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .venc-item:hover { 
@@ -952,7 +952,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 16px;
-    transition: all 0.2s;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .cotiz-card:hover { border-color: var(--green); }
