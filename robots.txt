@@ -1,5 +1,6 @@
 # robots.txt para FiscoIA España (https://labstudiopna.github.io/FiscoIA-ES/)
 User-agent: *
 Allow: /
+Disallow: /admin-fiscoia.html
 
 Sitemap: https://labstudiopna.github.io/FiscoIA-ES/sitemap.xml

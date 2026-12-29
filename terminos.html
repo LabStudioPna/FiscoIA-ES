@@ -3,56 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Términos de Uso y Política de Privacidad (RGPD) — FiscoIA España</title>
-<meta name="description" content="Términos de uso, política de privacidad cero-logs y cumplimiento RGPD de FiscoIA España (LABStudio.pna).">
+<title>Aviso Legal, Términos de Uso y Privacidad (RGPD / LSSI-CE) — FiscoIA España</title>
+<meta name="description" content="Aviso legal LSSI-CE, términos de uso, política de privacidad cero-logs RGPD/LOPDGDD, contrato de encargo de tratamiento (Art. 28 RGPD), política de cookies y alcance VeriFactu RD 1007/2023 de FiscoIA España.">
 <link rel="canonical" href="https://labstudiopna.github.io/FiscoIA-ES/terminos.html">
 <link rel="icon" href="./favicon.ico">
 <style>
-  :root{--bg:#070C17;--surface:#111A2A;--border:#23324A;--text:#EAF0F8;--dim:#94A3B8;--green:#10B981}
+  :root{--bg:#070C17;--surface:#111A2A;--surface2:#0C1423;--border:#23324A;--text:#EAF0F8;--dim:#94A3B8;--green:#10B981;--amber:#F59E0B}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.72;padding:24px 16px 80px}
-  .wrap{max-width:820px;margin:0 auto}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+  .wrap{max-width:860px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
   a{color:#34D399;text-decoration:none}
-  h1{font-size:28px;margin-bottom:8px}
-  h2{font-size:18px;color:#34D399;margin:24px 0 8px}
+  a:hover{text-decoration:underline}
+  h1{font-size:28px;margin-bottom:8px;letter-spacing:-0.02em}
+  h2{font-size:18px;color:#34D399;margin:28px 0 10px;padding-top:10px;border-top:1px solid rgba(35,50,74,.6)}
+  h3{font-size:15px;color:#E2E8F0;margin:14px 0 6px}
   p,li{color:var(--dim);font-size:14.5px;margin-bottom:10px}
   ul{margin-left:20px}
+  code{background:#162236;color:#A7F3D0;padding:2px 6px;border-radius:5px;font-size:13px}
   .meta{font-size:12.5px;color:var(--dim);margin-bottom:22px}
+  .callout{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:10px;padding:14px 16px;margin:14px 0}
+  .callout.warn{border-left-color:var(--amber)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .toc a{font-size:12.5px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:#CBD5E1}
+  .toc a:hover{border-color:#34D399;color:#34D399;text-decoration:none}
+  table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--border);color:var(--dim)}
+  th{background:var(--surface);color:#E2E8F0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <strong>FiscoIA España · Legal y Privacidad</strong>
-    <div style="display:flex;gap:14px;font-size:13.5px"><a href="./index.html">Inicio</a><a href="./agente-contador.html">Abrir Agente →</a></div>
+    <strong>FiscoIA España · Aviso Legal, RGPD y Condiciones</strong>
+    <div style="display:flex;gap:14px;font-size:13.5px"><a href="./index.html">Inicio</a><a href="./guia-completa.html">Guía AEAT</a><a href="./agente-contador.html">Abrir Agente →</a></div>
   </div>
-  <h1>Términos de Uso y Política de Privacidad (RGPD)</h1>
-  <div class="meta">Última actualización: diciembre 2026 · Responsable: LABStudio.pna (labstudio.pna@gmail.com)</div>
 
-  <h2>1. Objeto del servicio</h2>
-  <p>FiscoIA España es una herramienta SaaS de asistencia fiscal y productividad contable para gestorías, asesorías, autónomos y pymes de España. Facilita la lectura de facturas en PDF/imagen, la organización local de carpetas trimestrales (Q1–Q4) y mensuales (YYYY-MM), el cálculo orientativo de modelos tributarios (303, 130, 347) y la exportación a ficheros compatibles con AEAT, Holded, Quipu, Contasol y A3/Sage.</p>
+  <h1>Aviso Legal, Términos de Uso y Privacidad (RGPD / LSSI-CE)</h1>
+  <div class="meta">Última actualización: diciembre 2026 · Titular: LABStudio.pna · Contacto y Delegado de Privacidad: <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a></div>
 
-  <h2>2. Privacidad cero-logs y cumplimiento RGPD (UE 2016/679 y LOPDGDD)</h2>
+  <div class="toc">
+    <a href="#lssi">1. Aviso Legal (LSSI-CE)</a>
+    <a href="#verifactu">2. Alcance VeriFactu (RD 1007/2023)</a>
+    <a href="#rgpd">3. Privacidad RGPD y LOPDGDD</a>
+    <a href="#dpa">4. Encargo de Tratamiento (Art. 28)</a>
+    <a href="#cookies">5. Política de Cookies</a>
+    <a href="#pagos">6. Prueba, Precios EUR y Cancelación</a>
+    <a href="#responsabilidad">7. Uso Aceptable y Responsabilidad</a>
+  </div>
+
+  <h2 id="lssi">1. Aviso Legal e Información General (LSSI-CE · Ley 34/2002)</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que la plataforma web <strong>FiscoIA España</strong> (<code>https://labstudiopna.github.io/FiscoIA-ES/</code>) es operada por <strong>LABStudio.pna</strong> (estudio independiente de desarrollo SaaS con sede en Paraná, Entre Ríos, República Argentina).</p>
   <ul>
-    <li><strong>Cero retención de facturas en servidor:</strong> los archivos que adjuntas se transmiten cifrados mediante HTTPS a través de nuestro proxy privado hacia el modelo de IA (Anthropic Claude Haiku 4.5) con el registro de ejecuciones desactivado. No almacenamos copias de facturas, NIFs de terceros ni historiales de conversación en nuestras bases de datos.</li>
-    <li><strong>Almacenamiento local:</strong> tus clientes, carpetas trimestrales Q1–Q4 y respaldos viven exclusivamente en el almacenamiento local (<code>localStorage</code>) de tu navegador.</li>
-    <li><strong>Sin credenciales de Hacienda:</strong> FiscoIA España nunca solicita tu Certificado Digital FNMT, DNIe ni claves Cl@ve.</li>
-    <li><strong>Datos mínimos de cuenta:</strong> únicamente guardamos tu correo electrónico de Google, nombre, clave personal nominal (<code>FIA-...</code>), plan activo, fecha de vigencia y contador numérico de consultas mensuales para gestionar tu acceso.</li>
-    <li><strong>Derechos RGPD:</strong> puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación y portabilidad escribiendo a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a>.</li>
+    <li><strong>Correo electrónico de contacto y soporte:</strong> <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a></li>
+    <li><strong>Actividad:</strong> software como servicio (SaaS) de asistencia contable, lectura documental mediante IA y productividad fiscal para gestorías, asesorías, autónomos y pymes en España.</li>
+    <li><strong>Facturación comercial en la UE:</strong> las suscripciones en euros se gestionan a través de un <em>Merchant of Record</em> (Lemon Squeezy LLC / Stripe), encargado de recaudar y declarar el IVA europeo aplicable (régimen OSS / inversión del sujeto pasivo B2B cuando se aporta NIF-IVA intracomunitario válido) y de emitir la factura comercial correspondiente al comprador.</li>
   </ul>
 
-  <h2>3. Responsabilidad profesional</h2>
-  <p>FiscoIA España actúa como copiloto técnico y herramienta de apoyo. Las respuestas generadas por inteligencia artificial, simulaciones de los Modelos 303/130/347 y exportaciones deben ser revisadas y validadas por un profesional contable o asesor fiscal antes de su presentación ante la Agencia Estatal de Administración Tributaria (AEAT) o Haciendas Forales. LABStudio.pna no asume responsabilidad por liquidaciones presentadas sin revisión humana.</p>
+  <h2 id="verifactu">2. Naturaleza del Servicio y Alcance frente a VeriFactu (RD 1007/2023)</h2>
+  <div class="callout warn">
+    <strong>Aclaración normativa importante (Real Decreto 1007/2023 · Reglamento VeriFactu):</strong><br>
+    FiscoIA España es un <strong>software auxiliar de lectura, revisión, organización y exportación contable</strong>. <strong>NO es un Sistema Informático de Facturación (SIF)</strong> destinado a emitir facturas ni a remitir registros de facturación en tiempo real a la sede electrónica de la AEAT. Para emitir facturas conformes a VeriFactu o TicketBAI debes seguir utilizando tu programa de facturación homologado (por ejemplo, Holded, Quipu, Contasol, A3/Sage o la aplicación gratuita de la AEAT).
+  </div>
+  <p>FiscoIA España te ayuda a leer códigos QR VeriFactu localmente en tu navegador, extraer campos de facturas recibidas/emitidas (NIF/CIF, base imponible, IVA 21%/10%/4%, retención IRPF 15%/7%, Recargo de Equivalencia), preparar borradores de Libro Registro AEAT y detectar alertas orientativas (como operaciones superiores a 3.005,06 € para el Modelo 347).</p>
 
-  <h2>4. Prueba gratuita, suscripción en euros y cancelación</h2>
-  <p>Los nuevos usuarios disponen de <strong>5 días naturales gratuitos</strong> (hasta 50 consultas IA) sin tarjeta de crédito. Posteriormente pueden elegir entre el <strong>Plan Mensual (49 €/mes)</strong> o el <strong>Plan Trimestral de 3 meses (100 € por trimestre, equivalente a 33,33 €/mes)</strong>, ambos con hasta 1.000 consultas IA mensuales y factura fiscal europea emitida por proveedor Merchant of Record (Lemon Squeezy / Stripe). No existe permanencia: si decides no renovar, el acceso al motor IA simplemente se pausa al vencer el período contratado, conservando el acceso a tus datos locales.</p>
+  <h2 id="rgpd">3. Política de Privacidad Cero-Logs (RGPD UE 2016/679 y LOPDGDD Ley Orgánica 3/2018)</h2>
+  <p>FiscoIA España está diseñado bajo el principio de <strong>privacidad desde el diseño y minimización de datos (Art. 25 RGPD)</strong>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Categoría de dato</th>
+        <th>Dónde reside</th>
+        <th>Finalidad y retención</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Facturas PDF/imagen y consultas al Agente IA</td>
+        <td>Tránsito cifrado TLS 1.3 (sin almacenamiento en disco ni logs)</td>
+        <td>Procesamiento efímero vía API empresarial de Anthropic (<code>claude-haiku-4-5-20251001</code>) con <strong>cero retención para entrenamiento</strong> y registro de ejecuciones desactivado en nuestro proxy.</td>
+      </tr>
+      <tr>
+        <td>Clientes, NIFs, carpetas Q1–Q4 y respaldos</td>
+        <td>Exclusivamente en tu dispositivo (<code>localStorage</code>)</td>
+        <td>Nunca se suben a bases de datos de LABStudio.pna. El usuario controla sus copias JSON y su borrado inmediato.</td>
+      </tr>
+      <tr>
+        <td>Cuenta de acceso (Google Sign-In)</td>
+        <td>Tabla de acceso privada de FiscoIA</td>
+        <td>Solo email, nombre visible, clave nominal (<code>FIA-...</code>), plan, fechas de alta/vigencia y contador numérico de consultas para habilitar el servicio (Art. 6.1.b RGPD — ejecución de contrato).</td>
+      </tr>
+      <tr>
+        <td>Credenciales tributarias (FNMT, DNIe, Cl@ve)</td>
+        <td><strong>Nunca solicitadas</strong></td>
+        <td>FiscoIA España jamás solicita ni accede a certificados digitales ni contraseñas bancarias o de la AEAT.</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <h2>5. Uso aceptable</h2>
-  <p>La clave personal de acceso (<code>FIA-...</code>) es nominal e intransferible por cuenta. Queda prohibido el uso automatizado abusivo (scraping o reventa del proxy), lo que puede conllevar la suspensión preventiva de la cuenta.</p>
+  <h3>Transferencias internacionales de datos</h3>
+  <p>Para prestar el motor de IA y la infraestructura técnica intervienen los siguientes subencargados con garantías reconocidas por el RGPD:</p>
+  <ul>
+    <li><strong>Anthropic PBC (EE. UU.):</strong> procesamiento efímero de consultas mediante API comercial sujeta a Cláusulas Contractuales Tipo (SCC UE) y política empresarial de no entrenamiento con datos de API.</li>
+    <li><strong>Google LLC (OAuth 2.0 / Sign-In):</strong> verificación de identidad del correo profesional al iniciar sesión (EU-US Data Privacy Framework).</li>
+    <li><strong>Lemon Squeezy LLC / Stripe:</strong> pasarela de cobro y emisión de factura europea como Merchant of Record independiente.</li>
+  </ul>
 
-  <h2>6. Contacto</h2>
-  <p>Para soporte técnico, solicitudes RGPD o consultas comerciales: <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a> · WhatsApp: <a href="https://wa.me/5493435344597" target="_blank" rel="noopener">+54 9 3435 344597</a>.</p>
+  <h3>Ejercicio de derechos RGPD</h3>
+  <p>Puedes ejercer en cualquier momento tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong> enviando un correo a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a> indicando el email de tu cuenta. Responderemos en un plazo máximo de 15 días naturales. También tienes derecho a presentar una reclamación ante la <strong>Agencia Española de Protección de Datos (AEPD — www.aepd.es)</strong>.</p>
+
+  <h2 id="dpa">4. Cláusula de Encargo de Tratamiento para Gestorías y Asesorías (Art. 28 RGPD)</h2>
+  <div class="callout">
+    Cuando una gestoría, despacho profesional o pyme utiliza FiscoIA España para procesar facturas que contienen datos personales de terceros (autónomos, clientes o proveedores), el cliente profesional actúa como <strong>Responsable del Tratamiento</strong> y LABStudio.pna actúa exclusivamente como <strong>Encargado del Tratamiento</strong> conforme al artículo 28 del RGPD:
+    <ul style="margin-top:8px;margin-bottom:0">
+      <li>Tratará los documentos únicamente siguiendo las instrucciones del usuario al pulsar "Analizar" o "Enviar".</li>
+      <li>No conservará copias de las facturas ni de las respuestas en servidores propios tras devolver el resultado al navegador del usuario.</li>
+      <li>Mantendrá el deber de confidencialidad, cifrado HTTPS de extremo a extremo y notificación de brechas de seguridad en menos de 72 horas si afectaran a datos de cuenta.</li>
+      <li>Si tu despacho requiere un Anexo DPA firmado en PDF para auditoría interna, solicítalo sin coste a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a>.</li>
+    </ul>
+  </div>
+
+  <h2 id="cookies">5. Política de Cookies y Almacenamiento Local</h2>
+  <p>FiscoIA España <strong>no utiliza cookies publicitarias, de perfilado ni rastreadores de terceros</strong> (no instala Meta Pixel, Google Ads ni cookies de marketing). Únicamente emplea:</p>
+  <ul>
+    <li><strong>Almacenamiento técnico estrictamente necesario</strong> (<code>localStorage</code> y caché offline del Service Worker PWA) para guardar tu sesión de usuario, preferencias de interfaz y carpetas locales Q1–Q4. Conforme al artículo 22.2 de la LSSI-CE y la Guía de Cookies de la AEPD, las tecnologías técnicas estrictamente necesarias para prestar el servicio solicitado están exentas de banner de consentimiento publicitario.</li>
+    <li><strong>Autenticación Google Sign-In:</strong> se carga únicamente para permitir el acceso con un clic con tu cuenta Google cuando decides iniciar sesión.</li>
+  </ul>
+
+  <h2 id="pagos">6. Prueba Gratuita, Suscripción en Euros y Cancelación</h2>
+  <ul>
+    <li><strong>Prueba gratuita sin tarjeta:</strong> 5 días naturales desde el alta con Google (hasta 50 consultas IA).</li>
+    <li><strong>Plan Mensual Pro:</strong> <strong>49 €/mes</strong> (1.000 consultas IA/mes, renovación flexible por períodos de 30 días).</li>
+    <li><strong>Plan Trimestral AEAT (3 meses):</strong> <strong>100 € cada 3 meses</strong> (equivalente a 33,33 €/mes, ahorras 47 €, con hasta 1.000 consultas IA mensuales y 90 días de acceso).</li>
+    <li><strong>Sin permanencia:</strong> puedes cancelar en cualquier momento antes de la siguiente renovación; al vencer el período abonado, el acceso al motor IA se pausa y conservas acceso íntegro a tus carpetas y exportaciones locales.</li>
+    <li><strong>Derecho de desistimiento y soporte:</strong> al tratarse de contenido/servicio digital con prueba gratuita previa de 5 días sin tarjeta, el usuario puede validar todas las funciones antes de contratar. Ante cualquier incidencia técnica o cobro duplicado, escribe a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a> y lo resolvemos en menos de 24 horas hábiles.</li>
+  </ul>
+
+  <h2 id="responsabilidad">7. Uso Aceptable y Responsabilidad Profesional</h2>
+  <p>FiscoIA España es un copiloto de productividad y <strong>no sustituye el criterio jurídico ni tributario de un asesor fiscal colegiado</strong>. Todas las lecturas de facturas, cálculos orientativos de los Modelos 303, 130 y 347 y ficheros exportados para AEAT, Holded, Quipu, Contasol o A3/Sage deben ser revisados y validados por un profesional humano antes de su presentación oficial ante la AEAT o Haciendas Forales.</p>
+  <p>La clave personal de acceso (<code>FIA-...</code>) es nominal e intransferible por cuenta. Queda prohibido el uso automatizado abusivo, scraping o reventa del proxy de IA, lo que podrá motivar la suspensión preventiva del acceso.</p>
+
+  <h2>8. Contacto y Soporte</h2>
+  <p>Correo electrónico: <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a> · WhatsApp técnico: <a href="https://wa.me/5493435344597" target="_blank" rel="noopener">+54 9 3435 344597</a>.</p>
 </div>
 </body>
 </html>

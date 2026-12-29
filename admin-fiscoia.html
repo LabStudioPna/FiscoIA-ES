@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin Protegido — FiscoIA España</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://vps-6064485-x.dattaweb.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<link rel="icon" href="./favicon.ico">
+<style>
+  :root{
+    --bg:#060B15;--surface:#0E1726;--surface2:#131F33;--border:#23324A;--border2:#314666;
+    --text:#EEF4FC;--dim:#94A3B8;--muted:#64748B;
+    --green:#10B981;--green-bg:rgba(16,185,129,.14);
+    --blue:#38BDF8;--blue-bg:rgba(56,189,248,.14);
+    --amber:#F59E0B;--amber-bg:rgba(245,158,11,.15);
+    --red:#EF4444;--red-bg:rgba(239,68,68,.15);
+    --purple:#A78BFA;--purple-bg:rgba(167,139,250,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+  .hidden{display:none!important}
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 18px 64px}
+  /* Login card */
+  .login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .badge-flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--green-bg);color:#6EE7B7;border:1px solid rgba(16,185,129,.35);margin-bottom:14px}
+  .login-card h1{font-size:22px;margin-bottom:6px;letter-spacing:-.02em}
+  .login-card p{font-size:13.5px;color:var(--dim);margin-bottom:18px}
+  label{display:block;font-size:12.5px;font-weight:600;color:#CBD5E1;margin-bottom:6px}
+  input,select{width:100%;background:#09111F;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px;font-size:14px;outline:none;transition:border-color .15s}
+  input:focus,select:focus{border-color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;border:1px solid transparent;font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s,opacity .15s;text-decoration:none}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:var(--green);color:#042016}
+  .btn-primary:hover:not(:disabled){background:#34D399}
+  .btn-secondary{background:var(--surface2);color:var(--text);border-color:var(--border)}
+  .btn-secondary:hover:not(:disabled){border-color:var(--border2);background:#192841}
+  .btn-amber{background:var(--amber-bg);color:#FCD34D;border-color:rgba(245,158,11,.35)}
+  .btn-amber:hover:not(:disabled){background:rgba(245,158,11,.25)}
+  .btn-blue{background:var(--blue-bg);color:#7DD3FC;border-color:rgba(56,189,248,.35)}
+  .btn-blue:hover:not(:disabled){background:rgba(56,189,248,.25)}
+  .btn-danger{background:var(--red-bg);color:#FCA5A5;border-color:rgba(239,68,68,.35)}
+  .btn-danger:hover:not(:disabled){background:rgba(239,68,68,.26)}
+  .btn-sm{padding:5px 9px;font-size:12px;border-radius:8px}
+  .sec-note{margin-top:14px;font-size:12px;color:var(--muted);background:#09111F;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  /* Header */
+  .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 18px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-dot{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#059669,#10B981);display:grid;place-items:center;font-weight:800;color:#031B12;font-size:15px}
+  .brand h1{font-size:18px;letter-spacing:-.01em}
+  .brand small{display:block;font-size:12px;color:var(--dim)}
+  .top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+  .kpi-label{font-size:12px;color:var(--dim);margin-bottom:4px}
+  .kpi-val{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .kpi-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  /* Panels */
+  .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:18px}
+  @media(max-width:960px){.grid-2{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .panel h2{font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+  .checks-row{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;font-size:13px;color:#CBD5E1}
+  .checks-row label{display:inline-flex;align-items:center;gap:7px;margin:0;cursor:pointer;font-weight:500}
+  .checks-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--green)}
+  /* Filters & Table */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+  .toolbar input{flex:1;min-width:220px}
+  .pill-bar{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border);background:#09111F;color:var(--dim);cursor:pointer}
+  .pill.active{background:var(--green-bg);color:#6EE7B7;border-color:rgba(16,185,129,.45)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(35,50,74,.7);vertical-align:middle}
+  th{background:#0B1322;color:#CBD5E1;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .tag-green{background:var(--green-bg);color:#6EE7B7}
+  .tag-blue{background:var(--blue-bg);color:#7DD3FC}
+  .tag-amber{background:var(--amber-bg);color:#FCD34D}
+  .tag-red{background:var(--red-bg);color:#FCA5A5}
+  .tag-purple{background:var(--purple-bg);color:#DDD6FE}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  .actions-cell{display:flex;flex-wrap:wrap;gap:5px}
+  .prog{height:6px;background:#09111F;border-radius:999px;overflow:hidden;margin-top:5px;width:110px}
+  .prog > span{display:block;height:100%;background:var(--green)}
+  .prog.warn > span{background:var(--amber)}
+  .prog.crit > span{background:var(--red)}
+  /* QA box */
+  .qa-list{display:flex;flex-direction:column;gap:7px;max-height:310px;overflow-y:auto;margin-top:10px}
+  .qa-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:10px;background:#09111F;border:1px solid var(--border);font-size:12.5px}
+  .qa-item.ok{border-color:rgba(16,185,129,.35)}
+  .qa-item.fail{border-color:rgba(239,68,68,.5)}
+  .toast{position:fixed;bottom:20px;right:20px;z-index:999;max-width:420px;padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:600;background:#111D30;border:1px solid var(--border2);box-shadow:0 16px 40px rgba(0,0,0,.5);transition:opacity .2s}
+  .toast.ok{border-color:var(--green);color:#A7F3D0}
+  .toast.err{border-color:var(--red);color:#FECACA}
+  .err-inline{color:#FCA5A5;font-size:13px;margin-top:10px;min-height:18px}
+  .mrr-chip{font-size:12px;color:#6EE7B7;background:var(--green-bg);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:999px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE ACCESO PROTEGIDO -->
+<div id="loginShell" class="login-shell">
+  <div class="login-card">
+    <span class="badge-flag">🇪🇸 FiscoIA España · Admin Protegido</span>
+    <h1>Acceso de Administrador</h1>
+    <p>Panel exclusivo de LABStudio.pna para gestionar claves <code>FIA-...</code>, altas EUR (49 €/mes · 100 €/3 meses) y ejecutar el Robot QA de España.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="secretInput">Contraseña maestra (ADMIN_SECRET)</label>
+      <input id="secretInput" type="password" placeholder="Introduce tu ADMIN_SECRET..." required autocomplete="current-password">
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <button id="loginBtn" type="submit" class="btn btn-primary" style="flex:1">Desbloquear panel</button>
+      </div>
+      <div id="loginErr" class="err-inline"></div>
+    </form>
+    <div class="sec-note">
+      <strong>Seguridad activa:</strong> ninguna clave se guarda en el código fuente ni en <code>localStorage</code>. La contraseña vive solo en esta pestaña (<code>sessionStorage</code>), viaja únicamente por cabecera HTTPS <code>x-admin-secret</code> y el servidor bloquea la IP tras 5 intentos fallidos durante 15 minutos.
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD ADMIN -->
+<div id="appShell" class="wrap hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">ES</div>
+      <div>
+        <h1>FiscoIA España — Panel de Administración</h1>
+        <small id="lastSync">Sincronizado con FiscoIA_Usuarios · AEAT / EUR</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="mrrEst" class="mrr-chip">MRR est.: —</span>
+      <button id="btnRefresh" class="btn btn-secondary">↻ Actualizar</button>
+      <a class="btn btn-secondary" href="./agente-contador.html" target="_blank" rel="noopener">Abrir Agente ES ↗</a>
+      <button id="btnLogout" class="btn btn-danger">🔒 Bloquear</button>
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  <section class="kpis" id="kpiGrid">
+    <div class="kpi"><div class="kpi-label">Total cuentas</div><div class="kpi-val" id="kTotal">—</div><div class="kpi-sub">Tabla FiscoIA_Usuarios</div></div>
+    <div class="kpi"><div class="kpi-label">Activos de pago</div><div class="kpi-val" style="color:#34D399" id="kPagos">—</div><div class="kpi-sub">Mensual / Trimestral / Anual</div></div>
+    <div class="kpi"><div class="kpi-label">En prueba 5 días</div><div class="kpi-val" style="color:#38BDF8" id="kTrial">—</div><div class="kpi-sub">Trial activo sin tarjeta</div></div>
+    <div class="kpi"><div class="kpi-label">Trial por cerrar (≤2d)</div><div class="kpi-val" style="color:#FBBF24" id="kPorCerrar">—</div><div class="kpi-sub">Oportunidad de cierre</div></div>
+    <div class="kpi"><div class="kpi-label">Cupo IA ≥ 80%</div><div class="kpi-val" style="color:#F59E0B" id="kCupo">—</div><div class="kpi-sub">Usuarios de uso intensivo</div></div>
+    <div class="kpi"><div class="kpi-label">Vencidos / Inactivos</div><div class="kpi-val" style="color:#F87171" id="kVencidos">—</div><div class="kpi-sub">Acceso IA pausado</div></div>
+    <div class="kpi"><div class="kpi-label">Consultas IA mes</div><div class="kpi-val" style="color:#C4B5FD" id="kConsultas">—</div><div class="kpi-sub">Consumo acumulado</div></div>
+  </section>
+
+  <!-- ALTA MANUAL + ROBOT QA -->
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>➕ Alta o Renovación Manual (EUR / Trial)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-sm btn-secondary" data-preset="mensual">Preset 49 € (30d)</button>
+          <button type="button" class="btn btn-sm btn-blue" data-preset="trimestral">Preset 100 € (90d)</button>
+          <button type="button" class="btn btn-sm btn-amber" data-preset="trial">Preset Trial (5d)</button>
+        </div>
+      </div>
+      <form id="altaForm">
+        <div class="form-grid">
+          <div>
+            <label for="fEmail">Correo electrónico del cliente *</label>
+            <input id="fEmail" type="email" placeholder="gestoria@ejemplo.es" required>
+          </div>
+          <div>
+            <label for="fNombre">Nombre / Despacho</label>
+            <input id="fNombre" type="text" placeholder="Asesoría López S.L.">
+          </div>
+          <div>
+            <label for="fPlan">Plan</label>
+            <select id="fPlan">
+              <option value="mensual">Mensual Pro — 49 €/mes (30 días)</option>
+              <option value="trimestral" selected>Trimestral AEAT — 100 € / 3 meses (90 días)</option>
+              <option value="anual">Anual — 365 días</option>
+              <option value="trial">Trial gratuito — 5 días (50 consultas)</option>
+              <option value="fundador">Fundador / Admin — Ilimitado</option>
+            </select>
+          </div>
+          <div>
+            <label for="fDias">Días de vigencia</label>
+            <input id="fDias" type="number" min="1" max="3650" value="90" required>
+          </div>
+          <div>
+            <label for="fLimite">Cupo de consultas IA</label>
+            <input id="fLimite" type="number" min="10" max="100000" value="1000" required>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button id="btnAlta" type="submit" class="btn btn-primary" style="width:100%">Activar / Guardar Cliente</button>
+          </div>
+        </div>
+        <div class="checks-row">
+          <label><input type="checkbox" id="fEnviarEmail" checked> Enviar email en castellano (es-ES) con su clave FIA</label>
+          <label><input type="checkbox" id="fReiniciar" checked> Reiniciar contador de consultas a 0</label>
+          <label><input type="checkbox" id="fRegenerar"> Regenerar clave nueva</label>
+        </div>
+      </form>
+      <div id="altaResultado" class="sec-note hidden"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🤖 Robot QA España (11 Pruebas E2E)</h2>
+        <button id="btnRunQa" class="btn btn-blue btn-sm">▶ Ejecutar QA ahora</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--dim)">Verifica en vivo la web pública, manifest PWA, Service Worker, SEO/GEO, bloqueo del proxy cero-logs y 3 clientes virtuales españoles contra Claude Haiku 4.5. Protegido con <code>x-admin-secret</code>.</p>
+      <div id="qaSummary" class="sec-note" style="margin-top:10px">Pulsa <strong>Ejecutar QA ahora</strong> para lanzar una auditoría en tiempo real (~10–15 s).</div>
+      <div id="qaList" class="qa-list"></div>
+    </section>
+  </div>
+
+  <!-- LISTADO DE USUARIOS -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>👥 Usuarios y Claves (FiscoIA_Usuarios)</h2>
+      <span id="countShown" style="font-size:12.5px;color:var(--dim)">0 usuarios</span>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Buscar por email, nombre, clave FIA-... o plan...">
+      <div class="pill-bar" id="filterPills">
+        <button class="pill active" data-filter="todos">Todos</button>
+        <button class="pill" data-filter="pagos">Pagos activos</button>
+        <button class="pill" data-filter="trial">En Trial</button>
+        <button class="pill" data-filter="por_cerrar">Trial ≤2d</button>
+        <button class="pill" data-filter="vencidos">Vencidos / Susp.</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Plan / Estado</th>
+            <th>Vigencia</th>
+            <th>Uso IA</th>
+            <th>Clave personal</th>
+            <th>Acciones rápidas</th>
+          </tr>
+        </thead>
+        <tbody id="usersTbody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">Cargando usuarios...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ENDPOINT_ADMIN = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-admin-clave';
+  const ENDPOINT_QA = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-qa-run';
+  const SESSION_KEY = 'fiscoia_es_admin_secret_tab';
+
+  let allUsers = [];
+  let currentFilter = 'todos';
+  let toastTimer = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg, type = 'ok') {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = `toast ${type}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+  }
+
+  function getSecret() {
+    return sessionStorage.getItem(SESSION_KEY) || '';
+  }
+
+  function setSecret(val) {
+    if (val) sessionStorage.setItem(SESSION_KEY, val);
+    else sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  async function callAdmin(payload, customSecret) {
+    const secret = customSecret !== undefined ? customSecret : getSecret();
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const res = await fetch(ENDPOINT_ADMIN, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secret
+        },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch (_) { data = { ok: false, error: text || `HTTP ${res.status}` }; }
+      if (!res.ok || data.ok === false) {
+        const msg = data.error || data.mensaje || `Error HTTP ${res.status}`;
+        const err = new Error(msg);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  function renderKpis(kpis = {}, usuarios = []) {
+    $('kTotal').textContent = kpis.total ?? usuarios.length;
+    $('kPagos').textContent = kpis.activosPagos ?? 0;
+    $('kTrial').textContent = kpis.enTrial ?? 0;
+    $('kPorCerrar').textContent = kpis.trialPorCerrar ?? 0;
+    $('kCupo').textContent = kpis.cupoAlto80 ?? 0;
+    $('kVencidos').textContent = kpis.vencidos ?? 0;
+    $('kConsultas').textContent = Number(kpis.consultasTotales || 0).toLocaleString('es-ES');
+
+    // Estimación MRR orientativa en euros (mensual 49€, trimestral 33.33€/mes)
+    let mrr = 0;
+    for (const u of usuarios) {
+      if (!u.acceso) continue;
+      if (u.plan === 'mensual' || u.plan === 'pro') mrr += 49;
+      else if (u.plan === 'trimestral') mrr += 33.33;
+      else if (u.plan === 'anual') mrr += 30;
+    }
+    $('mrrEst').textContent = `MRR est.: ${Math.round(mrr).toLocaleString('es-ES')} €/mes`;
+  }
+
+  function badgeForUser(u) {
+    const plan = String(u.plan || '').toLowerCase();
+    if (plan === 'fundador' || plan === 'admin') return `<span class="tag tag-purple">★ ${esc(plan.toUpperCase())}</span>`;
+    if (!u.acceso) return `<span class="tag tag-red">● ${esc((plan || 'INACTIVO').toUpperCase())}</span>`;
+    if (plan === 'trial' || plan === 'gratis') {
+      return u.esTrialCerrar
+        ? `<span class="tag tag-amber">⏳ TRIAL (≤2d)</span>`
+        : `<span class="tag tag-blue">🧪 TRIAL</span>`;
+    }
+    return `<span class="tag tag-green">✓ ${esc(plan.toUpperCase())}</span>`;
+  }
+
+  function renderUsers() {
+    const q = ($('searchInput').value || '').trim().toLowerCase();
+    const filtered = allUsers.filter((u) => {
+      if (currentFilter === 'pagos' && !(['mensual', 'trimestral', 'anual', 'pro', 'estudio'].includes(u.plan) && u.acceso)) return false;
+      if (currentFilter === 'trial' && !((u.plan === 'trial' || u.plan === 'gratis') && u.acceso)) return false;
+      if (currentFilter === 'por_cerrar' && !u.esTrialCerrar) return false;
+      if (currentFilter === 'vencidos' && u.acceso) return false;
+      if (!q) return true;
+      const hay = `${u.email || ''} ${u.nombre || ''} ${u.plan || ''} ${u.codigoAcceso || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    $('countShown').textContent = `${filtered.length} de ${allUsers.length} usuarios`;
+    const tbody = $('usersTbody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">No hay usuarios que coincidan con el filtro actual.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((u) => {
+      const usadas = Number(u.usadasMesActual || 0);
+      const limite = Number(u.limiteMensual || 1000);
+      const pct = limite > 0 ? Math.min(100, Math.round((usadas / limite) * 100)) : 0;
+      const progCls = pct >= 90 ? 'prog crit' : pct >= 75 ? 'prog warn' : 'prog';
+      const venc = u.fechaVencimientoPago || '—';
+      const dias = u.diasRestantes != null ? `${u.diasRestantes}d` : '—';
+      const emailAttr = esc(u.email || '');
+      const nombreAttr = esc(u.nombre || '');
+      const claveAttr = esc(u.codigoAcceso || '');
+
+      return `<tr>
+        <td>
+          <div style="font-weight:700">${esc(u.nombre || 'Sin nombre')}</div>
+          <div class="mono" style="color:var(--dim)">${emailAttr}</div>
+        </td>
+        <td>
+          ${badgeForUser(u)}
+          <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${esc(u.motivo || '')}</div>
+        </td>
+        <td>
+          <div style="font-weight:700">${esc(dias)} restantes</div>
+          <div style="font-size:11.5px;color:var(--muted)">Vence: ${esc(venc)}</div>
+        </td>
+        <td>
+          <div><strong>${usadas.toLocaleString('es-ES')}</strong> / ${limite.toLocaleString('es-ES')} (${pct}%)</div>
+          <div class="${progCls}"><span style="width:${pct}%"></span></div>
+        </td>
+        <td>
+          <div class="mono" style="margin-bottom:4px">${claveAttr || '—'}</div>
+          ${claveAttr ? `<button type="button" class="btn btn-sm btn-secondary" data-act="copy" data-clave="${claveAttr}">Copiar</button>` : ''}
+        </td>
+        <td>
+          <div class="actions-cell">
+            <button type="button" class="btn btn-sm btn-primary" data-act="m49" data-email="${emailAttr}" data-nombre="${nombreAttr}">+30d (49 €)</button>
+            <button type="button" class="btn btn-sm btn-blue" data-act="t100" data-email="${emailAttr}" data-nombre="${nombreAttr}">+90d (100 €)</button>
+            <button type="button" class="btn btn-sm btn-amber" data-act="regen" data-email="${emailAttr}">Regenerar</button>
+            <button type="button" class="btn btn-sm btn-danger" data-act="susp" data-email="${emailAttr}">Suspender</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function refreshDashboard(silent = false) {
+    try {
+      const data = await callAdmin({ accion: 'listar' });
+      allUsers = Array.isArray(data.usuarios) ? data.usuarios : [];
+      renderKpis(data.kpis || {}, allUsers);
+      renderUsers();
+      const now = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      $('lastSync').textContent = `Última sincronización: ${now} · Hoy servidor: ${data.hoy || '—'}`;
+      if (!silent) showToast('Listado actualizado correctamente.');
+    } catch (err) {
+      if (err.status === 401 || err.status === 403 || err.status === 429) {
+        lockPanel(err.message);
+      } else {
+        showToast(err.message || 'No se pudo cargar el listado.', 'err');
+      }
+    }
+  }
+
+  function unlockPanel() {
+    $('loginShell').classList.add('hidden');
+    $('appShell').classList.remove('hidden');
+  }
+
+  function lockPanel(msg = '') {
+    setSecret('');
+    allUsers = [];
+    $('appShell').classList.add('hidden');
+    $('loginShell').classList.remove('hidden');
+    $('secretInput').value = '';
+    $('loginErr').textContent = msg;
+  }
+
+  // Login submit
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const secret = $('secretInput').value.trim();
+    if (!secret) return;
+    $('loginBtn').disabled = true;
+    $('loginErr').textContent = 'Verificando contraseña...';
+    try {
+      const data = await callAdmin({ accion: 'listar' }, secret);
+      setSecret(secret);
+      allUsers = Array.isArray(data.usuarios) ? data.usuarios : [];
+      renderKpis(data.kpis || {}, allUsers);
+      renderUsers();
+      $('lastSync').textContent = `Conectado · Hoy servidor: ${data.hoy || '—'}`;
+      $('loginErr').textContent = '';
+      unlockPanel();
+      showToast('Acceso de administrador verificado.');
+    } catch (err) {
+      $('loginErr').textContent = err.message || 'Contraseña incorrecta.';
+    } finally {
+      $('loginBtn').disabled = false;
+    }
+  });
+
+  // Logout & refresh
+  $('btnLogout').addEventListener('click', () => lockPanel('Sesión bloqueada manualmente.'));
+  $('btnRefresh').addEventListener('click', () => refreshDashboard(false));
+
+  // Presets de alta manual
+  function applyPreset(kind) {
+    if (kind === 'mensual') {
+      $('fPlan').value = 'mensual';
+      $('fDias').value = 30;
+      $('fLimite').value = 1000;
+    } else if (kind === 'trimestral') {
+      $('fPlan').value = 'trimestral';
+      $('fDias').value = 90;
+      $('fLimite').value = 1000;
+    } else if (kind === 'trial') {
+      $('fPlan').value = 'trial';
+      $('fDias').value = 5;
+      $('fLimite').value = 50;
+    }
+  }
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
+  $('fPlan').addEventListener('change', (e) => {
+    const v = e.target.value;
+    if (v === 'mensual') { $('fDias').value = 30; $('fLimite').value = 1000; }
+    else if (v === 'trimestral') { $('fDias').value = 90; $('fLimite').value = 1000; }
+    else if (v === 'anual') { $('fDias').value = 365; $('fLimite').value = 1000; }
+    else if (v === 'trial') { $('fDias').value = 5; $('fLimite').value = 50; }
+    else if (v === 'fundador') { $('fDias').value = 3650; $('fLimite').value = 100000; }
+  });
+
+  // Submit alta manual
+  $('altaForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('fEmail').value.trim().toLowerCase();
+    if (!email || !email.includes('@')) return showToast('Introduce un email válido.', 'err');
+    $('btnAlta').disabled = true;
+    try {
+      const payload = {
+        accion: 'alta',
+        email,
+        nombre: $('fNombre').value.trim(),
+        plan: $('fPlan').value,
+        dias: Number($('fDias').value) || 30,
+        limiteMensual: Number($('fLimite').value) || 1000,
+        enviarEmail: $('fEnviarEmail').checked,
+        reiniciarUsos: $('fReiniciar').checked,
+        regenerarClave: $('fRegenerar').checked
+      };
+      const res = await callAdmin(payload);
+      const box = $('altaResultado');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>✅ Cliente actualizado:</strong> ${esc(res.email || email)} · Plan <strong>${esc(res.plan || payload.plan)}</strong> · Clave: <code class="mono">${esc(res.codigoAcceso || '—')}</code> · Vence: ${esc(res.fechaVencimientoPago || '—')}`;
+      showToast(`Plan ${payload.plan} activado para ${email}`);
+      await refreshDashboard(true);
+    } catch (err) {
+      showToast(err.message || 'Error al activar cliente.', 'err');
+    } finally {
+      $('btnAlta').disabled = false;
+    }
+  });
+
+  // Filtros y búsqueda
+  $('searchInput').addEventListener('input', renderUsers);
+  $('filterPills').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderUsers();
+  });
+
+  // Acciones rápidas en tabla
+  $('usersTbody').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+
+    if (act === 'copy') {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.clave || '');
+        showToast('Clave copiada al portapapeles.');
+      } catch (_) {
+        showToast('No se pudo copiar automáticamente.', 'err');
+      }
+      return;
+    }
+
+    const email = btn.dataset.email;
+    const nombre = btn.dataset.nombre || '';
+    if (!email) return;
+
+    const confirmMap = {
+      m49: `¿Activar Plan Mensual Pro (49 € · +30 días · 1.000 consultas) para ${email} y enviarle email?`,
+      t100: `¿Activar Plan Trimestral AEAT (100 € · +90 días · 1.000 consultas) para ${email} y enviarle email?`,
+      regen: `¿Regenerar una nueva clave personal FIA-... para ${email} y enviársela por correo?`,
+      susp: `¿Suspender inmediatamente el acceso de ${email}?`
+    };
+    if (!window.confirm(confirmMap[act])) return;
+
+    btn.disabled = true;
+    try {
+      let payload;
+      if (act === 'm49') {
+        payload = { accion: 'alta', email, nombre, plan: 'mensual', dias: 30, limiteMensual: 1000, enviarEmail: true, reiniciarUsos: true };
+      } else if (act === 't100') {
+        payload = { accion: 'alta', email, nombre, plan: 'trimestral', dias: 90, limiteMensual: 1000, enviarEmail: true, reiniciarUsos: true };
+      } else if (act === 'regen') {
+        payload = { accion: 'regenerar', email, enviarEmail: true };
+      } else if (act === 'susp') {
+        payload = { accion: 'suspender', email };
+      }
+      await callAdmin(payload);
+      showToast(`Acción "${act}" ejecutada para ${email}.`);
+      await refreshDashboard(true);
+    } catch (err) {
+      showToast(err.message || 'Error al ejecutar la acción.', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Robot QA España
+  $('btnRunQa').addEventListener('click', async () => {
+    const btn = $('btnRunQa');
+    btn.disabled = true;
+    $('qaSummary').innerHTML = '⏳ Ejecutando 11 pruebas en vivo (web, proxy cero-logs y 3 clientes virtuales españoles)...';
+    $('qaList').innerHTML = '';
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 55000);
+    try {
+      const res = await fetch(ENDPOINT_QA, {
+        method: 'GET',
+        headers: { 'x-admin-secret': getSecret() },
+        signal: ctrl.signal
+      });
+      const data = await res.json();
+      if (!data.ok && data.error) throw new Error(data.error);
+      const checks = Array.isArray(data.checks) ? data.checks : [];
+      $('qaSummary').innerHTML = `${data.ok ? '✅' : '🚨'} Resultado: <strong>${esc(data.pasadas)}/${esc(data.total)} pruebas superadas</strong> (${esc(data.fallidas)} fallos).`;
+      $('qaList').innerHTML = checks.map((c) => `
+        <div class="qa-item ${c.ok ? 'ok' : 'fail'}">
+          <div>
+            <strong>${c.ok ? '✅' : '❌'} ${esc(c.name)}</strong>
+            <div style="color:var(--dim);margin-top:2px">${esc(c.detail || '')}</div>
+          </div>
+          <span class="mono" style="color:var(--muted);white-space:nowrap">${esc(c.status)} · ${esc(c.ms)}ms</span>
+        </div>
+      `).join('');
+      showToast(`Robot QA finalizado: ${data.pasadas}/${data.total} OK.`, data.ok ? 'ok' : 'err');
+    } catch (err) {
+      $('qaSummary').innerHTML = `❌ Error al ejecutar QA: ${esc(err.message || 'Timeout o sin respuesta')}`;
+      showToast(err.message || 'Error ejecutando Robot QA.', 'err');
+    } finally {
+      clearTimeout(t);
+      btn.disabled = false;
+    }
+  });
+
+  // Auto-unlock si ya hay sesión en esta pestaña
+  if (getSecret()) {
+    unlockPanel();
+    refreshDashboard(true);
+  }
+})();
+</script>
+</body>
+</html>
