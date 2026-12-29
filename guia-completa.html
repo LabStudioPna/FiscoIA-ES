@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Completa de FiscoIA España — Facturas AEAT, VeriFactu, Carpetas Q1–Q4 y Holded/Contasol</title>
+<meta name="description" content="Guía paso a paso para dominar FiscoIA España: acceso con Google, lotes de 50 facturas en EUR, QR VeriFactu, carpetas trimestrales Q1–Q4, Modelos 303/130/347 y exportación a AEAT, Holded, Quipu, Contasol y A3/Sage.">
+<link rel="canonical" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
+<link rel="alternate" hreflang="es-ES" href="https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html">
+<link rel="icon" href="./favicon.ico">
+<link rel="manifest" href="./manifest.json">
+<style>
+  :root{--bg:#070C17;--surface:#111A2A;--surface2:#182338;--border:#23324A;--text:#EAF0F8;--dim:#94A3B8;--green:#10B981;--blue:#60A5FA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:24px 16px 80px}
+  .wrap{max-width:900px;margin:0 auto}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:17px}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;font-weight:700;font-size:13px;padding:9px 15px;border-radius:9px;text-decoration:none}
+  .btn-sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.18;margin-bottom:12px}
+  h2{font-size:21px;color:#34D399;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:16px;color:#fff;margin:16px 0 6px}
+  p{color:var(--dim);margin-bottom:12px;font-size:14.5px}
+  ul,ol{margin:0 0 14px 20px;color:var(--dim);font-size:14.5px}
+  li{margin-bottom:6px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+  code{background:var(--surface2);padding:2px 6px;border-radius:5px;color:#93C5FD;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html" class="brand"><img src="./icon-192.png" alt="FiscoIA España"> FiscoIA España</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="./index.html" class="btn btn-sec">← Inicio</a>
+      <a href="./agente-contador.html" class="btn">Abrir Escritorio Fiscal →</a>
+    </div>
+  </div>
+
+  <h1>Guía Completa de FiscoIA España</h1>
+  <p>Todo lo que necesitas para exprimir el escritorio fiscal con IA para gestorías, asesorías, autónomos y pymes de España (AEAT · VeriFactu · Modelos 303, 130 y 347).</p>
+
+  <h2>1. Acceso en 10 segundos (cero API keys)</h2>
+  <div class="card">
+    <ol>
+      <li>Abre <a href="./agente-contador.html" style="color:#34D399">agente-contador.html</a> y pulsa <strong>Continuar con Google</strong>.</li>
+      <li>El sistema activa automáticamente tus <strong>5 días gratuitos (50 consultas IA)</strong> sin pedir tarjeta de crédito y genera tu clave personal (<code>FIA-XXXX-XXXX-XXXX-XXXX</code>).</li>
+      <li>No necesitas contratar ni pegar ninguna API key de Anthropic ni subir tu Certificado Digital FNMT.</li>
+    </ol>
+  </div>
+
+  <h2>2. Los 7 módulos del escritorio fiscal</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>💬 Chat Fiscal IA</h3>
+      <p>Analiza facturas PDF o fotos, detecta QR VeriFactu en local y responde dudas sobre LIVA, LIRPF, VeriFactu y AEAT. Incluye botón de <strong>Factura española de ejemplo en 1 clic</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>📦 Facturas y Lotes (50 PDFs)</h3>
+      <p>Arrastra hasta 50 facturas juntas (Recibidas o Emitidas), extrae NIF/CIF, Base, IVA (21/10/4%), IRPF (15/7%) y Recargo de Equivalencia, y exporta a <strong>AEAT, Holded, Quipu, Contasol o A3/Sage</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 Cruce Libro AEAT / SII</h3>
+      <p>Sube el CSV/Excel de tu Libro Registro o programa contable para cruzarlo 1 a 1 contra el lote sin gastar cupo IA y detectar faltantes, diferencias de IVA y avisos del <strong>Modelo 347 (&gt; 3.005,06 €)</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>📁 Carpetas Q1–Q4 y YYYY-MM</h3>
+      <p>Cada factura analizada se suma automáticamente a la carpeta trimestral y mensual del cliente. Descarga un Excel o un <strong>ZIP consolidado de toda la gestoría</strong> con todos los puentes contables.</p>
+    </div>
+    <div class="card">
+      <h3>📅 Calendario AEAT + Simulador</h3>
+      <p>Plazos oficiales de los Modelos 303, 130, 111, 115, 349, 390, 347, 100 y 200, más el simulador en tiempo real de <strong>Modelo 303 + Modelo 130 + Cuota RETA + Autónomo vs. S.L.</strong></p>
+    </div>
+    <div class="card">
+      <h3>💶 Divisas BCE y Tipos ES</h3>
+      <p>Conversor de facturas extranjeras a EUR y tabla interactiva de IVA (21/10/4/0%), IRPF (15/7/19%), Recargo de Equivalencia (5,2/1,4/0,5%) y regímenes territoriales (Canarias IGIC, IPSI, TicketBAI, Navarra).</p>
+    </div>
+  </div>
+
+  <h2>3. Privacidad RGPD y trabajo Multi-PC</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Proxy privado cero-logs:</strong> tus facturas viajan cifradas por HTTPS hacia Claude Haiku 4.5 con el guardado de ejecuciones desactivado.</li>
+      <li><strong>Datos en tu ordenador:</strong> clientes, análisis y carpetas Q1–Q4 viven localmente en tu navegador. Desde la pestaña <strong>Clientes</strong> puedes pulsar <em>Exportar Gestoría (.json)</em> para mover todo a otro PC en segundos.</li>
+      <li><strong>App instalable (PWA):</strong> instala FiscoIA España en Android, iPhone o escritorio desde el botón 📲 del asistente inferior.</li>
+    </ul>
+  </div>
+
+  <h2>4. Plan Pro en Euros (49 €/mes)</h2>
+  <div class="card">
+    <p>Al terminar la prueba de 5 días puedes activar el <strong>Plan Gestoría &amp; Autónomo Pro (49 €/mes)</strong> con hasta 1.000 consultas IA mensuales, motor Anthropic incluido, pago en euros con tarjeta europea/Apple Pay/SEPA y factura europea válida emitida mediante Merchant of Record (Lemon Squeezy / Stripe). Sin permanencia: si no renuevas, la cuenta se pausa el día 31.</p>
+    <p style="margin-bottom:0">¿Necesitas ayuda? Escríbenos por <a href="https://wa.me/5493435344597" target="_blank" rel="noopener" style="color:#34D399">WhatsApp</a> o a <a href="mailto:labstudio.pna@gmail.com" style="color:#34D399">labstudio.pna@gmail.com</a>.</p>
+  </div>
+</div>
+<script src="./bot-widget.js" defer></script>
+<script src="./tracker.js" defer></script>
+</body>
+</html>

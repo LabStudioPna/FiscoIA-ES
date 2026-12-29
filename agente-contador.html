@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FiscoIA España: escritorio fiscal con IA para gestorías, asesorías, autónomos y pymes. Extrae lotes de 50 facturas en EUR, genera Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage, controla Modelos 303, 130, 347 y VeriFactu.">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; connect-src 'self' blob: https://vps-6064485-x.dattaweb.com https://accounts.google.com https://open.er-api.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; object-src 'none'; manifest-src 'self'">
+<meta name="theme-color" content="#0A101C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FiscoIA España">
+<title>FiscoIA España — Escritorio Fiscal con IA | AEAT, VeriFactu, Modelo 303 y 130</title>
+<link rel="canonical" href="https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html">
+<link rel="alternate" hreflang="es-ES" href="https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html">
+<link rel="alternate" hreflang="x-default" href="https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="FiscoIA España">
+<meta property="og:url" content="https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html">
+<meta property="og:title" content="FiscoIA España — Escritorio Fiscal con IA para Gestorías y Autónomos">
+<meta property="og:description" content="Lotes de hasta 50 facturas en EUR, carpetas Q1–Q4, Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage. 5 días gratis sin tarjeta.">
+<meta property="og:image" content="https://labstudiopna.github.io/FiscoIA-ES/og-image.png">
+
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./favicon-180.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./agente.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('fiscoia_es_theme') || 'light';
+    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+</script>
+
+<!-- ONBOARDING / LOGIN GOOGLE 1 CLIC + CLAVE PERSONAL -->
+<div id="onboarding">
+  <div class="onboarding-card">
+    <img src="./icon-192.png" alt="FiscoIA España" style="width:54px;height:54px;border-radius:14px;display:block;margin:0 auto 14px;box-shadow:0 6px 20px rgba(16,185,129,.25);">
+    <div class="onboarding-title">Fisco<span style="color:var(--green)">IA</span> <span style="font-size:13px;vertical-align:middle;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,.15);color:var(--green);font-weight:700;">ESPAÑA</span></div>
+    <div class="onboarding-sub">Escritorio fiscal con IA para gestorías, asesorías, autónomos y pymes · AEAT · VeriFactu · Modelos 303, 130 y 347</div>
+
+    <div class="onboarding-features">
+      <div class="feature-pill">📦 Lotes de 50 facturas (PDF/Foto)</div>
+      <div class="feature-pill">🧾 IVA 21/10/4% · IRPF · Recargo Eq.</div>
+      <div class="feature-pill">📁 Carpetas Q1–Q4 + YYYY-MM</div>
+      <div class="feature-pill">📤 AEAT · Holded · Quipu · Contasol · A3</div>
+    </div>
+
+    <div id="google-login-section" style="margin:18px 0 14px;padding:16px;background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;text-align:center;">
+      <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:10px;">Paso 1 · Entra en 1 clic con tu cuenta de Google (5 días gratis sin tarjeta)</div>
+      <div id="google-signin-btn" style="display:flex;justify-content:center;min-height:44px;"></div>
+      <div id="google-user-badge" style="display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--green);border-radius:10px;padding:10px 12px;text-align:left;">
+        <div>
+          <div id="google-user-name" style="font-weight:700;font-size:13px;color:var(--text);"></div>
+          <div id="google-user-email" style="font-size:11.5px;color:var(--text-dim);"></div>
+        </div>
+        <button type="button" onclick="cerrarSesionGoogle()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer;">Cambiar</button>
+      </div>
+      <div id="google-trial-banner" style="display:none;margin-top:10px;font-size:12px;font-weight:600;color:var(--green);"></div>
+    </div>
+
+    <div id="paywall-box" style="display:none;margin:16px 0;padding:18px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.5);border-radius:12px;text-align:center;">
+      <div id="paywall-icon" style="font-size:32px;margin-bottom:8px;">⏰</div>
+      <div id="paywall-titulo" style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Tu prueba gratuita ha finalizado</div>
+      <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">Activa el Plan Gestoría &amp; Autónomo Pro para seguir analizando hasta 1.000 facturas/mes con IA incluida.</div>
+      <button type="button" id="eur-pay-link" onclick="return window.iniciarPagoEUR(event, this)" style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:10px;">💶 Activar Plan Pro — 49 €/mes (Tarjeta / SEPA · Sin permanencia)</button>
+      <div style="font-size:11.5px;color:var(--text-dim);">Pago seguro en euros con factura europea automática (Merchant of Record) · Si no renuevas, se pausa el día 31.</div>
+    </div>
+
+    <div id="clave-section">
+      <label class="key-label" for="api-key-input">Paso 2 · Tu clave personal de FiscoIA (se rellena sola al iniciar con Google)</label>
+      <div class="key-input-wrap">
+        <input type="password" id="api-key-input" class="key-input" placeholder="FIA-XXXX-XXXX-XXXX-XXXX" oninput="clearError()" autocomplete="off">
+        <button type="button" class="key-toggle" onclick="toggleKeyVisibility()" title="Mostrar / ocultar clave">👁️</button>
+      </div>
+      <div class="key-hint">
+        <strong>Cero API keys:</strong> nunca necesitas contratar API de Anthropic aparte.<br>
+        5 días gratis (50 consultas IA) sin tarjeta · Plan Pro 49 €/mes (1.000 consultas IA/mes).
+      </div>
+
+      <div class="key-error" id="key-error">⚠️ Comprueba haber iniciado sesión con Google y que tu clave personal (<code>FIA-XXXX-...</code>) corresponda a tu correo.</div>
+
+      <button class="enter-btn" id="enter-btn" onclick="tryEnter()">
+        <span id="enter-text">Validar clave y entrar →</span>
+      </button>
+    </div>
+
+    <div class="privacy-note">
+      🔒 <strong>Privacidad RGPD cero-logs:</strong> tus facturas viajan cifradas por HTTPS a través de nuestro proxy privado hacia Claude Haiku 4.5 <strong>sin almacenarse en logs ni en servidor</strong>. Tus carpetas Q1–Q4 viven localmente en tu navegador.
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="./icon-192.png" alt="FiscoIA España" style="width:36px;height:36px;border-radius:10px;">
+    <div>
+      <div class="logo-text">Fisco<span style="color:var(--text)">IA</span> <span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(16,185,129,.15);color:var(--green);vertical-align:middle;">ESPAÑA</span></div>
+      <div class="logo-sub">Escritorio Fiscal AEAT · VeriFactu</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-dot"></div>
+    <span class="status-text">Agente activo</span>
+    <a href="./guia-completa.html" target="_blank" rel="noopener" style="background:var(--surface2);color:var(--text);border:1.5px solid var(--border-strong);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">📖 Guía</a>
+    <button id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema claro/oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA ES</span>
+    </div>
+    <button type="button" id="btn-header-pagar-eur" onclick="return window.iniciarPagoEUR(event, this)" title="Contratar o renovar Plan Pro España (49 €/mes)" style="background:linear-gradient(135deg,#10B981,#059669);color:#03150E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-family:var(--sans);box-shadow:0 4px 12px rgba(16,185,129,0.28);">💶 Plan Pro · 49 €/mes</button>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" data-panel="chat" onclick="switchTab('chat')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Chat Fiscal IA
+  </button>
+  <button class="tab" data-panel="archivos" onclick="switchTab('archivos')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Facturas y Lotes
+  </button>
+  <button class="tab" data-panel="graficos" onclick="switchTab('graficos')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Gráficos
+  </button>
+  <button class="tab" data-panel="vencimientos" onclick="switchTab('vencimientos')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendario AEAT <span class="tab-badge" id="venc-badge">0</span>
+  </button>
+  <button class="tab" data-panel="cotizaciones" onclick="switchTab('cotizaciones'); cargarCotizaciones()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Divisas y Tipos ES
+  </button>
+  <button class="tab" data-panel="clientes" onclick="switchTab('clientes'); mostrarPanelClientes()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes
+  </button>
+  <button class="tab" data-panel="carpetas" onclick="switchTab('carpetas'); window.FiscoCarpetas && window.FiscoCarpetas.render()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Carpetas Q1–Q4
+  </button>
+</div>
+
+<div id="upsell-80-banner" style="display:none;background:rgba(245,158,11,0.14);border-bottom:1px solid rgba(245,158,11,0.45);padding:9px 20px;font-size:13px;color:var(--text);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+  <span id="upsell-80-text">⚡ Ya has utilizado más del 80% de tus consultas IA de este período.</span>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" onclick="return window.iniciarPagoEUR(event, this)" style="background:#F59E0B;color:#1F2937;border:none;padding:5px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Activar / Ampliar Plan Pro →</button>
+    <button type="button" onclick="document.getElementById('upsell-80-banner').style.display='none'" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:15px;">✕</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 1. PANEL CHAT FISCAL IA -->
+  <div class="panel active" id="panel-chat">
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg ai">
+        <div class="msg-avatar">ES</div>
+        <div class="msg-bubble">
+          <div class="label">// FiscoIA España · Asistente Fiscal AEAT</div>
+          <p style="color:var(--text);">¡Hola! Soy tu asistente fiscal y contable especializado en España. Puedo ayudarte a:</p>
+          <ul style="margin:10px 0 10px 20px;color:var(--text-dim);font-size:13px;line-height:1.95;">
+            <li>Analizar facturas completas, simplificadas y rectificativas (PDF o foto) con desglose de IVA (21%/10%/4%), IRPF (15%/7%) y Recargo de Equivalencia</li>
+            <li>Verificar códigos QR de <strong>VeriFactu (AEAT)</strong> en local antes de contabilizar</li>
+            <li>Preparar borradores de <strong>Modelo 303</strong> (IVA), <strong>Modelo 130</strong> (IRPF) y revisar operaciones del <strong>Modelo 347</strong></li>
+            <li>Detectar errores en facturas intracomunitarias (ROI/VIES) o inversión del sujeto pasivo</li>
+            <li>Exportar directamente a Excel, Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage</li>
+          </ul>
+          <div style="margin:14px 0 10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" onclick="probarFacturaEjemplo()" style="background:linear-gradient(135deg,#10B981,#14B8A6);color:#052016;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--sans);">✨ Probar con factura española de ejemplo (1 clic)</button>
+            <button type="button" onclick="accionRapidaGestoria('whatsapp_303')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);">💬 Mensaje cliente Modelo 303/130</button>
+            <button type="button" onclick="accionRapidaGestoria('verifactu_check')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);">🧾 Checklist VeriFactu AEAT</button>
+            <button type="button" onclick="accionRapidaGestoria('autonomo_vs_sl')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);">⚖️ Autónomo vs. S.L.</button>
+            <button type="button" onclick="accionRapidaGestoria('alegaciones_aeat')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--sans);">📝 Borrador alegaciones AEAT</button>
+          </div>
+          <div class="chips">
+            <span class="chip" onclick="sendChip('¿Cuándo aplico IRPF del 7% frente al 15% en facturas de nuevos autónomos en España?')">IRPF 7% vs 15%</span>
+            <span class="chip" onclick="sendChip('Explícame cómo funciona el Recargo de Equivalencia (5,2%, 1,4% y 0,5%) y cómo se contabiliza')">Recargo de Equivalencia</span>
+            <span class="chip" onclick="sendChip('¿Qué operaciones debo incluir y cuáles excluir en el Modelo 347 (> 3.005,06 €)?')">Modelo 347</span>
+            <span class="chip" onclick="sendChip('¿Cómo contabilizo una factura de servicios intracomunitaria con inversión del sujeto pasivo (Modelo 303 y 349)?')">Intracomunitaria ROI</span>
+            <span class="chip" onclick="sendChip('Resumen de requisitos obligatorios de VeriFactu (RD 1007/2023) para autónomos y pymes')">VeriFactu RD 1007/2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="file-preview" id="file-preview">
+        <span id="file-preview-name">factura.pdf</span>
+        <button class="remove-file" onclick="removeAttachment()">✕</button>
+      </div>
+      <div id="chat-cliente-activo-bar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;margin-bottom:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:12px;">
+        <span style="color:var(--text-dim);font-weight:600;white-space:nowrap;">📁 Sumar a carpeta:</span>
+        <select id="chat-cliente-activo-select" style="flex:1;min-width:180px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;"></select>
+        <button type="button" id="chat-nueva-carpeta-btn" style="background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;">+ Carpeta</button>
+        <button type="button" id="chat-ver-carpeta-btn" style="display:none;background:rgba(16,185,129,.16);color:#34D399;border:1px solid rgba(52,211,153,.4);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Ver expediente →</button>
+      </div>
+      <div class="input-row">
+        <div class="input-attach" onclick="document.getElementById('chat-file-input').click()" title="Adjuntar PDF, foto de factura, CSV o Excel">📎</div>
+        <input type="file" id="chat-file-input" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.xlsx,.xls" onchange="handleChatAttachment(event)">
+        <textarea class="chat-input" id="chat-input" placeholder="Consulta sobre AEAT, Modelo 303/130/347, VeriFactu, IVA, IRPF o sube una factura..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PANEL FACTURAS Y LOTES (50 PDFs + EXPORTADORES ESPAÑA + CRUCE AEAT) -->
+  <div class="panel" id="panel-archivos">
+    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <div class="drop-icon">📄</div>
+      <div class="drop-title">Arrastra tus facturas o libros Excel/CSV aquí</div>
+      <div class="drop-sub">Facturas PDF/JPG/PNG o Excel/CSV de movimientos · Máx. 10 MB por archivo</div>
+      <input type="file" id="file-input" multiple accept=".pdf,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.webp" onchange="handleFiles(event)">
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button type="button" onclick="descargarPlantillaEspana()" style="background:var(--green);color:#03150E;border:none;padding:10px 16px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--sans);">📥 Plantilla Excel España (.xlsx)</button>
+      <button type="button" onclick="exportarMovimientosExcel()" style="background:#10B981;border:none;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;font-family:var(--sans);">📊 Exportar Excel (Resumen 303/130)</button>
+      <button type="button" onclick="exportarMovimientosAEAT()" style="background:#2563EB;border:none;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;font-family:var(--sans);">📤 Libro Registro AEAT (.csv)</button>
+      <span style="font-size:12px;color:var(--text-dim);">Sube un Excel o CSV para actualizar el Panel Visual automáticamente</span>
+    </div>
+
+    <div id="files-section" style="display:none;margin-top:18px;">
+      <div class="section-title">Archivos cargados</div>
+      <div class="file-list" id="file-list"></div>
+
+      <div id="analysis-section" style="display:none;margin-top:16px;">
+        <div class="section-title">Resumen fiscal detectado (EUR)</div>
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <div class="card-label">Base Imponible</div>
+            <div class="card-value" id="card-base">0,00 €</div>
+            <div class="card-sub">Acumulado del archivo</div>
+          </div>
+          <div class="analysis-card">
+            <div class="card-label">Cuota IVA (Mod. 303)</div>
+            <div class="card-value" id="card-iva">0,00 €</div>
+            <div class="card-sub">21% · 10% · 4%</div>
+          </div>
+          <div class="analysis-card">
+            <div class="card-label">Retenciones IRPF</div>
+            <div class="card-value" style="color:var(--teal)" id="card-retenciones">0,00 €</div>
+            <div class="card-sub">15% · 7% · 19%</div>
+          </div>
+          <div class="analysis-card">
+            <div class="card-label">Facturas procesadas</div>
+            <div class="card-value" id="facturas-count">0</div>
+            <div class="card-sub">En esta sesión</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="analyze-btn" onclick="sendToChat('Analiza los datos fiscales cargados y prepárame un borrador de resumen para el Modelo 303 y Modelo 130 en España')">Auditar con IA →</button>
+          <button class="analyze-btn" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);" onclick="switchTab('graficos')">Ver en gráficos →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARGA POR LOTE (HASTA 50 FACTURAS) + PUENTES ESPAÑA -->
+    <div style="margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text);">📦 Carga por Lote de Facturas (hasta 50 PDFs o fotos a la vez)</div>
+          <div style="font-size:12.5px;color:var(--text-dim);margin-top:4px;">Arrastra todas las facturas del trimestre o mes → FiscoIA España extrae NIF/CIF, Base, IVA (21/10/4%), IRPF y Recargo Eq. → exporta en 1 clic a <strong>AEAT, Holded, Quipu, Contasol o A3/Sage</strong>.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="batch-libro-select" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:var(--sans);">
+            <option value="Recibidas">📥 Facturas Recibidas (Gastos)</option>
+            <option value="Emitidas">📤 Facturas Emitidas (Ingresos)</option>
+          </select>
+          <select id="batch-cliente-select" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:var(--sans);">
+            <option value="">— Cliente opcional —</option>
+          </select>
+          <button type="button" onclick="document.getElementById('batch-files-input').click()" style="background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--sans);">+ Elegir lote (PDF/Foto)</button>
+          <input type="file" id="batch-files-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" style="display:none" onchange="cargarArchivosLote(event)">
+        </div>
+      </div>
+
+      <div id="batch-dropzone" onclick="document.getElementById('batch-files-input').click()" ondragover="event.preventDefault();this.style.borderColor='var(--green)';" ondragleave="this.style.borderColor='var(--border)';" ondrop="handleBatchDrop(event)" style="border:2px dashed var(--border);border-radius:10px;padding:22px;text-align:center;cursor:pointer;background:var(--surface2);transition:border-color .15s;">
+        <div style="font-size:13.5px;font-weight:600;color:var(--text);" id="batch-queue-label">Arrastra aquí 5, 20 o 50 facturas españolas (PDF / JPG / PNG) para procesarlas en serie</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">Privacidad RGPD cero-logs: se procesan en memoria sin almacenarse en servidor.</div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+        <button type="button" id="btn-batch-run" onclick="procesarLoteFacturas()" disabled style="background:var(--green);color:#052016;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans);">▶ Procesar lote con IA</button>
+        <button type="button" id="btn-batch-stop" onclick="detenerLoteFacturas()" style="display:none;background:var(--red);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);">⏹ Detener cola</button>
+        <button type="button" onclick="limpiarLoteFacturas()" style="background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:12px;cursor:pointer;font-family:var(--sans);">Limpiar lote</button>
+        <span id="batch-progress-text" style="font-size:12.5px;color:var(--teal);font-weight:600;"></span>
+      </div>
+
+      <div id="batch-progress-bar-wrap" style="display:none;margin-top:10px;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;">
+        <div id="batch-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#1B3A6B,#10B981);transition:width .25s;"></div>
+      </div>
+
+      <div id="batch-results-wrap" style="display:none;margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div id="batch-totals-strip" style="font-size:13px;font-weight:600;color:var(--text);"></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" onclick="exportarLoteExcel()" style="background:#10B981;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">📊 Excel (.xlsx)</button>
+            <button type="button" onclick="exportarLotePuente('aeat')" style="background:#2563EB;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">📤 Libro AEAT (.csv)</button>
+            <button type="button" onclick="exportarLotePuente('holded')" style="background:#1B3A6B;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔗 Holded</button>
+            <button type="button" onclick="exportarLotePuente('quipu')" style="background:#0F766E;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔗 Quipu</button>
+            <button type="button" onclick="exportarLotePuente('contasol')" style="background:#6D28D9;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔗 Contasol</button>
+            <button type="button" onclick="exportarLotePuente('a3sage')" style="background:#B45309;color:#fff;border:none;border-radius:7px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔗 A3 / Sage</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+            <thead>
+              <tr style="background:var(--surface2);color:var(--text-dim);text-align:left;">
+                <th style="padding:8px 10px;">Fecha</th>
+                <th style="padding:8px 10px;">Tipo / Serie-Nro</th>
+                <th style="padding:8px 10px;">Emisor &amp; NIF/CIF</th>
+                <th style="padding:8px 10px;">Base Imp.</th>
+                <th style="padding:8px 10px;">IVA</th>
+                <th style="padding:8px 10px;">IRPF / RE</th>
+                <th style="padding:8px 10px;">Total EUR</th>
+                <th style="padding:8px 10px;">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRUCE AUTOMÁTICO CON LIBRO REGISTRO AEAT / SII / CSV GESTORÍA -->
+    <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text);">🔍 Cruce Automático con Libro Registro AEAT / SII / CSV de Gestoría</div>
+          <div style="font-size:12.5px;color:var(--text-dim);margin-top:4px;">Sube el CSV o Excel de facturas recibidas/emitidas (AEAT, SII, Holded, Contasol o A3). Cruza al instante contra tu lote sin gastar consultas IA y detecta faltantes, duplicados, diferencias de IVA y alertas del <strong>Modelo 347 (&gt; 3.005,06 €)</strong>.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" onclick="document.getElementById('aeat-csv-input').click()" style="background:#2563EB;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--sans);">📂 Subir CSV/Excel AEAT</button>
+          <input type="file" id="aeat-csv-input" accept=".csv,.xlsx,.xls" style="display:none" onchange="procesarLibroRegistroAEAT(event)">
+          <button type="button" id="btn-auditar-cruce-ia" onclick="auditarCruceConIA()" style="display:none;background:var(--green);color:#052016;border:none;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--sans);">🤖 Auditar diferencias con IA</button>
+        </div>
+      </div>
+      <div id="aeat-cruce-resumen" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- 3. PANEL GRÁFICOS -->
+  <div class="panel" id="panel-graficos">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div class="section-title">Panel Visual Fiscal (EUR)</div>
+      <div class="chart-controls">
+        <button class="chart-btn active" onclick="setChartPeriod('trimestral', this)">Trimestral (1T–4T)</button>
+        <button class="chart-btn" onclick="setChartPeriod('mensual', this)">Mensual</button>
+        <button class="chart-btn" onclick="setChartPeriod('anual', this)">Anual</button>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card full">
+        <div class="chart-card-title">// Evolución de Ingresos vs. Gastos (EUR)</div>
+        <div class="chart-wrap tall"><canvas id="chart-ingresos"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">// Desglose IVA (21% · 10% · 4%)</div>
+        <div class="chart-wrap"><canvas id="chart-iva"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">// Carga Fiscal (IVA · IRPF · Recargo Eq.)</div>
+        <div class="chart-wrap"><canvas id="chart-impuestos"></canvas></div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-card-title">// Retenciones IRPF y Pagos Fraccionados (Modelos 111 · 115 · 130)</div>
+        <div class="chart-wrap"><canvas id="chart-retenciones"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PANEL CALENDARIO FISCAL AEAT + SIMULADOR 303 / 130 / AUTÓNOMO VS SL -->
+  <div class="panel" id="panel-vencimientos">
+    <div class="venc-header">
+      <div>
+        <div class="section-title" id="titulo-calendario-aeat">Calendario Fiscal AEAT España · Modelos Trimestrales y Anuales</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">Plazos oficiales de la Agencia Tributaria (Modelos 303, 130, 111, 115, 349, 390, 347, 100 y 200)</div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:24px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:12px;font-weight:600;color:var(--text-dim);">📊 IVA ACUMULADO POR TRIMESTRE (Modelo 303 · de facturas analizadas)</div>
+        <button onclick="limpiarAcumuladoIVA()" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--text-dim);cursor:pointer;font-family:var(--sans);white-space:nowrap;">🔄 Nuevo Cliente / Limpiar</button>
+      </div>
+      <div id="panel-iva-por-mes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;font-size:12px;color:var(--text-dim);">Analiza facturas para ver el IVA acumulado por trimestre</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px;">
+      <div style="background:rgba(239,68,68,0.1);border:1px solid var(--red);border-radius:12px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span style="font-size:18px;">🔴</span><div style="font-weight:700;color:var(--red);">URGENTE (≤ 10 días)</div></div>
+        <div id="venc-urgentes" style="font-size:13px;line-height:1.6;color:var(--text);">Cargando...</div>
+      </div>
+      <div style="background:rgba(245,158,11,0.1);border:1px solid #F59E0B;border-radius:12px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span style="font-size:18px;">🟡</span><div style="font-weight:700;color:#D97706;">PRÓXIMOS (11–35 días)</div></div>
+        <div id="venc-proximo" style="font-size:13px;line-height:1.6;color:var(--text);">Cargando...</div>
+      </div>
+      <div style="background:rgba(16,185,129,0.1);border:1px solid var(--green);border-radius:12px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><span style="font-size:18px;">🟢</span><div style="font-weight:700;color:var(--green);">PLANIFICADOS (+35 días)</div></div>
+        <div id="venc-aldia" style="font-size:13px;line-height:1.6;color:var(--text);">Cargando...</div>
+      </div>
+    </div>
+
+    <!-- SIMULADOR FISCAL ESPAÑA: MODELO 303 + MODELO 130 + AUTÓNOMO VS SL -->
+    <div style="margin-bottom:26px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;">
+      <div style="margin-bottom:14px;">
+        <div style="font-size:16px;font-weight:700;color:var(--text);">🧮 Simulador Fiscal España · Modelo 303 + Modelo 130 + Autónomo vs. S.L.</div>
+        <div style="font-size:12.5px;color:var(--text-dim);margin-top:3px;">Estima en segundos la liquidación trimestral de IVA (Mod. 303), pago fraccionado de IRPF (Mod. 130), cuota RETA por ingresos reales y cuándo compensa constituir Sociedad Limitada (S.L.).</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;">
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px;">Ingresos trimestre sin IVA (€)</label>
+          <input id="sim-ingresos-q" type="number" min="0" step="500" value="15000" oninput="calcularSimuladorEspana()" style="width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13.5px;font-family:var(--mono);">
+        </div>
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px;">Gastos deducibles sin IVA (€)</label>
+          <input id="sim-gastos-q" type="number" min="0" step="250" value="4500" oninput="calcularSimuladorEspana()" style="width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13.5px;font-family:var(--mono);">
+        </div>
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px;">Tipo IVA principal</label>
+          <select id="sim-tipo-iva" onchange="calcularSimuladorEspana()" style="width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13px;">
+            <option value="21">21% (General)</option>
+            <option value="10">10% (Reducido)</option>
+            <option value="4">4% (Superreducido)</option>
+            <option value="0">0% (Exento / Export.)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px;">Retención IRPF en facturas</label>
+          <select id="sim-irpf-pct" onchange="calcularSimuladorEspana()" style="width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13px;">
+            <option value="15">15% (Profesional general)</option>
+            <option value="7">7% (Nuevo autónomo 3 años)</option>
+            <option value="0">0% (Actividad empresarial / sin ret.)</option>
+          </select>
+        </div>
+      </div>
+      <div id="sim-resultado-es" style="margin-top:14px;padding:16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:13px;color:var(--text-dim);"></div>
+    </div>
+
+    <div style="padding-top:18px;border-top:1px solid var(--border);">
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;">📋 Próximos vencimientos AEAT ordenados por fecha:</div>
+      <div class="venc-list" id="venc-list"></div>
+    </div>
+  </div>
+
+  <!-- 5. PANEL DIVISAS BCE Y TIPOS IMPOSITIVOS ESPAÑA -->
+  <div class="panel" id="panel-cotizaciones" style="flex-direction:column;padding:24px;gap:20px;overflow-y:auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="section-title">Tipos de Cambio EUR (Referencia BCE) y Tablas Fiscales España</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;" id="cotiz-hora">Actualizando...</div>
+      </div>
+      <button onclick="cargarCotizaciones()" style="background:var(--green);border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;color:#03150E;cursor:pointer;font-family:var(--sans);">🔄 Actualizar divisas</button>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:12px;">🇪🇺 Euro (EUR) frente a principales divisas de facturación internacional</div>
+      <div id="cotiz-eur-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;"></div>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:12px;">🔄 Convertidor de Facturas en Divisa Extranjera a EUR (PGC España)</div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="number" id="conv-monto" placeholder="Importe factura" value="1000" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;flex:1;min-width:120px;">
+          <select id="conv-moneda" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;min-width:140px;">
+            <option value="USD">🇺🇸 USD (Dólar)</option>
+            <option value="GBP">🇬🇧 GBP (Libra)</option>
+            <option value="CHF">🇨🇭 CHF (Franco Suizo)</option>
+            <option value="MXN">🇲🇽 MXN (Peso Mex.)</option>
+            <option value="ARS">🇦🇷 ARS (Peso Arg.)</option>
+            <option value="BRL">🇧🇷 BRL (Real)</option>
+            <option value="CAD">🇨🇦 CAD (Dólar Can.)</option>
+          </select>
+          <button onclick="convertirDivisaAEUR()" style="background:var(--green);border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;color:#03150E;cursor:pointer;">Convertir a EUR</button>
+        </div>
+        <div id="conv-resultado" style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:16px;text-align:center;color:var(--text-dim);font-size:13px;">
+          Introduce el importe de una factura en divisa extranjera para obtener el contravalor orientativo en euros.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:12px;">🇪🇸 Tipos Impositivos Oficiales España (2026–2027)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <select id="tipos-es-filtro" onchange="filtrarTiposEspana()" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13px;flex:1;min-width:220px;">
+          <option value="iva">IVA · Tipos General, Reducido, Superreducido y Exento</option>
+          <option value="irpf">IRPF · Retenciones en Facturas (15% · 7% · 19% · 2% · 1%)</option>
+          <option value="recargo">Recargo de Equivalencia (Comercio Minorista)</option>
+          <option value="territorial">Regímenes Especiales (Canarias IGIC · Ceuta/Melilla · País Vasco · Navarra)</option>
+        </select>
+      </div>
+      <div id="tipos-es-tabla" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 6. PANEL CARPETAS Q1-Q4 + YYYY-MM -->
+  <div class="panel" id="panel-carpetas" style="padding:24px;overflow-y:auto;flex-direction:column;gap:16px;"></div>
+
+  <!-- 7. PANEL CLIENTES CRM -->
+  <div class="panel" id="panel-clientes" style="padding:24px;overflow-y:auto;flex-direction:column;gap:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="section-title">👥 Cartera de Clientes (Autónomos y Pymes)</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;" id="clientes-contador">0 clientes registrados</div>
+      </div>
+      <button onclick="mostrarFormularioNuevoCliente()" style="background:var(--green);border:none;border-radius:8px;padding:10px 16px;font-size:12.5px;font-weight:700;color:#03150E;cursor:pointer;font-family:var(--sans);">+ Nuevo Cliente</button>
+    </div>
+
+    <div style="position:relative;">
+      <input type="text" id="clientes-buscar" placeholder="Buscar cliente por nombre, email o NIF/CIF..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--text);" oninput="filtrarClientes(this.value)">
+      <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:14px;">🔍</span>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:260px;">
+      <div id="clientes-lista-container" style="flex:1;display:grid;gap:12px;"></div>
+
+      <div id="clientes-detalles" style="display:none;flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <div class="section-title" id="detalle-nombre" style="font-size:18px;">Cliente</div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:4px;" id="detalle-nif">NIF/CIF: ---</div>
+          </div>
+          <button onclick="cerrarDetallesCliente()" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:20px;">✕</button>
+        </div>
+
+        <div style="background:var(--surface2);border-radius:8px;padding:12px;margin-bottom:16px;font-size:13px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><span style="color:var(--text-dim);">Email:</span><br><strong id="detalle-email" style="color:var(--text);">---</strong></div>
+            <div><span style="color:var(--text-dim);">Teléfono:</span><br><strong id="detalle-telefono" style="color:var(--text);">---</strong></div>
+            <div><span style="color:var(--text-dim);">Régimen Fiscal:</span><br><strong id="detalle-regimen" style="color:var(--text);">---</strong></div>
+            <div><span style="color:var(--text-dim);">Domicilio fiscal:</span><br><strong id="detalle-domicilio" style="color:var(--text);">---</strong></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+          <div style="background:rgba(16,185,129,0.1);border-radius:8px;padding:12px;text-align:center;">
+            <div style="font-size:12px;color:var(--text-dim);">Facturas</div>
+            <div style="font-size:20px;font-weight:bold;color:var(--green);" id="detalle-total-analisis">0</div>
+          </div>
+          <div style="background:rgba(37,99,235,0.1);border-radius:8px;padding:12px;text-align:center;">
+            <div style="font-size:12px;color:var(--text-dim);">Volumen EUR</div>
+            <div style="font-size:18px;font-weight:bold;color:var(--blue);" id="detalle-monto">0,00 €</div>
+          </div>
+          <div style="background:rgba(245,158,11,0.1);border-radius:8px;padding:12px;text-align:center;">
+            <div style="font-size:12px;color:var(--text-dim);">Última actividad</div>
+            <div style="font-size:16px;font-weight:bold;color:#F59E0B;" id="detalle-hace">Nunca</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:10px;text-transform:uppercase;">Últimas facturas del cliente</div>
+          <div id="detalle-analisis" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+          <button onclick="abrirCarpetaClienteActual()" style="background:var(--green);border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#03150E;cursor:pointer;">📁 Abrir carpeta Q1–Q4</button>
+          <button onclick="exportarClienteExcel()" style="background:var(--blue);border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;">📥 Exportar Excel</button>
+          <button onclick="exportarClientePDF()" style="background:#F59E0B;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;">📄 Informe PDF</button>
+          <button onclick="editarClienteModal()" style="background:var(--text-dim);border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;">✏️ Editar</button>
+          <button onclick="eliminarClienteConConfirm()" style="background:var(--red);border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;color:#fff;cursor:pointer;">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:8px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div style="font-size:12.5px;color:var(--text-dim);">
+        <strong style="color:var(--text);">☁️ Respaldo Multi-PC / Equipo:</strong> exporta toda la cartera, carpetas Q1–Q4 e historial en un único archivo JSON para moverlo a otro ordenador o compartirlo en tu gestoría.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="exportarGestoriaCompleta()" style="background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;">📤 Exportar Gestoría (.json)</button>
+        <button type="button" onclick="document.getElementById('import-gestoria-input').click()" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer;">📥 Importar Gestoría</button>
+        <input type="file" id="import-gestoria-input" accept=".json" style="display:none" onchange="importarGestoriaCompleta(event)">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================================
+// FISCOIA ESPAÑA v1.0 — MOTOR FISCAL, AUTH GOOGLE, PROXY CERO-LOGS & EXPORTADORES
+// ============================================================================
+const GOOGLE_CLIENT_ID = '770326349307-rv1uf77479oc8ejrsh3hmhkieqgous2o.apps.googleusercontent.com';
+const FISCOIA_ES_AUTH_WEBHOOK = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-auth';
+const FISCOIA_ES_ESTADO_WEBHOOK = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-estado';
+const FISCOIA_ES_PROXY_URL = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-proxy';
+const FISCOIA_ES_CHECKOUT_URL = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-es-crear-pago';
+
+const USER_STORAGE_KEY = 'fiscoia_es_user';
+const CODE_STORAGE_KEY = 'fiscoia_es_access_code';
+const CLIENTES_KEY = 'fiscoIA_ES_clientes';
+const HIST_KEY = 'fiscoIA_ES_analisisHistory';
+const ANALISIS_KEY = 'fiscoia_es_analisis_facturas';
+
+const SYSTEM_PROMPT_ES = `Eres FiscoIA España, un asistente fiscal y contable experto en normativa tributaria española (AEAT / Agencia Tributaria). Ayudas a gestorías, asesorías fiscales, autónomos y pymes en España en su trabajo diario.
+
+DOMINIO TÉCNICO OBLIGATORIO (ESPAÑA):
+- Organismo: AEAT (Agencia Estatal de Administración Tributaria / Hacienda), Sede Electrónica, Cl@ve, Certificado Digital FNMT.
+- Identificación fiscal: NIF, CIF, NIE, ROI (Registro de Operadores Intracomunitarios / VIES).
+- Facturación y VeriFactu: Factura Completa (F1), Factura Simplificada (F2), Factura Rectificativa (R1–R5), Real Decreto 1007/2023 (VeriFactu — sistemas informáticos de facturación, registro encadenado con hash y QR tributario), Ley Crea y Crece (factura electrónica B2B), SII (Suministro Inmediato de Información), TicketBAI (País Vasco).
+- Impuestos y Modelos oficiales:
+  * IVA: 21% (general), 10% (reducido), 4% (superreducido), 0% / exento / inversión del sujeto pasivo. Modelo 303 (trimestral/mensual), Modelo 390 (resumen anual), Modelo 349 (operaciones intracomunitarias).
+  * IRPF: Retenciones profesionales 15% general, 7% nuevos autónomos (año de inicio y los 2 siguientes), 19% alquileres (Modelo 115), 2% módulos, 1% agrícolas. Modelo 130 (pago fraccionado estimación directa), Modelo 131 (módulos), Modelo 111 (retenciones trabajadores/profesionales), Modelo 100 (Renta anual).
+  * Recargo de Equivalencia (comercio minorista): 5,2% (IVA 21%), 1,4% (IVA 10%), 0,5% (IVA 4%), 1,75% (tabaco).
+  * Modelo 347: Declaración anual de operaciones con terceras personas que superen 3.005,06 € anuales.
+  * Impuesto sobre Sociedades (IS): Modelo 200 (anual), Modelo 202 (pagos fraccionados), tipo general 25% / pymes y microempresas reducidos / 15% entidades de nueva creación.
+  * Regímenes territoriales: IGIC en Canarias (7% general), IPSI en Ceuta y Melilla, regímenes forales de País Vasco y Navarra.
+  * Seguridad Social: Cuota RETA de autónomos por tramos de rendimientos netos reales y Tarifa Plana.
+
+CAPACIDADES DE LECTURA DE ARCHIVOS:
+Puedes leer y analizar PDFs e imágenes de facturas adjuntas directamente. Extrae siempre datos concretos: Fecha expedición, Tipo de factura, Serie y Número, Emisor y NIF/CIF, Base Imponible (€), Tipo y Cuota de IVA, Retención IRPF (si aplica), Recargo de Equivalencia (si aplica), Total (€) y comprobación aritmética.
+
+ESTILO DE RESPUESTA:
+- Escribe siempre en castellano de España natural y profesional (tuteo respetuoso: "tú", "puedes", "presenta", nunca voseo argentino).
+- Importes en formato español europeo: 1.234,56 €.
+- Estructura clara: 1) Respuesta directa o tabla resumen fiscal, 2) Comprobaciones AEAT/VeriFactu, 3) Siguiente paso recomendado.
+- Cita normativa relevante (LIVA Ley 37/1992, LIRPF Ley 35/2006, RD 1619/2012, RD 1007/2023 VeriFactu) y recuerda brevemente cuando corresponda que el criterio final corresponde al asesor fiscal.`;
+
+let USER_API_KEY = '';
+let conversationHistory = [];
+let attachedFile = null;
+let attachedFileBase64 = null;
+let attachedFileType = null;
+let uploadedFiles = [];
+let charts = {};
+let currentPeriod = 'trimestral';
+let datosReales = null;
+let ultimaRespuestaIA = '';
+let ultimoArchivoAnalizado = null;
+let analisisAcumulados = [];
+let clienteSeleccionadoId = null;
+
+let fiscoBatchQueue = [];
+let fiscoBatchResults = [];
+let fiscoBatchCancel = false;
+let fiscoAeatRows = [];
+let fiscoUltimoCruce = null;
+let cotizacionesEUR = { USD: 1.09, GBP: 0.85, CHF: 0.94, MXN: 21.5, ARS: 1180, BRL: 6.3, CAD: 1.52 };
+
+function escHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function fmtEUR(n) {
+  return Number(n || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+}
+
+function parsearNumeroES(val) {
+  if (typeof val === 'number' && !isNaN(val)) return val;
+  let s = String(val ?? '').trim().replace(/[€$\s]/g, '');
+  if (!s) return 0;
+  if (s.includes(',') && s.includes('.')) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else s = s.replace(/,/g, '');
+  } else if (s.includes(',')) {
+    s = s.replace(',', '.');
+  }
+  const n = Number(s);
+  return isNaN(n) ? 0 : n;
+}
+
+// === TEMA CLARO / OSCURO ===
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('fiscoia_es_theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('fiscoia_es_theme', 'light');
+  }
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.innerHTML = theme === 'dark'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+}
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  applyTheme(isDark ? 'light' : 'dark');
+}
+
+// === SESIÓN GOOGLE + CLAVE PERSONAL + HABILITACIÓN ===
+function obtenerSesionFiscoIA() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || 'null');
+    if (raw && raw.email) return raw;
+  } catch (_) {}
+  return null;
+}
+
+function actualizarIndicadorCuenta(u) {
+  const el = document.getElementById('key-display');
+  if (!el || !u) return;
+  const plan = String(u.plan || 'gratis').toLowerCase();
+  const usadas = Number(u.usadasMesActual || 0);
+  const limite = Number(u.limiteMensual || (plan === 'gratis' ? 50 : 1000));
+  const dias = u.diasRestantes != null ? `${u.diasRestantes}d` : '';
+  el.textContent = `${plan === 'gratis' ? 'Prueba' : 'Pro'} · ${usadas}/${limite}${dias ? ' (' + dias + ')' : ''}`;
+
+  const banner = document.getElementById('upsell-80-banner');
+  const txt = document.getElementById('upsell-80-text');
+  if (banner && limite > 0 && (usadas / limite) >= 0.8 && plan !== 'admin' && plan !== 'fundador') {
+    if (txt) txt.textContent = `⚡ Has usado ${usadas} de ${limite} consultas IA (${Math.round((usadas / limite) * 100)}%). Activa o amplía tu Plan Pro para seguir sin pausas.`;
+    banner.style.display = 'flex';
+  }
+}
+
+function toggleKeyVisibility() {
+  const inp = document.getElementById('api-key-input');
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function clearError() {
+  const e = document.getElementById('key-error');
+  if (e) e.classList.remove('visible');
+}
+function mostrarErrorClave(msg) {
+  const e = document.getElementById('key-error');
+  if (!e) return;
+  e.textContent = '⚠️ ' + msg;
+  e.classList.add('visible');
+}
+
+function mostrarUsuarioLogueado(data) {
+  const btnC = document.getElementById('google-signin-btn');
+  const badge = document.getElementById('google-user-badge');
+  const nameEl = document.getElementById('google-user-name');
+  const emailEl = document.getElementById('google-user-email');
+  const trialEl = document.getElementById('google-trial-banner');
+  if (btnC) btnC.style.display = 'none';
+  if (badge) badge.style.display = 'flex';
+  if (nameEl) nameEl.textContent = data.nombre || data.email;
+  if (emailEl) emailEl.textContent = data.email;
+  if (trialEl && data.mensaje) {
+    trialEl.textContent = '✓ ' + data.mensaje;
+    trialEl.style.display = 'block';
+  }
+  if (data.codigoAcceso) {
+    USER_API_KEY = data.codigoAcceso;
+    localStorage.setItem(CODE_STORAGE_KEY, data.codigoAcceso);
+    const inp = document.getElementById('api-key-input');
+    if (inp) inp.value = data.codigoAcceso;
+  }
+  actualizarIndicadorCuenta(data);
+}
+
+function cerrarSesionGoogle() {
+  localStorage.removeItem(USER_STORAGE_KEY);
+  localStorage.removeItem(CODE_STORAGE_KEY);
+  USER_API_KEY = '';
+  const btnC = document.getElementById('google-signin-btn');
+  const badge = document.getElementById('google-user-badge');
+  const trialEl = document.getElementById('google-trial-banner');
+  if (btnC) btnC.style.display = 'flex';
+  if (badge) badge.style.display = 'none';
+  if (trialEl) trialEl.style.display = 'none';
+  const inp = document.getElementById('api-key-input');
+  if (inp) inp.value = '';
+  inicializarGoogleLogin();
+}
+
+function changeKey() {
+  const onb = document.getElementById('onboarding');
+  if (onb) onb.style.display = 'flex';
+  const u = obtenerSesionFiscoIA();
+  if (u) mostrarUsuarioLogueado(u);
+}
+
+function aplicarHabilitacion(datos) {
+  if (!datos) return;
+  const actual = obtenerSesionFiscoIA() || {};
+  const merged = { ...actual, ...datos };
+  if (merged.email) localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(merged));
+  actualizarIndicadorCuenta(merged);
+  const paywall = document.getElementById('paywall-box');
+  const detalle = document.getElementById('paywall-detalle');
+  const titulo = document.getElementById('paywall-titulo');
+  if (datos.acceso === false) {
+    if (paywall) paywall.style.display = 'block';
+    if (titulo) {
+      titulo.textContent = datos.motivo === 'limite_mensual_alcanzado'
+        ? 'Cupo mensual de consultas alcanzado'
+        : datos.motivo === 'pago_vencido'
+          ? 'Tu suscripción mensual ha vencido'
+          : 'Tu prueba gratuita de 5 días ha finalizado';
+    }
+    if (detalle && datos.mensaje) detalle.textContent = datos.mensaje;
+    const onb = document.getElementById('onboarding');
+    if (onb) onb.style.display = 'flex';
+  } else {
+    if (paywall) paywall.style.display = 'none';
+  }
+}
+
+async function manejarLoginGoogle(response) {
+  const credential = response && response.credential;
+  if (!credential) return;
+  clearError();
+  const trialEl = document.getElementById('google-trial-banner');
+  if (trialEl) { trialEl.textContent = '⏳ Verificando tu cuenta con Google...'; trialEl.style.display = 'block'; }
+  try {
+    const res = await fetch(FISCOIA_ES_AUTH_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential, product: 'FiscoIA-ES' })
+    });
+    const data = await res.json();
+    if (!res.ok || data.ok === false || !data.email) {
+      mostrarErrorClave(data.error || data.mensaje || 'No se pudo validar tu sesión de Google.');
+      return;
+    }
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(data));
+    if (data.codigoAcceso) {
+      USER_API_KEY = data.codigoAcceso;
+      localStorage.setItem(CODE_STORAGE_KEY, data.codigoAcceso);
+    }
+    mostrarUsuarioLogueado(data);
+    aplicarHabilitacion(data);
+    if (data.acceso !== false && data.codigoAcceso) {
+      document.getElementById('onboarding').style.display = 'none';
+    }
+  } catch (err) {
+    mostrarErrorClave('Error de conexión con el servidor de acceso. Inténtalo de nuevo.');
+  }
+}
+
+function inicializarGoogleLogin() {
+  if (typeof google === 'undefined' || !google.accounts || !google.accounts.id) {
+    setTimeout(inicializarGoogleLogin, 400);
+    return;
+  }
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: manejarLoginGoogle
+  });
+  const btnContainer = document.getElementById('google-signin-btn');
+  if (btnContainer) {
+    btnContainer.innerHTML = '';
+    google.accounts.id.renderButton(btnContainer, { theme: 'outline', size: 'large', text: 'continue_with', locale: 'es', width: 300 });
+  }
+}
+
+async function tryEnter() {
+  const sesion = obtenerSesionFiscoIA();
+  const email = (sesion && sesion.email || '').trim().toLowerCase();
+  const clave = (document.getElementById('api-key-input')?.value || '').trim().toUpperCase();
+  if (!email) {
+    mostrarErrorClave('Primero inicia sesión con tu cuenta de Google en el Paso 1.');
+    return;
+  }
+  if (!clave) {
+    mostrarErrorClave('Introduce tu clave personal de FiscoIA (formato FIA-XXXX-XXXX-XXXX-XXXX).');
+    return;
+  }
+  const btn = document.getElementById('enter-btn');
+  const txt = document.getElementById('enter-text');
+  if (btn) btn.disabled = true;
+  if (txt) txt.textContent = 'Validando acceso...';
+  try {
+    const resp = await fetch(FISCOIA_ES_PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, codigoAcceso: clave, product: 'FiscoIA-ES', modo: 'validar' })
+    });
+    const data = await resp.json();
+    if (!resp.ok || data.ok === false || data.acceso === false) {
+      aplicarHabilitacion({ ...sesion, acceso: false, motivo: data.motivo, mensaje: data.error || data.mensaje });
+      mostrarErrorClave(data.error || data.mensaje || 'Clave no válida o suscripción inactiva.');
+      return;
+    }
+    const upd = { ...sesion, ...data, email, codigoAcceso: clave, acceso: true };
+    USER_API_KEY = clave;
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(upd));
+    localStorage.setItem(CODE_STORAGE_KEY, clave);
+    actualizarIndicadorCuenta(upd);
+    document.getElementById('onboarding').style.display = 'none';
+  } catch (e) {
+    mostrarErrorClave('No se pudo conectar para validar la clave. Comprueba tu conexión.');
+  } finally {
+    if (btn) btn.disabled = false;
+    if (txt) txt.textContent = 'Validar clave y entrar →';
+  }
+}
+
+async function revalidarUsuario() {
+  const sesion = obtenerSesionFiscoIA();
+  if (!sesion || !sesion.email || !sesion.codigoAcceso) return;
+  try {
+    const url = `${FISCOIA_ES_ESTADO_WEBHOOK}?email=${encodeURIComponent(sesion.email)}&codigoAcceso=${encodeURIComponent(sesion.codigoAcceso)}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+    if (resp.ok && data && typeof data.acceso === 'boolean') {
+      aplicarHabilitacion({ ...sesion, ...data });
+    }
+  } catch (_) {}
+}
+
+// === TABS ===
+function switchTab(tabName) {
+  document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
+  const panel = document.getElementById('panel-' + tabName);
+  const tab = document.querySelector(`[data-panel="${tabName}"]`);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('active');
+
+  if (tabName === 'graficos') initCharts();
+  if (tabName === 'cotizaciones') { cargarCotizaciones(); filtrarTiposEspana(); }
+  if (tabName === 'vencimientos') { renderVencimientos(); calcularSimuladorEspana(); }
+  if (tabName === 'carpetas' && window.FiscoCarpetas) window.FiscoCarpetas.render();
+  if (tabName === 'clientes') mostrarPanelClientes();
+}
+
+// === CHAT + EJEMPLO ESPAÑA + ACCIONES RÁPIDAS ===
+function probarFacturaEjemplo() {
+  const promptEjemplo = `Analiza esta FACTURA COMPLETA ESPAÑOLA DE EJEMPLO (como si fuese un PDF recién subido) y devuélveme el desglose completo listo para Libro Registro AEAT y Modelo 303/130:
+
+Emisor: CONSULTORA IBÉRICA DIGITAL S.L. · NIF/CIF: B87451209 · Domicilio: C/ Velázquez 45, 28001 Madrid
+Factura Completa Nº: F26-000184 · Fecha de expedición: 15/10/2026 · VeriFactu ID: VF-2026-B87451209-184
+Receptor: ESTUDIO PROFESIONAL GARCÍA · NIF: 45891234Z · Madrid
+Conceptos:
+- Servicios de consultoría fiscal y migración contable: Base Imponible 21% = 1.500,00 € | Cuota IVA 21% = 315,00 €
+- Licencia software facturación VeriFactu anual: Base Imponible 21% = 300,00 € | Cuota IVA 21% = 63,00 €
+Retención IRPF profesional (15% sobre Base Imponible 1.800,00 €): -270,00 €
+TOTAL FACTURA A PAGAR: 1.908,00 €
+
+Indícame: 1) Tabla resumen para Libro Registro AEAT (Base, IVA 21%, IRPF 15%, Total), 2) Validación aritmética y fiscal (Modelos 303, 111 y 130), 3) Qué comprobar respecto a VeriFactu y Modelo 347 antes de contabilizar.`;
+  sendChip(promptEjemplo);
+}
+
+function accionRapidaGestoria(tipo) {
+  const prompts = {
+    whatsapp_303: 'Redacta un mensaje claro, cercano y profesional en español de España para enviar por WhatsApp o email a un cliente autónomo o pyme informándole su resultado trimestral del Modelo 303 (IVA) y Modelo 130 (IRPF). Incluye marcadores entre corchetes para IVA repercutido, IVA soportado, resultado a ingresar/compensar, fecha límite de domiciliación AEAT (día 15) y plazo general (día 20).',
+    verifactu_check: 'Dame un checklist práctico y actualizado sobre VeriFactu (RD 1007/2023) en España: qué deben cumplir los programas de facturación, cómo funciona el QR tributario de la AEAT, diferencia entre modalidad VERI*FACTU y No-VERI*FACTU, y pasos clave para preparar a mis clientes autónomos y pymes sin sanciones.',
+    autonomo_vs_sl: 'Hazme una comparativa práctica para explicar a un cliente autónomo que supera los 45.000–60.000 € de beneficio neto anual cuándo compensa pasar a Sociedad Limitada (S.L.): IRPF progresivo vs. Impuesto sobre Sociedades (15% nueva creación / 23%–25%), cuota RETA societario, costes de gestoría y responsabilidad patrimonial.',
+    alegaciones_aeat: 'Prepara un borrador formal de escrito de contestación a un requerimiento o propuesta de liquidación provisional de la AEAT (Procedimiento de comprobación limitada del Modelo 303 o deducibilidad de gastos en IRPF). Déjame los campos de NIF, CSV del requerimiento, número de expediente y alegaciones entre corchetes.'
+  };
+  if (prompts[tipo]) sendChip(prompts[tipo]);
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+function sendChip(text) {
+  const inp = document.getElementById('chat-input');
+  if (inp) inp.value = text;
+  sendMessage();
+}
+function sendToChat(text) {
+  switchTab('chat');
+  sendChip(text);
+}
+
+function handleChatAttachment(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (/\.(xlsx|xls|csv)$/i.test(file.name)) {
+    leerExcelYActualizarGraficos(file);
+    return;
+  }
+  processAttachment(file);
+}
+
+function processAttachment(file) {
+  attachedFile = file;
+  attachedFileType = file.type;
+  const preview = document.getElementById('file-preview');
+  document.getElementById('file-preview-name').textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+  preview.classList.add('visible');
+  const reader = new FileReader();
+  reader.onload = (e) => { attachedFileBase64 = String(e.target.result || '').split(',')[1]; };
+  reader.readAsDataURL(file);
+}
+
+function removeAttachment() {
+  attachedFile = null;
+  attachedFileBase64 = null;
+  attachedFileType = null;
+  document.getElementById('file-preview').classList.remove('visible');
+  document.getElementById('chat-file-input').value = '';
+}
+
+// === LECTURA LOCAL DE QR VERIFACTU AEAT (100% CLIENT-SIDE CON jsQR) ===
+function leerQRDeImagen(file) {
+  return new Promise((resolve) => {
+    if (typeof jsQR === 'undefined' || !file || !file.type.startsWith('image/')) { resolve(null); return; }
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    const limpiar = () => URL.revokeObjectURL(url);
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = jsQR(imageData.data, imageData.width, imageData.height);
+        limpiar();
+        resolve(res ? res.data : null);
+      } catch (_) { limpiar(); resolve(null); }
+    };
+    img.onerror = () => { limpiar(); resolve(null); };
+    img.src = url;
+  });
+}
+
+function parsearQRVeriFactu(textoQR) {
+  try {
+    const u = new URL(textoQR);
+    const host = u.hostname.toLowerCase();
+    const isAEAT = host.includes('agenciatributaria.gob.es') || host.includes('aeat.es') || u.pathname.toLowerCase().includes('validarqr');
+    const nif = u.searchParams.get('nif');
+    const numserie = u.searchParams.get('numserie');
+    const fecha = u.searchParams.get('fecha');
+    const importe = u.searchParams.get('importe');
+    if (isAEAT || (nif && numserie)) {
+      return { urlOriginal: textoQR, nif: nif || '-', numserie: numserie || '-', fecha: fecha || '-', importe: importe || '-' };
+    }
+    return null;
+  } catch (_) { return null; }
+}
+
+function mostrarPanelQRVeriFactu(qr) {
+  const html = `
+    <div style="background:var(--surface2);border:1.5px solid var(--green);border-radius:10px;padding:14px 16px;margin-top:8px;font-size:13px;">
+      <div style="font-weight:700;color:var(--green);margin-bottom:8px;">✅ QR Tributario VeriFactu (AEAT) detectado en local</div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;color:var(--text);">
+        <span style="color:var(--text-dim);">NIF Emisor:</span><span><strong>${escHtml(qr.nif)}</strong></span>
+        <span style="color:var(--text-dim);">Serie / Número:</span><span>${escHtml(qr.numserie)}</span>
+        <span style="color:var(--text-dim);">Fecha expedición:</span><span>${escHtml(qr.fecha)}</span>
+        <span style="color:var(--text-dim);">Importe total:</span><span><strong>${escHtml(qr.importe)} €</strong></span>
+      </div>
+      <a href="${escHtml(qr.urlOriginal)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--green);color:#03150E;padding:8px 14px;border-radius:6px;font-weight:700;text-decoration:none;font-size:12px;">🔎 Cotejar en Sede Electrónica AEAT →</a>
+      <div style="color:var(--text-dim);font-size:11px;margin-top:6px;">Lectura 100% local en tu navegador (sin enviar datos a terceros) conforme al formato QR RD 1007/2023.</div>
+    </div>`;
+  appendMsg('ai', `__QR_PANEL__${html}`);
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text && !attachedFile) return;
+
+  const sesion = obtenerSesionFiscoIA();
+  const email = (sesion && sesion.email || '').trim().toLowerCase();
+  const codigoAcceso = (sesion && sesion.codigoAcceso || USER_API_KEY || localStorage.getItem(CODE_STORAGE_KEY) || '').trim().toUpperCase();
+  if (!email || !codigoAcceso) {
+    changeKey();
+    return;
+  }
+
+  const sendBtn = document.getElementById('send-btn');
+  sendBtn.disabled = true;
+
+  if (attachedFile && !attachedFileBase64) {
+    await new Promise((resolve) => {
+      const r = new FileReader();
+      r.onload = (e) => { attachedFileBase64 = String(e.target.result || '').split(',')[1]; resolve(); };
+      r.readAsDataURL(attachedFile);
+    });
+  }
+
+  const currentFile = attachedFile;
+  const currentB64 = attachedFileBase64;
+  const currentType = attachedFileType;
+  const fileName = currentFile ? currentFile.name : null;
+
+  appendMsg('user', text || `Analizar factura adjunta: ${fileName}`, fileName);
+  input.value = '';
+  input.style.height = 'auto';
+  removeAttachment();
+
+  if (currentFile && currentFile.type.startsWith('image/')) {
+    const rawQr = await leerQRDeImagen(currentFile);
+    const parsedQr = rawQr ? parsearQRVeriFactu(rawQr) : null;
+    if (parsedQr) mostrarPanelQRVeriFactu(parsedQr);
+  }
+
+  const userContent = [];
+  if (currentFile && currentB64) {
+    const isPdf = currentType === 'application/pdf' || /\.pdf$/i.test(fileName || '');
+    userContent.push(isPdf
+      ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: currentB64 } }
+      : { type: 'image', source: { type: 'base64', media_type: currentType || 'image/jpeg', data: currentB64 } });
+  }
+  userContent.push({ type: 'text', text: text || 'Analiza esta factura española: extrae Fecha, Serie/Número, Emisor, NIF/CIF, Base Imponible, Tipo y Cuota de IVA (21/10/4%), Retención IRPF (si aplica), Recargo de Equivalencia (si aplica), Total EUR y validaciones AEAT/VeriFactu.' });
+
+  conversationHistory.push({ role: 'user', content: userContent });
+  if (conversationHistory.length > 20) conversationHistory = conversationHistory.slice(-20);
+
+  const typingId = appendTyping();
+  try {
+    const resp = await fetch(FISCOIA_ES_PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        codigoAcceso,
+        product: 'FiscoIA-ES',
+        modo: 'chat',
+        payload: {
+          system: SYSTEM_PROMPT_ES,
+          max_tokens: 2048,
+          messages: conversationHistory
+        }
+      })
+    });
+    const data = await resp.json();
+    removeTyping(typingId);
+
+    if (!resp.ok || data.ok === false) {
+      conversationHistory.pop();
+      if (['trial_vencido', 'pago_vencido', 'limite_mensual_alcanzado', 'cuenta_suspendida'].includes(data.motivo)) {
+        aplicarHabilitacion({ ...sesion, acceso: false, motivo: data.motivo, mensaje: data.error });
+      }
+      appendMsg('ai', `⚠️ ${data.error || 'No se pudo completar la consulta en este momento.'}`);
+      return;
+    }
+
+    if (data.uso) {
+      const upd = { ...sesion, usadasMesActual: data.uso.usadas, limiteMensual: data.uso.limite, plan: data.uso.plan || sesion.plan, diasRestantes: data.uso.diasRestantes ?? sesion.diasRestantes };
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(upd));
+      actualizarIndicadorCuenta(upd);
+    }
+
+    const reply = data.texto || (data.content && data.content[0] && data.content[0].text) || 'Sin respuesta.';
+    conversationHistory.push({ role: 'assistant', content: reply });
+    ultimaRespuestaIA = reply;
+    ultimoArchivoAnalizado = fileName;
+    appendMsg('ai', reply, fileName, true);
+
+    // Extraer datos fiscales de la respuesta y acumular en IVA/Carpetas
+    const datos = extraerDatosDelAnalisisES(reply);
+    if (datos && (datos.total > 0 || datos.iva > 0 || datos.base > 0)) {
+      analisisAcumulados.push({ ...datos, archivo: fileName || 'Consulta_Chat' });
+      guardarAnalisisFactura(datos);
+      if (window.FiscoCarpetas) window.FiscoCarpetas.autoRegistrarDesdeChat(datos, fileName);
+      const fc = document.getElementById('facturas-count');
+      if (fc) fc.textContent = String(analisisAcumulados.length);
+    }
+  } catch (err) {
+    removeTyping(typingId);
+    conversationHistory.pop();
+    appendMsg('ai', '⚠️ Error de conexión con el servidor IA. Comprueba tu conexión e inténtalo de nuevo.');
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+function formatMessage(text) {
+  let html = escHtml(text);
+  html = html.replace(/^###\s+(.+)$/gm, '<h4 style="margin:10px 0 6px;color:var(--green);font-size:14px;">$1</h4>');
+  html = html.replace(/^##\s+(.+)$/gm, '<h3 style="margin:12px 0 6px;color:var(--text);font-size:15px;">$1</h3>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/`([^`]+)`/g, '<code style="background:var(--surface2);padding:2px 5px;border-radius:4px;font-family:var(--mono);font-size:12px;">$1</code>');
+  html = html.replace(/\n/g, '<br>');
+  return html;
+}
+
+function appendMsg(role, text, fileName, withExportBtns = false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if (role === 'ai' && String(text).startsWith('__QR_PANEL__')) {
+    div.innerHTML = `<div class="msg-avatar">ES</div><div class="msg-bubble">${text.replace('__QR_PANEL__', '')}</div>`;
+  } else {
+    const badge = fileName ? `<div style="font-size:11px;color:var(--green);margin-bottom:6px;font-family:var(--mono);">📎 ${escHtml(fileName)}</div>` : '';
+    const btns = (role === 'ai' && withExportBtns)
+      ? `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+          <button type="button" onclick="exportarAnalisisFacturaExcel()" style="background:var(--green);color:#03150E;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">📊 Exportar Excel</button>
+          <button type="button" onclick="exportarPDF()" style="background:var(--blue);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">📄 Descargar PDF</button>
+        </div>`
+      : '';
+    div.innerHTML = `<div class="msg-avatar">${role === 'user' ? 'TÚ' : 'ES'}</div><div class="msg-bubble">${badge}${formatMessage(text)}${btns}</div>`;
+  }
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function appendTyping() {
+  const id = 'typing-' + Date.now();
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = id;
+  div.className = 'msg ai';
+  div.innerHTML = '<div class="msg-avatar">ES</div><div class="msg-bubble"><span style="color:var(--text-dim);font-style:italic;">Analizando conforme a normativa AEAT...</span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function extraerDatosDelAnalisisES(texto) {
+  const t = String(texto || '');
+  const findNum = (re) => {
+    const m = t.match(re);
+    return m ? parsearNumeroES(m[1]) : 0;
+  };
+  const fechaM = t.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+  const nifM = t.match(/(?:NIF|CIF|NIE)[^A-Z0-9]{1,8}([A-Z]?\d{7,8}[A-Z0-9]?)/i);
+  const emisorM = t.match(/(?:Emisor|Proveedor|Raz[oó]n Social)[:\s*]+([^\n|·]{3,60})/i);
+  const base = findNum(/Base\s+Imponible[^0-9]{0,20}([\d.,]+)\s*€/i) || findNum(/Base\s+Imponible[^0-9]{0,12}([\d.,]+)/i);
+  const iva = findNum(/(?:Cuota\s+IVA|IVA\s*(?:21%|10%|4%)?)[^0-9]{0,20}([\d.,]+)\s*€/i);
+  const irpf = findNum(/(?:IRPF|Retenci[oó]n\s+IRPF)[^0-9]{0,25}-?([\d.,]+)\s*€/i);
+  const recargoEq = findNum(/Recargo\s+de\s+Equivalencia[^0-9]{0,20}([\d.,]+)\s*€/i);
+  const total = findNum(/TOTAL[^0-9]{0,25}([\d.,]+)\s*€/i) || (base + iva + recargoEq - irpf);
+  return {
+    fecha: fechaM ? fechaM[1] : new Date().toLocaleDateString('es-ES'),
+    emisor: emisorM ? emisorM[1].replace(/\*/g, '').trim() : 'Factura analizada',
+    nif: nifM ? nifM[1].toUpperCase() : '',
+    tipo: /simplificada/i.test(t) ? 'Factura Simplificada' : (/rectificativa/i.test(t) ? 'Factura Rectificativa' : 'Factura Completa'),
+    base,
+    iva,
+    irpf,
+    recargoEq,
+    total
+  };
+}
+
+function exportarAnalisisFacturaExcel() {
+  if (!ultimaRespuestaIA || typeof XLSX === 'undefined') return;
+  const d = extraerDatosDelAnalisisES(ultimaRespuestaIA);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{
+    Fecha: d.fecha, Tipo: d.tipo, Emisor: d.emisor, NIF_CIF: d.nif,
+    Base_Imponible_EUR: d.base, Cuota_IVA_EUR: d.iva, Recargo_Eq_EUR: d.recargoEq, Retencion_IRPF_EUR: d.irpf, Total_EUR: d.total
+  }]), 'Factura_AEAT');
+  XLSX.writeFile(wb, `FiscoIA_ES_Analisis_${new Date().toISOString().slice(0, 10)}.xlsx`);
+}
+
+function exportarPDF() {
+  if (!ultimaRespuestaIA || !window.jspdf) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFontSize(16);
+  doc.text('FiscoIA España — Informe Fiscal AEAT', 14, 18);
+  doc.setFontSize(10);
+  doc.setTextColor(100);
+  doc.text(`Generado el ${new Date().toLocaleString('es-ES')} · Cero-logs RGPD`, 14, 25);
+  doc.setTextColor(20);
+  doc.setFontSize(10);
+  const lines = doc.splitTextToSize(ultimaRespuestaIA.replace(/\*\*/g, ''), 180);
+  doc.text(lines.slice(0, 48), 14, 34);
+  doc.save(`FiscoIA_ES_Informe_${new Date().toISOString().slice(0, 10)}.pdf`);
+}
+
+// === ARCHIVOS, PLANTILLA ESPAÑA Y CARGA POR LOTE (50 FACTURAS) ===
+function descargarPlantillaEspana() {
+  if (typeof XLSX === 'undefined') { alert('Librería Excel no disponible.'); return; }
+  const rows = [
+    { Fecha: '15/10/2026', Libro: 'Recibidas', Tipo: 'Factura Completa', Serie: 'F26', Numero: '000412', NIF_CIF: 'B84512903', Emisor_Cliente: 'Suministros Madrid S.L.', Concepto: 'Material informático oficina', Base_Imponible_EUR: 1200, Tipo_IVA_Pct: 21, Cuota_IVA_EUR: 252, Recargo_Eq_EUR: 0, Retencion_IRPF_EUR: 0, Total_EUR: 1452 },
+    { Fecha: '18/10/2026', Libro: 'Emitidas', Tipo: 'Factura Completa', Serie: 'A26', Numero: '000089', NIF_CIF: 'B61290844', Emisor_Cliente: 'Consultora Barcelona S.L.', Concepto: 'Asesoría técnica mensual', Base_Imponible_EUR: 2000, Tipo_IVA_Pct: 21, Cuota_IVA_EUR: 420, Recargo_Eq_EUR: 0, Retencion_IRPF_EUR: 300, Total_EUR: 2120 },
+    { Fecha: '22/10/2026', Libro: 'Recibidas', Tipo: 'Factura Simplificada', Serie: 'T26', Numero: '009912', NIF_CIF: 'A28015865', Emisor_Cliente: 'Estación Servicio Iberia S.A.', Concepto: 'Combustible actividad', Base_Imponible_EUR: 66.12, Tipo_IVA_Pct: 21, Cuota_IVA_EUR: 13.88, Recargo_Eq_EUR: 0, Retencion_IRPF_EUR: 0, Total_EUR: 80 }
+  ];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Facturas_Espana');
+  XLSX.writeFile(wb, 'FiscoIA-ES-Plantilla-Facturas.xlsx');
+}
+
+function handleDragOver(e) { e.preventDefault(); document.getElementById('drop-zone').style.borderColor = 'var(--green)'; }
+function handleDragLeave() { document.getElementById('drop-zone').style.borderColor = 'var(--border)'; }
+function handleDrop(e) { e.preventDefault(); handleDragLeave(); if (e.dataTransfer.files.length) handleFiles({ target: { files: e.dataTransfer.files } }); }
+
+function handleFiles(e) {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  files.forEach((f) => {
+    uploadedFiles.push(f);
+    if (/\.(xlsx|xls|csv)$/i.test(f.name)) leerExcelYActualizarGraficos(f);
+  });
+  document.getElementById('files-section').style.display = 'block';
+  document.getElementById('analysis-section').style.display = 'block';
+  document.getElementById('file-list').innerHTML = uploadedFiles.map((f, i) => `
+    <div class="file-item" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:var(--surface2);margin-bottom:8px;">
+      <div><strong>📄 ${escHtml(f.name)}</strong> <span style="font-size:11.5px;color:var(--text-dim);">(${(f.size / 1024).toFixed(0)} KB)</span></div>
+      <button type="button" onclick="analyzeUploadedFile(${i})" style="background:var(--green);color:#03150E;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">Analizar en Chat →</button>
+    </div>`).join('');
+}
+
+function analyzeUploadedFile(idx) {
+  const f = uploadedFiles[idx];
+  if (!f) return;
+  switchTab('chat');
+  processAttachment(f);
+  document.getElementById('chat-input').value = `Analiza el documento "${f.name}" y dame el desglose fiscal AEAT completo en EUR.`;
+}
+
+function leerExcelYActualizarGraficos(file) {
+  if (typeof XLSX === 'undefined') return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+      datosReales = rows;
+      let sumBase = 0, sumIva = 0, sumIrpf = 0;
+      rows.forEach((r) => {
+        sumBase += parsearNumeroES(r.Base_Imponible_EUR ?? r.Base ?? r['Base Imponible'] ?? 0);
+        sumIva += parsearNumeroES(r.Cuota_IVA_EUR ?? r.IVA ?? r['Cuota IVA'] ?? 0);
+        sumIrpf += parsearNumeroES(r.Retencion_IRPF_EUR ?? r.IRPF ?? r['Retención IRPF'] ?? 0);
+      });
+      document.getElementById('files-section').style.display = 'block';
+      document.getElementById('analysis-section').style.display = 'block';
+      document.getElementById('card-base').textContent = fmtEUR(sumBase);
+      document.getElementById('card-iva').textContent = fmtEUR(sumIva);
+      document.getElementById('card-retenciones').textContent = fmtEUR(sumIrpf);
+      document.getElementById('facturas-count').textContent = String(rows.length);
+    } catch (_) {}
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function exportarMovimientosExcel() {
+  const fuente = fiscoBatchResults.length ? fiscoBatchResults.filter((r) => !r.error) : (datosReales || []);
+  if (!fuente.length) { alert('Primero carga un lote de facturas o sube un Excel/CSV.'); return; }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(fuente), 'Libro_Registro_ES');
+  XLSX.writeFile(wb, `FiscoIA_ES_Movimientos_${new Date().toISOString().slice(0, 10)}.xlsx`);
+}
+
+function exportarMovimientosAEAT() {
+  if (fiscoBatchResults.length) { exportarLotePuente('aeat'); return; }
+  alert('Procesa primero un lote de facturas para exportar el Libro Registro AEAT (.csv).');
+}
+
+function handleBatchDrop(e) {
+  e.preventDefault();
+  document.getElementById('batch-dropzone').style.borderColor = 'var(--border)';
+  if (e.dataTransfer && e.dataTransfer.files.length) agregarArchivosAColaLote(Array.from(e.dataTransfer.files));
+}
+function cargarArchivosLote(e) {
+  const files = Array.from((e.target && e.target.files) || []);
+  if (files.length) agregarArchivosAColaLote(files);
+}
+function agregarArchivosAColaLote(files) {
+  const validos = files.filter((f) => f.size <= 10 * 1024 * 1024).slice(0, 50);
+  fiscoBatchQueue = fiscoBatchQueue.concat(validos);
+  document.getElementById('batch-queue-label').textContent = `📦 ${fiscoBatchQueue.length} factura(s) en cola listas para analizar (máx. 50 por lote)`;
+  document.getElementById('btn-batch-run').disabled = fiscoBatchQueue.length === 0;
+  if (window.FiscoCarpetas) window.FiscoCarpetas.syncSelectoresCliente();
+}
+function detenerLoteFacturas() { fiscoBatchCancel = true; }
+function limpiarLoteFacturas() {
+  fiscoBatchCancel = true;
+  fiscoBatchQueue = [];
+  fiscoBatchResults = [];
+  document.getElementById('batch-files-input').value = '';
+  document.getElementById('batch-queue-label').textContent = 'Arrastra aquí 5, 20 o 50 facturas españolas (PDF / JPG / PNG) para procesarlas en serie';
+  document.getElementById('btn-batch-run').disabled = true;
+  document.getElementById('batch-results-wrap').style.display = 'none';
+  document.getElementById('batch-progress-text').textContent = '';
+  document.getElementById('batch-progress-bar-wrap').style.display = 'none';
+}
+
+function archivoABase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || '').split(',')[1] || '');
+    r.onerror = () => reject(new Error('No se pudo leer el archivo'));
+    r.readAsDataURL(file);
+  });
+}
+
+async function procesarLoteFacturas() {
+  if (!fiscoBatchQueue.length) return;
+  const sesion = obtenerSesionFiscoIA();
+  const email = (sesion && sesion.email || '').trim().toLowerCase();
+  const codigoAcceso = (sesion && sesion.codigoAcceso || USER_API_KEY || localStorage.getItem(CODE_STORAGE_KEY) || '').trim().toUpperCase();
+  if (!email || !codigoAcceso) {
+    alert('Primero inicia sesión con Google y valida tu clave personal de FiscoIA España.');
+    changeKey();
+    return;
+  }
+
+  fiscoBatchCancel = false;
+  const libro = document.getElementById('batch-libro-select')?.value || 'Recibidas';
+  const btnRun = document.getElementById('btn-batch-run');
+  const btnStop = document.getElementById('btn-batch-stop');
+  const progTxt = document.getElementById('batch-progress-text');
+  const barWrap = document.getElementById('batch-progress-bar-wrap');
+  const bar = document.getElementById('batch-progress-bar');
+  const resWrap = document.getElementById('batch-results-wrap');
+
+  btnRun.disabled = true;
+  btnStop.style.display = 'inline-block';
+  barWrap.style.display = 'block';
+  resWrap.style.display = 'block';
+
+  const totalCola = fiscoBatchQueue.length;
+  const systemBatchES = `Eres un extractor contable español experto en facturas AEAT / VeriFactu.
+Devuelve ÚNICAMENTE un JSON válido (sin markdown ni texto extra) con estas claves exactas:
+{"fecha":"DD/MM/YYYY","tipo":"Factura Completa","serie":"F26","numero":"000001","emisor":"Razon Social","nif":"B12345678","concepto":"Descripcion breve","base":0,"tipoIva":21,"iva":0,"recargoEq":0,"irpf":0,"total":0,"observaciones":""}
+Usa números con punto decimal en EUR. Si no aplica IRPF o Recargo de Equivalencia pon 0. Tipos de factura posibles: "Factura Completa", "Factura Simplificada", "Factura Rectificativa", "Intracomunitaria".`;
+
+  for (let idx = 0; idx < totalCola; idx++) {
+    if (fiscoBatchCancel) { progTxt.textContent = `Cola detenida en ${idx} de ${totalCola}.`; break; }
+    const file = fiscoBatchQueue[idx];
+    progTxt.textContent = `Procesando ${idx + 1} de ${totalCola}: ${file.name}...`;
+    bar.style.width = Math.round((idx / totalCola) * 100) + '%';
+
+    try {
+      const b64 = await archivoABase64(file);
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      const mediaBlock = isPdf
+        ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } }
+        : { type: 'image', source: { type: 'base64', media_type: file.type || 'image/jpeg', data: b64 } };
+
+      const resp = await fetch(FISCOIA_ES_PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          codigoAcceso,
+          product: 'FiscoIA-ES',
+          modo: 'chat',
+          payload: {
+            system: systemBatchES,
+            max_tokens: 900,
+            temperature: 0,
+            messages: [{ role: 'user', content: [mediaBlock, { type: 'text', text: 'Extrae los datos fiscales españoles de esta factura en JSON estricto.' }] }]
+          }
+        })
+      });
+      const data = await resp.json();
+
+      if (!resp.ok || data.ok === false) {
+        if (['trial_vencido', 'pago_vencido', 'limite_mensual_alcanzado', 'cuenta_suspendida'].includes(data.motivo)) {
+          progTxt.textContent = `⚠️ Cola pausada: ${data.error || 'Cupo o período finalizado.'}`;
+          aplicarHabilitacion({ ...sesion, acceso: false, motivo: data.motivo, mensaje: data.error });
+          break;
+        }
+        fiscoBatchResults.push({ archivo: file.name, libro, error: data.error || 'Error al analizar', base: 0, tipoIva: 21, iva: 0, recargoEq: 0, irpf: 0, total: 0 });
+      } else {
+        if (data.uso) {
+          const upd = { ...sesion, usadasMesActual: data.uso.usadas, limiteMensual: data.uso.limite, plan: data.uso.plan || sesion.plan, diasRestantes: data.uso.diasRestantes ?? sesion.diasRestantes };
+          localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(upd));
+          actualizarIndicadorCuenta(upd);
+        }
+        const raw = data.texto || (data.content && data.content[0] && data.content[0].text) || '';
+        const m = raw.match(/\{[\s\S]*\}/);
+        if (!m) throw new Error('Respuesta sin JSON legible');
+        const p = JSON.parse(m[0]);
+        const row = {
+          archivo: file.name,
+          libro,
+          fecha: p.fecha || new Date().toLocaleDateString('es-ES'),
+          tipo: p.tipo || 'Factura Completa',
+          serie: String(p.serie || '').trim(),
+          numero: String(p.numero || '').trim(),
+          emisor: p.emisor || file.name,
+          nif: String(p.nif || '').toUpperCase().trim(),
+          concepto: p.concepto || '',
+          base: Number(p.base || 0),
+          tipoIva: Number(p.tipoIva ?? 21),
+          iva: Number(p.iva || 0),
+          recargoEq: Number(p.recargoEq || 0),
+          irpf: Number(p.irpf || 0),
+          total: Number(p.total || 0),
+          observaciones: p.observaciones || '',
+          error: null
+        };
+        fiscoBatchResults.push(row);
+        guardarAnalisisFactura(row);
+        if (window.FiscoCarpetas) window.FiscoCarpetas.autoRegistrarDesdeLote(row);
+      }
+    } catch (err) {
+      fiscoBatchResults.push({ archivo: file.name, libro, error: err.message, base: 0, tipoIva: 21, iva: 0, recargoEq: 0, irpf: 0, total: 0 });
+    }
+
+    renderTablaLote();
+    bar.style.width = Math.round(((idx + 1) / totalCola) * 100) + '%';
+  }
+
+  fiscoBatchQueue = [];
+  document.getElementById('batch-files-input').value = '';
+  btnStop.style.display = 'none';
+  btnRun.disabled = true;
+  if (!fiscoBatchCancel) progTxt.textContent = `✅ Lote finalizado: ${fiscoBatchResults.length} factura(s) procesadas.`;
+  document.getElementById('batch-queue-label').textContent = 'Puedes arrastrar más facturas para sumar al lote o descargar tus exportaciones abajo';
+}
+
+function renderTablaLote() {
+  const tbody = document.getElementById('batch-tbody');
+  const totalsEl = document.getElementById('batch-totals-strip');
+  if (!tbody) return;
+  const sumBase = fiscoBatchResults.reduce((a, r) => a + Number(r.base || 0), 0);
+  const sumIva = fiscoBatchResults.reduce((a, r) => a + Number(r.iva || 0), 0);
+  const sumIrpf = fiscoBatchResults.reduce((a, r) => a + Number(r.irpf || 0), 0);
+  const sumTotal = fiscoBatchResults.reduce((a, r) => a + Number(r.total || 0), 0);
+  if (totalsEl) {
+    totalsEl.innerHTML = `Lote (${fiscoBatchResults.length}): Base <code>${fmtEUR(sumBase)}</code> · IVA <code>${fmtEUR(sumIva)}</code> · IRPF <code>${fmtEUR(sumIrpf)}</code> · Total <code>${fmtEUR(sumTotal)}</code>`;
+  }
+  tbody.innerHTML = fiscoBatchResults.map((r) => {
+    const serNro = (r.serie ? r.serie + '-' : '') + (r.numero || '');
+    return `<tr style="border-top:1px solid var(--border);">
+      <td style="padding:8px 10px;">${escHtml(r.fecha || '—')}</td>
+      <td style="padding:8px 10px;"><strong>${escHtml(r.tipo || '')}</strong><br><span style="font-size:11px;color:var(--text-dim);font-family:var(--mono);">${escHtml(serNro)}</span></td>
+      <td style="padding:8px 10px;">${escHtml(r.emisor || r.archivo)}<br><span style="font-size:11px;color:var(--text-dim);font-family:var(--mono);">${escHtml(r.nif || '')}</span></td>
+      <td style="padding:8px 10px;font-family:var(--mono);">${fmtEUR(r.base)}</td>
+      <td style="padding:8px 10px;font-family:var(--mono);">${fmtEUR(r.iva)} <small style="color:var(--text-dim);">(${r.tipoIva}%)</small></td>
+      <td style="padding:8px 10px;font-family:var(--mono);">${fmtEUR(Number(r.irpf || 0) + Number(r.recargoEq || 0))}</td>
+      <td style="padding:8px 10px;font-family:var(--mono);font-weight:700;">${fmtEUR(r.total)}</td>
+      <td style="padding:8px 10px;">${r.error ? `<span style="color:var(--red);">❌ ${escHtml(r.error)}</span>` : '<span style="color:var(--green);">✓ OK</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportarLoteExcel() {
+  if (!fiscoBatchResults.length || typeof XLSX === 'undefined') return;
+  const rows = fiscoBatchResults.map((r) => ({
+    Fecha: r.fecha || '', Libro: r.libro || 'Recibidas', Tipo: r.tipo || '', Serie: r.serie || '', Numero: r.numero || '',
+    NIF_CIF: r.nif || '', Emisor: r.emisor || '', Concepto: r.concepto || '',
+    Base_Imponible_EUR: Number(r.base || 0), Tipo_IVA_Pct: Number(r.tipoIva ?? 21), Cuota_IVA_EUR: Number(r.iva || 0),
+    Recargo_Eq_EUR: Number(r.recargoEq || 0), Retencion_IRPF_EUR: Number(r.irpf || 0), Total_EUR: Number(r.total || 0),
+    Observaciones: r.observaciones || r.error || '', Archivo: r.archivo || ''
+  }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Lote_Facturas_ES');
+  XLSX.writeFile(wb, `FiscoIA_ES_Lote_${new Date().toISOString().slice(0, 10)}.xlsx`);
+}
+
+function exportarLotePuente(formato) {
+  if (!fiscoBatchResults.length) return;
+  const okRows = fiscoBatchResults.filter((r) => !r.error);
+  const numEs = (v) => Number(v || 0).toFixed(2).replace('.', ',');
+  const hoy = new Date().toISOString().slice(0, 10);
+  let headers, mapRow, nombre;
+
+  if (formato === 'holded') {
+    headers = ['Fecha', 'Número de factura', 'Nombre contacto', 'NIF/CIF', 'Descripción', 'Subtotal', 'IVA %', 'Cuota IVA', 'Retención IRPF', 'Recargo Eq.', 'Total', 'Moneda'];
+    mapRow = (r) => [r.fecha, (r.serie ? r.serie + '-' : '') + (r.numero || 'S/N'), r.emisor, r.nif, r.concepto || r.emisor, numEs(r.base), numEs(r.tipoIva), numEs(r.iva), numEs(r.irpf), numEs(r.recargoEq), numEs(r.total), 'EUR'];
+    nombre = `FiscoIA_ES_Holded_${hoy}.csv`;
+  } else if (formato === 'quipu') {
+    headers = ['Tipo', 'Fecha emisión', 'Número', 'Proveedor/Cliente', 'NIF', 'Concepto', 'Base Imponible', '% IVA', 'Cuota IVA', 'Retención IRPF', 'Total', 'Divisa'];
+    mapRow = (r) => [r.libro === 'Emitidas' ? 'Ingreso' : 'Gasto', r.fecha, (r.serie ? r.serie + '-' : '') + (r.numero || 'S/N'), r.emisor, r.nif, r.concepto || r.emisor, numEs(r.base), numEs(r.tipoIva), numEs(r.iva), numEs(r.irpf), numEs(r.total), 'EUR'];
+    nombre = `FiscoIA_ES_Quipu_${hoy}.csv`;
+  } else if (formato === 'contasol') {
+    headers = ['FECHA', 'FACTURA', 'NIF', 'NOMBRE', 'CONCEPTO', 'BASE_IMP', 'PCT_IVA', 'CUOTA_IVA', 'CUOTA_RE', 'RET_IRPF', 'TOTAL'];
+    mapRow = (r) => [r.fecha, (r.serie ? r.serie + '-' : '') + (r.numero || '1'), r.nif, r.emisor, r.concepto || 'Factura', Number(r.base).toFixed(2), Number(r.tipoIva).toFixed(2), Number(r.iva).toFixed(2), Number(r.recargoEq).toFixed(2), Number(r.irpf).toFixed(2), Number(r.total).toFixed(2)];
+    nombre = `FiscoIA_ES_Contasol_${hoy}.csv`;
+  } else if (formato === 'a3sage') {
+    headers = ['EJERCICIO', 'PERIODO', 'LIBRO', 'FECHA_DOC', 'NUM_FACTURA', 'NIF_TERCERO', 'RAZON_SOCIAL', 'BASE_IMPONIBLE', 'TIPO_IVA', 'CUOTA_IVA', 'CUOTA_RE', 'RETENCION_IRPF', 'TOTAL_FACTURA'];
+    mapRow = (r) => {
+      const m = String(r.fecha || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const ej = m ? m[3] : hoy.slice(0, 4);
+      const q = m ? Math.ceil(Number(m[2]) / 3) + 'T' : '1T';
+      return [ej, q, (r.libro || 'RECIBIDAS').toUpperCase(), r.fecha, (r.serie ? r.serie + '-' : '') + (r.numero || '1'), r.nif, r.emisor, Number(r.base).toFixed(2), Number(r.tipoIva).toFixed(2), Number(r.iva).toFixed(2), Number(r.recargoEq).toFixed(2), Number(r.irpf).toFixed(2), Number(r.total).toFixed(2)];
+    };
+    nombre = `FiscoIA_ES_A3_Sage_${hoy}.csv`;
+  } else {
+    headers = ['Ejercicio', 'Periodo', 'Libro', 'Fecha Expedicion', 'Serie', 'Numero Factura', 'Tipo Factura', 'NIF Contraparte', 'Nombre o Razon Social', 'Clave Operacion', 'Base Imponible', 'Tipo IVA %', 'Cuota IVA', 'Cuota RE', 'Retencion IRPF', 'Total Factura'];
+    mapRow = (r) => {
+      const m = String(r.fecha || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const ej = m ? m[3] : hoy.slice(0, 4);
+      const q = m ? Math.ceil(Number(m[2]) / 3) + 'T' : '1T';
+      const cod = /simplificada/i.test(r.tipo) ? 'F2' : (/rectificativa/i.test(r.tipo) ? 'R1' : 'F1');
+      return [ej, q, r.libro || 'Recibidas', r.fecha, r.serie, r.numero, cod, r.nif, r.emisor, '01', numEs(r.base), numEs(r.tipoIva), numEs(r.iva), numEs(r.recargoEq), numEs(r.irpf), numEs(r.total)];
+    };
+    nombre = `FiscoIA_ES_Libro_Registro_AEAT_${hoy}.csv`;
+  }
+
+  const lines = [headers.join(';')].concat(okRows.map((r) => mapRow(r).map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// === CRUCE AUTOMÁTICO CON LIBRO REGISTRO AEAT / SII / GESTORÍA ===
+function claveFacturaES(nif, serie, nro) {
+  const n = String(nif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const s = String(serie || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const num = String(nro || '').replace(/^0+/, '').replace(/[^A-Z0-9]/gi, '') || '0';
+  return `${n}|${s}|${num}`;
+}
+
+async function procesarLibroRegistroAEAT(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  const out = document.getElementById('aeat-cruce-resumen');
+  out.style.display = 'block';
+  out.innerHTML = '<div style="color:var(--text-dim);font-size:13px;">Leyendo Libro Registro AEAT / CSV...</div>';
+  try {
+    let rawRows = [];
+    if (/\.csv$/i.test(file.name) || file.type === 'text/csv') {
+      const text = await file.text();
+      const sep = (text.split('\n')[0] || '').includes(';') ? ';' : ',';
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const parseLine = (line) => line.split(sep).map((c) => c.replace(/^"|"$/g, '').trim());
+      const hdr = parseLine(lines[0]).map((h) => h.toLowerCase());
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        const obj = {};
+        hdr.forEach((h, j) => { obj[h] = cols[j] ?? ''; });
+        rawRows.push(obj);
+      }
+    } else if (typeof XLSX !== 'undefined') {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+      rawRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }).map((r) => {
+        const low = {};
+        Object.keys(r).forEach((k) => { low[k.toLowerCase().trim()] = r[k]; });
+        return low;
+      });
+    }
+    const pick = (r, keys) => { for (const k of Object.keys(r)) { if (keys.some((pat) => k.includes(pat))) return r[k]; } return ''; };
+
+    fiscoAeatRows = rawRows.map((r) => ({
+      fecha: String(pick(r, ['fecha']) || ''),
+      serie: String(pick(r, ['serie']) || ''),
+      nro: String(pick(r, ['numero', 'número', 'factura', 'num_fact']) || ''),
+      nif: String(pick(r, ['nif', 'cif', 'documento']) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''),
+      emisor: String(pick(r, ['nombre', 'razon', 'razón', 'emisor', 'proveedor', 'contacto']) || ''),
+      base: parsearNumeroES(pick(r, ['base', 'subtotal'])),
+      iva: parsearNumeroES(pick(r, ['cuota iva', 'cuota_iva', 'iva'])),
+      total: parsearNumeroES(pick(r, ['total']))
+    })).filter((r) => r.nif || r.total > 0);
+
+    const mapaAeat = new Map();
+    const dupAeat = [];
+    const porNif = {};
+    fiscoAeatRows.forEach((r) => {
+      const k = claveFacturaES(r.nif, r.serie, r.nro);
+      if (mapaAeat.has(k) && r.nro) dupAeat.push(r);
+      mapaAeat.set(k, r);
+      const nk = r.nif || r.emisor || 'SIN_NIF';
+      porNif[nk] = (porNif[nk] || 0) + r.total;
+    });
+    const superan347 = Object.entries(porNif).filter(([, tot]) => tot >= 3005.06);
+
+    const mapaLote = new Map();
+    fiscoBatchResults.filter((r) => !r.error).forEach((r) => {
+      mapaLote.set(claveFacturaES(r.nif, r.serie, r.numero), r);
+    });
+
+    const coinciden = [], diferencias = [], faltantes = [], sobrantes = [];
+    mapaAeat.forEach((a, k) => {
+      const l = mapaLote.get(k);
+      if (!l) faltantes.push(a);
+      else if (Math.abs(a.total - l.total) > 0.5 || Math.abs(a.iva - l.iva) > 0.5) diferencias.push({ aeat: a, lote: l, diffIva: Math.abs(a.iva - l.iva) });
+      else coinciden.push(a);
+    });
+    mapaLote.forEach((l, k) => { if (!mapaAeat.has(k)) sobrantes.push(l); });
+
+    fiscoUltimoCruce = { totalAeat: fiscoAeatRows.length, totalLote: mapaLote.size, coinciden, diferencias, faltantes, sobrantes, dupAeat, superan347 };
+    const sumIva = fiscoAeatRows.reduce((s, r) => s + r.iva, 0);
+    const sumTot = fiscoAeatRows.reduce((s, r) => s + r.total, 0);
+
+    out.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px;">
+        <div style="padding:10px 12px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);"><div style="font-size:11px;color:var(--text-dim);">AEAT leídas</div><div style="font-size:18px;font-weight:700;">${fiscoAeatRows.length}</div><div style="font-size:11px;color:var(--text-dim);">IVA ${fmtEUR(sumIva)}</div></div>
+        <div style="padding:10px 12px;border-radius:8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);"><div style="font-size:11px;color:var(--green);">✅ Coinciden</div><div style="font-size:18px;font-weight:700;color:var(--green);">${coinciden.length}</div></div>
+        <div style="padding:10px 12px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);"><div style="font-size:11px;color:#D97706;">⚠️ Dif. IVA/Total</div><div style="font-size:18px;font-weight:700;color:#D97706;">${diferencias.length}</div></div>
+        <div style="padding:10px 12px;border-radius:8px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);"><div style="font-size:11px;color:var(--red);">❌ Faltan en lote</div><div style="font-size:18px;font-weight:700;color:var(--red);">${faltantes.length}</div></div>
+        <div style="padding:10px 12px;border-radius:8px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.35);"><div style="font-size:11px;color:#818CF8;">📢 Mod. 347 (&gt;3.005€)</div><div style="font-size:18px;font-weight:700;color:#818CF8;">${superan347.length}</div></div>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-dim);">Total libro: <strong>${fmtEUR(sumTot)}</strong> · Duplicados: <strong>${dupAeat.length}</strong> · No en libro: <strong>${sobrantes.length}</strong>.</div>`;
+    document.getElementById('btn-auditar-cruce-ia').style.display = 'inline-block';
+  } catch (err) {
+    out.innerHTML = `<div style="color:var(--red);font-size:13px;">❌ Error leyendo el archivo: ${escHtml(err.message)}</div>`;
+  }
+}
+
+function auditarCruceConIA() {
+  if (!fiscoUltimoCruce) return;
+  const c = fiscoUltimoCruce;
+  const prompt = `Realiza una auditoría rápida de este cruce contra Libro Registro AEAT / CSV de gestoría en España:
+- Facturas en libro AEAT: ${c.totalAeat}
+- Coincidencias exactas con mi lote: ${c.coinciden.length}
+- Diferencias de IVA/Total: ${c.diferencias.length}
+- Faltantes en mi lote: ${c.faltantes.length}
+- Cargadas en FiscoIA ausentes en libro: ${c.sobrantes.length}
+- Contrapartes que superan 3.005,06 € (Modelo 347): ${c.superan347.length}
+
+Dame: 1) Prioridades de revisión antes de presentar el Modelo 303, 2) Posibles causas habituales (facturas simplificadas sin NIF, rectificativas, recargo de equivalencia), 3) Checklist breve para reclamar las facturas faltantes al cliente.`;
+  sendToChat(prompt);
+}
+
+// === GRÁFICOS (CHART.JS EN EUR) ===
+function initCharts() {
+  if (typeof Chart === 'undefined') return;
+  const labels = currentPeriod === 'trimestral' ? ['1T', '2T', '3T', '4T'] : currentPeriod === 'anual' ? ['2024', '2025', '2026'] : ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const ing = currentPeriod === 'trimestral' ? [18400, 21200, 19800, 24500] : currentPeriod === 'anual' ? [68000, 79500, 83900] : [6200, 5800, 7800, 8100, 7900, 8500];
+  const gas = currentPeriod === 'trimestral' ? [6900, 7400, 7100, 8600] : currentPeriod === 'anual' ? [24500, 28100, 30000] : [2300, 2100, 2700, 2850, 2700, 3050];
+
+  Object.values(charts).forEach((ch) => { try { ch.destroy(); } catch (_) {} });
+  charts = {};
+
+  const c1 = document.getElementById('chart-ingresos');
+  if (c1) charts.ing = new Chart(c1, { type: 'bar', data: { labels, datasets: [{ label: 'Ingresos (€)', data: ing, backgroundColor: '#10B981', borderRadius: 6 }, { label: 'Gastos (€)', data: gas, backgroundColor: '#2563EB', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false } });
+
+  const c2 = document.getElementById('chart-iva');
+  if (c2) charts.iva = new Chart(c2, { type: 'doughnut', data: { labels: ['IVA 21% General', 'IVA 10% Reducido', 'IVA 4% Superreducido'], datasets: [{ data: [76, 18, 6], backgroundColor: ['#10B981', '#2563EB', '#F59E0B'] }] }, options: { responsive: true, maintainAspectRatio: false } });
+
+  const c3 = document.getElementById('chart-impuestos');
+  if (c3) charts.imp = new Chart(c3, { type: 'doughnut', data: { labels: ['IVA (Mod. 303)', 'IRPF (Mod. 130/111)', 'Recargo Eq.'], datasets: [{ data: [62, 31, 7], backgroundColor: ['#2563EB', '#10B981', '#8B5CF6'] }] }, options: { responsive: true, maintainAspectRatio: false } });
+
+  const c4 = document.getElementById('chart-retenciones');
+  if (c4) charts.ret = new Chart(c4, { type: 'line', data: { labels, datasets: [{ label: 'IRPF Mod. 130 / 111 (€)', data: ing.map((v) => Math.round(v * 0.14)), borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.35 }] }, options: { responsive: true, maintainAspectRatio: false } });
+}
+function setChartPeriod(period, btn) {
+  currentPeriod = period;
+  document.querySelectorAll('.chart-btn').forEach((b) => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  initCharts();
+}
+
+// === CALENDARIO FISCAL AEAT ESPAÑA + IVA TRIMESTRAL + SIMULADOR 303/130 ===
+function guardarAnalisisFactura(datos) {
+  if (!datos || !datos.fecha) return;
+  const m = String(datos.fecha).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return;
+  const q = `${m[3]}-Q${Math.ceil(Number(m[2]) / 3)}`;
+  const arr = JSON.parse(localStorage.getItem(ANALISIS_KEY) || '[]');
+  arr.push({ ...datos, trimestre: q, fecha_guardado: new Date().toISOString() });
+  localStorage.setItem(ANALISIS_KEY, JSON.stringify(arr));
+}
+
+function calcularIVAPorTrimestre() {
+  const arr = JSON.parse(localStorage.getItem(ANALISIS_KEY) || '[]');
+  const map = {};
+  arr.forEach((a) => {
+    const k = a.trimestre || 'Sin trimestre';
+    map[k] = (map[k] || 0) + (Number(a.iva) || 0);
+  });
+  return map;
+}
+
+function limpiarAcumuladoIVA() {
+  if (!confirm('¿Limpiar el acumulado de IVA trimestral de esta sesión?')) return;
+  localStorage.removeItem(ANALISIS_KEY);
+  analisisAcumulados = [];
+  renderVencimientos();
+}
+
+function generarCalendarioAEAT() {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const y = hoy.getFullYear();
+  const hitos = [];
+  [y, y + 1].forEach((anio) => {
+    hitos.push(
+      { fecha: new Date(anio, 0, 20), titulo: 'Modelos 111 y 115 (4T)', sub: `Retenciones trabajadores, profesionales y alquileres 4T ${anio - 1} · Domiciliación hasta 15/01`, modelo: '111/115' },
+      { fecha: new Date(anio, 0, 30), titulo: 'Modelos 303, 130, 349 y 390 (4T / Anual)', sub: `Liquidación IVA 4T + Resumen anual IVA 390 + Pago fraccionado IRPF 130 (${anio - 1})`, modelo: '303', trimestreKey: `${anio - 1}-Q4` },
+      { fecha: new Date(anio, 1, 28), titulo: 'Modelo 347 — Operaciones con Terceros', sub: `Declaración anual de clientes/proveedores > 3.005,06 € del ejercicio ${anio - 1}`, modelo: '347' },
+      { fecha: new Date(anio, 3, 20), titulo: 'Modelos 303, 130, 111, 115 y 349 (1T)', sub: `1er Trimestre ${anio} (Ene–Mar) · Domiciliación bancaria hasta el 15/04`, modelo: '303', trimestreKey: `${anio}-Q1` },
+      { fecha: new Date(anio, 5, 30), titulo: 'Modelo 100 — Declaración de la Renta (IRPF)', sub: `Fin campaña Renta ejercicio ${anio - 1} · Domiciliación con resultado a ingresar hasta 25/06`, modelo: '100' },
+      { fecha: new Date(anio, 6, 20), titulo: 'Modelos 303, 130, 111, 115 y 349 (2T)', sub: `2º Trimestre ${anio} (Abr–Jun) · Domiciliación bancaria hasta el 15/07`, modelo: '303', trimestreKey: `${anio}-Q2` },
+      { fecha: new Date(anio, 6, 25), titulo: 'Modelo 200 — Impuesto sobre Sociedades', sub: `Sociedades cuyo ejercicio económico coincide con el año natural (${anio - 1})`, modelo: '200' },
+      { fecha: new Date(anio, 9, 20), titulo: 'Modelos 303, 130, 111, 115 y 349 (3T)', sub: `3er Trimestre ${anio} (Jul–Sep) · Domiciliación bancaria hasta el 15/10`, modelo: '303', trimestreKey: `${anio}-Q3` }
+    );
+  });
+
+  const ivaQ = calcularIVAPorTrimestre();
+  return hitos
+    .map((h) => {
+      const d = new Date(h.fecha);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      const dias = Math.round((d - hoy) / 86400000);
+      const fStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+      const monto = h.trimestreKey && ivaQ[h.trimestreKey] ? fmtEUR(ivaQ[h.trimestreKey]) : 'Según libros';
+      return { ...h, fechaStr: fStr, dias, monto, urgencia: dias <= 10 ? 'red' : dias <= 35 ? 'amber' : 'green' };
+    })
+    .filter((h) => h.dias >= 0 && h.dias <= 185)
+    .sort((a, b) => a.dias - b.dias);
+}
+
+function renderVencimientos() {
+  const lista = generarCalendarioAEAT();
+  const ivaQ = calcularIVAPorTrimestre();
+  const panelIva = document.getElementById('panel-iva-por-mes');
+  if (panelIva) {
+    const entries = Object.entries(ivaQ).sort(([a], [b]) => b.localeCompare(a));
+    panelIva.innerHTML = entries.length
+      ? entries.map(([k, v]) => `<div style="background:var(--surface);border:1px solid var(--green);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:11px;color:var(--text-dim);">${escHtml(k)}</div><div style="font-size:16px;font-weight:700;color:var(--green);margin-top:3px;">${fmtEUR(v)}</div><div style="font-size:10px;color:var(--text-dim);">IVA acumulado</div></div>`).join('')
+      : '<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;color:var(--text-dim);font-size:12px;">Analiza facturas en Chat o Lotes para acumular IVA del Modelo 303 por trimestre</div>';
+  }
+
+  const urg = lista.filter((v) => v.dias <= 10);
+  const prox = lista.filter((v) => v.dias > 10 && v.dias <= 35);
+  const ok = lista.filter((v) => v.dias > 35);
+  const badge = document.getElementById('venc-badge');
+  if (badge) badge.textContent = String(urg.length);
+
+  const fmtBox = (arr) => arr.length
+    ? arr.map((v) => `<div style="margin-bottom:7px;"><strong>${escHtml(v.titulo)}</strong><br><span style="font-size:11.5px;color:var(--text-dim);">${v.fechaStr} (en ${v.dias} días) · ${escHtml(v.monto)}</span></div>`).join('')
+    : '<div style="color:var(--text-dim);">Sin vencimientos en esta franja</div>';
+
+  document.getElementById('venc-urgentes').innerHTML = fmtBox(urg);
+  document.getElementById('venc-proximo').innerHTML = fmtBox(prox);
+  document.getElementById('venc-aldia').innerHTML = fmtBox(ok);
+
+  const listEl = document.getElementById('venc-list');
+  if (listEl) {
+    listEl.innerHTML = lista.map((v) => `
+      <div class="venc-item" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 16px;border-radius:12px;background:var(--surface);margin-bottom:10px;">
+        <div>
+          <div class="venc-title">${escHtml(v.titulo)}</div>
+          <div class="venc-sub">${escHtml(v.sub)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:700;font-size:13px;color:${v.urgencia === 'red' ? 'var(--red)' : v.urgencia === 'amber' ? '#D97706' : 'var(--green)'};">${v.fechaStr} · En ${v.dias} días</div>
+          <div style="font-size:12px;color:var(--text-dim);margin-top:3px;">💶 ${escHtml(v.monto)}</div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function calcularSimuladorEspana() {
+  const ingQ = Number(document.getElementById('sim-ingresos-q')?.value || 0);
+  const gasQ = Number(document.getElementById('sim-gastos-q')?.value || 0);
+  const tipoIva = Number(document.getElementById('sim-tipo-iva')?.value || 21);
+  const irpfPct = Number(document.getElementById('sim-irpf-pct')?.value || 15);
+  const out = document.getElementById('sim-resultado-es');
+  if (!out) return;
+
+  const ivaRep = ingQ * (tipoIva / 100);
+  const ivaSop = gasQ * (tipoIva / 100);
+  const mod303 = ivaRep - ivaSop;
+
+  const rendNetoQ = Math.max(0, ingQ - gasQ);
+  const retIrpfQ = ingQ * (irpfPct / 100);
+  const mod130Bruto = rendNetoQ * 0.20;
+  const mod130 = Math.max(0, mod130Bruto - retIrpfQ);
+
+  const rendNetoAnual = rendNetoQ * 4;
+  const rendMes = rendNetoAnual / 12;
+  // Cuota RETA orientativa por tramos de rendimientos netos (2026)
+  const cuotaRetaMes = rendMes <= 670 ? 200 : rendMes <= 1166 ? 260 : rendMes <= 1700 ? 294 : rendMes <= 2330 ? 350 : rendMes <= 3190 ? 400 : rendMes <= 4050 ? 460 : 590;
+  const convieneSL = rendNetoAnual >= 50000;
+  const isAnualSL = rendNetoAnual * 0.23;
+  const irpfAnualEst = rendNetoAnual <= 20200 ? rendNetoAnual * 0.19 : rendNetoAnual <= 35200 ? rendNetoAnual * 0.24 : rendNetoAnual <= 60000 ? rendNetoAnual * 0.30 : rendNetoAnual * 0.37;
+
+  out.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <strong style="color:${convieneSL ? '#D97706' : 'var(--green)'};font-size:14px;">${convieneSL ? '🟡 Rendimiento neto anual estimado ≥ 50.000 € — Conviene estudiar paso a Sociedad Limitada (S.L.)' : '🟢 Tramo eficiente como Autónomo en Estimación Directa'}</strong>
+      <button type="button" onclick="pedirEstrategiaEspanaIA(${ingQ}, ${gasQ}, ${rendNetoAnual})" style="background:var(--navy);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">🤖 Pedir estrategia fiscal a FiscoIA →</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;color:var(--text);">
+      <div style="background:var(--surface);padding:11px;border-radius:8px;border:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text-dim);">Modelo 303 (IVA Trimestral)</div>
+        <div style="font-size:17px;font-weight:800;color:${mod303 >= 0 ? '#2563EB' : 'var(--green)'};">${fmtEUR(mod303)}</div>
+        <div style="font-size:11px;color:var(--text-dim);">${mod303 >= 0 ? 'A ingresar' : 'A compensar'} (Rep. ${fmtEUR(ivaRep)} - Sop. ${fmtEUR(ivaSop)})</div>
+      </div>
+      <div style="background:var(--surface);padding:11px;border-radius:8px;border:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text-dim);">Modelo 130 (IRPF 20% Trim.)</div>
+        <div style="font-size:17px;font-weight:800;color:#D97706;">${fmtEUR(mod130)}</div>
+        <div style="font-size:11px;color:var(--text-dim);">20% s/ ${fmtEUR(rendNetoQ)} menos ret. ${fmtEUR(retIrpfQ)}</div>
+      </div>
+      <div style="background:var(--surface);padding:11px;border-radius:8px;border:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text-dim);">Cuota Autónomos (RETA est.)</div>
+        <div style="font-size:17px;font-weight:800;color:var(--text);">${fmtEUR(cuotaRetaMes)} / mes</div>
+        <div style="font-size:11px;color:var(--text-dim);">Tramo ingresos reales (~${fmtEUR(rendMes)}/mes)</div>
+      </div>
+      <div style="background:var(--surface);padding:11px;border-radius:8px;border:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text-dim);">Comparativa Anual (Est.)</div>
+        <div style="font-size:13px;font-weight:700;">Autónomo IRPF: ~${fmtEUR(irpfAnualEst)}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--green);">S.L. (IS ~23%): ~${fmtEUR(isAnualSL)}</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--text-dim);margin-top:8px;">* Estimación orientativa. Si más del 70% de tus ingresos profesionales llevan retención IRPF, puedes estar exento de presentar el Modelo 130.</div>`;
+}
+
+function pedirEstrategiaEspanaIA(ingQ, gasQ, anual) {
+  sendToChat(`Tengo un cliente autónomo en España con ingresos trimestrales de ${fmtEUR(ingQ)}, gastos deducibles de ${fmtEUR(gasQ)} y beneficio neto anual estimado de ${fmtEUR(anual)}. Analiza su carga en Modelos 303 y 130, tramo RETA de autónomos y dime si le conviene seguir como autónomo o constituir una Sociedad Limitada (S.L.) con retribución de administrador.`);
+}
+
+// === DIVISAS EUR (BCE) Y TIPOS IMPOSITIVOS ESPAÑA ===
+const TIPOS_ESPANA_DATA = {
+  iva: [
+    { nombre: 'IVA General', tipo: '21%', detalle: 'Servicios profesionales, informática, comercio general, suministros, construcción no residencial.', norma: 'Art. 90 Ley 37/1992 (LIVA)' },
+    { nombre: 'IVA Reducido', tipo: '10%', detalle: 'Hostelería, transporte de viajeros, vivienda nueva, reformas de vivienda (>2 años), alimentos elaborados.', norma: 'Art. 91.Uno LIVA' },
+    { nombre: 'IVA Superreducido', tipo: '4%', detalle: 'Alimentos básicos (pan, leche, huevos, fruta, verdura, aceite oliva), libros, prensa, medicamentos humanos.', norma: 'Art. 91.Dos LIVA' },
+    { nombre: 'Exento / 0% / ISP', tipo: '0%', detalle: 'Formación reglada, sanidad, exportaciones, entregas intracomunitarias (ROI/VIES) e inversión sujeto pasivo.', norma: 'Arts. 20–25 y 84 LIVA' }
+  ],
+  irpf: [
+    { nombre: 'Profesional General', tipo: '15%', detalle: 'Retención obligatoria en facturas de autónomos profesionales a empresas y otros autónomos.', norma: 'Art. 95.1 RIRPF · Mod. 111' },
+    { nombre: 'Nuevos Autónomos', tipo: '7%', detalle: 'Año de inicio de actividad profesional y los 2 ejercicios siguientes (sin actividad previa el año anterior).', norma: 'Art. 95.1 RIRPF' },
+    { nombre: 'Alquileres Locales', tipo: '19%', detalle: 'Retención sobre arrendamiento de inmuebles urbanos (oficinas, locales, naves).', norma: 'Modelo 115 · Mod. 180' },
+    { nombre: 'Módulos / Agrícolas', tipo: '1% – 2%', detalle: '1% determinadas actividades en estimación objetiva (módulos); 2% actividades agrícolas y ganaderas.', norma: 'Art. 95.4–6 RIRPF' }
+  ],
+  recargo: [
+    { nombre: 'RE sobre IVA 21%', tipo: '+5,2%', detalle: 'Comerciantes minoristas autónomos en Régimen Especial de Recargo de Equivalencia (Total 26,2%).', norma: 'Art. 161 LIVA' },
+    { nombre: 'RE sobre IVA 10%', tipo: '+1,4%', detalle: 'Bienes al tipo reducido adquiridos por minoristas en Recargo de Equivalencia (Total 11,4%).', norma: 'Art. 161 LIVA' },
+    { nombre: 'RE sobre IVA 4%', tipo: '+0,5%', detalle: 'Bienes al tipo superreducido (libros, prensa, pan) en Recargo de Equivalencia (Total 4,5%).', norma: 'Art. 161 LIVA' },
+    { nombre: 'RE Tabaco', tipo: '+1,75%', detalle: 'Tipo específico aplicable a labores de tabaco en comercio minorista.', norma: 'Art. 161 LIVA' }
+  ],
+  territorial: [
+    { nombre: 'Canarias (IGIC)', tipo: '7%', detalle: 'Impuesto General Indirecto Canario (0%, 3%, 7% general, 9,5%, 15%). No se aplica IVA peninsular.', norma: 'Agencia Tributaria Canaria · Mod. 420' },
+    { nombre: 'Ceuta y Melilla (IPSI)', tipo: '0,5%–10%', detalle: 'Impuesto sobre la Producción, los Servicios y la Importación en lugar de IVA.', norma: 'Ley 8/1991' },
+    { nombre: 'País Vasco (TicketBAI)', tipo: 'Foral', detalle: 'Haciendas Forales de Álava, Bizkaia (Batuz) y Gipuzkoa con sistema obligatorio TicketBAI.', norma: 'Normativa Foral' },
+    { nombre: 'Navarra (Hacienda Foral)', tipo: 'Foral', detalle: 'Modelos y plazos propios ante Hacienda Foral de Navarra (F69 IVA, etc.).', norma: 'Concierto / Convenio Económico' }
+  ]
+};
+
+function filtrarTiposEspana() {
+  const cat = document.getElementById('tipos-es-filtro')?.value || 'iva';
+  const cont = document.getElementById('tipos-es-tabla');
+  if (!cont) return;
+  const rows = TIPOS_ESPANA_DATA[cat] || TIPOS_ESPANA_DATA.iva;
+  cont.innerHTML = rows.map((r) => `
+    <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13.5px;font-weight:700;color:var(--text);">${escHtml(r.nombre)}</div>
+        <div style="font-family:var(--mono);font-size:18px;font-weight:800;color:var(--green);">${escHtml(r.tipo)}</div>
+      </div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.5;">${escHtml(r.detalle)}</div>
+      <div style="font-size:10.5px;color:var(--text-dim);margin-top:6px;font-style:italic;">${escHtml(r.norma)}</div>
+    </div>`).join('');
+}
+
+async function cargarCotizaciones() {
+  const horaEl = document.getElementById('cotiz-hora');
+  if (horaEl) horaEl.textContent = 'Actualizando tipos de cambio EUR...';
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/EUR');
+    const data = await res.json();
+    if (data && data.rates) cotizacionesEUR = data.rates;
+    if (horaEl) horaEl.textContent = `Actualizado: ${new Date().toLocaleTimeString('es-ES')} (Base 1 EUR · referencia mercado internacional)`;
+  } catch (_) {
+    if (horaEl) horaEl.textContent = 'Mostrando tipos de cambio orientativos (sin conexión a API de divisas)';
+  }
+  const pares = [
+    { cod: 'USD', nom: '🇺🇸 Dólar EE.UU.' },
+    { cod: 'GBP', nom: '🇬🇧 Libra Esterlina' },
+    { cod: 'CHF', nom: '🇨🇭 Franco Suizo' },
+    { cod: 'MXN', nom: '🇲🇽 Peso Mexicano' },
+    { cod: 'BRL', nom: '🇧🇷 Real Brasileño' },
+    { cod: 'CAD', nom: '🇨🇦 Dólar Canadiense' }
+  ];
+  const grid = document.getElementById('cotiz-eur-grid');
+  if (grid) {
+    grid.innerHTML = pares.map((p) => {
+      const rate = Number(cotizacionesEUR[p.cod] || 1);
+      const inv = rate > 0 ? (1 / rate) : 1;
+      return `<div class="cotiz-card" style="background:var(--surface);border-radius:12px;padding:14px;">
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">${p.nom}</div>
+        <div style="font-size:18px;font-weight:800;font-family:var(--mono);color:var(--text);">1 € = ${rate.toLocaleString('es-ES', { maximumFractionDigits: 4 })} ${p.cod}</div>
+        <div style="font-size:11px;color:var(--green);margin-top:4px;">1 ${p.cod} = ${inv.toLocaleString('es-ES', { maximumFractionDigits: 4 })} €</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function convertirDivisaAEUR() {
+  const monto = Number(document.getElementById('conv-monto')?.value || 0);
+  const mon = document.getElementById('conv-moneda')?.value || 'USD';
+  const rate = Number(cotizacionesEUR[mon] || 1);
+  const eur = rate > 0 ? (monto / rate) : monto;
+  const out = document.getElementById('conv-resultado');
+  if (out) {
+    out.innerHTML = `<div style="text-align:center;"><div style="font-size:12px;color:var(--text-dim);">${monto.toLocaleString('es-ES')} ${mon} al tipo 1 € = ${rate.toLocaleString('es-ES', { maximumFractionDigits: 4 })} ${mon}</div><div style="font-size:26px;font-weight:800;color:var(--green);margin-top:4px;">${fmtEUR(eur)}</div><div style="font-size:11px;color:var(--text-dim);margin-top:4px;">Para contabilización oficial en España verifica el tipo de cambio del BCE de la fecha de devengo (Art. 79.Once LIVA).</div></div>`;
+  }
+}
+
+// === CRM DE CLIENTES (ESPAÑA · NIF/CIF) ===
+function obtenerTodosLosClientes() {
+  try { return JSON.parse(localStorage.getItem(CLIENTES_KEY) || '{}') || {}; } catch (_) { return {}; }
+}
+function obtenerCliente(id) { return obtenerTodosLosClientes()[id] || null; }
+function guardarCliente(id, datos) {
+  const map = obtenerTodosLosClientes();
+  const prev = map[id] || {};
+  map[id] = {
+    ...prev,
+    ...datos,
+    id,
+    nif: String(datos.nif || datos.cuit || prev.nif || '').toUpperCase().trim(),
+    cuit: String(datos.nif || datos.cuit || prev.nif || '').toUpperCase().trim(),
+    createdAt: prev.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem(CLIENTES_KEY, JSON.stringify(map));
+  if (window.FiscoCarpetas) window.FiscoCarpetas.syncSelectoresCliente();
+}
+
+function mostrarPanelClientes() {
+  const lista = Object.values(obtenerTodosLosClientes()).sort((a, b) => String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'));
+  const cont = document.getElementById('clientes-contador');
+  if (cont) cont.textContent = `${lista.length} cliente${lista.length === 1 ? '' : 's'} en cartera`;
+  actualizarListaClientes(lista);
+}
+
+function actualizarListaClientes(lista) {
+  const el = document.getElementById('clientes-lista-container');
+  if (!el) return;
+  if (!lista.length) {
+    el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-dim);font-size:14px;">📭 Todavía no tienes clientes registrados.<br><button onclick="mostrarFormularioNuevoCliente()" style="background:none;border:none;color:var(--green);cursor:pointer;text-decoration:underline;margin-top:8px;">Crear el primero</button></div>`;
+    return;
+  }
+  el.innerHTML = lista.map((c) => `
+    <div onclick="seleccionarCliente('${escHtml(c.id)}')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <div style="font-weight:700;font-size:15px;color:var(--text);">${escHtml(c.nombre)}</div>
+        <div style="font-size:12px;color:var(--text-dim);">${c.nif ? 'NIF/CIF ' + escHtml(c.nif) : 'Sin NIF/CIF'} · ${escHtml(c.regimen || 'Autónomo / Pyme')}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-weight:700;color:var(--green);">${fmtEUR(c.montoTotalProcesado || 0)}</div>
+        <div style="font-size:11px;color:var(--text-dim);">${c.totalAnalisis || 0} facturas</div>
+      </div>
+    </div>`).join('');
+}
+
+function filtrarClientes(q) {
+  const low = String(q || '').toLowerCase();
+  const lista = Object.values(obtenerTodosLosClientes()).filter((c) =>
+    String(c.nombre || '').toLowerCase().includes(low) ||
+    String(c.nif || '').toLowerCase().includes(low) ||
+    String(c.email || '').toLowerCase().includes(low)
+  );
+  actualizarListaClientes(lista);
+}
+
+function seleccionarCliente(id) {
+  const c = obtenerCliente(id);
+  if (!c) return;
+  clienteSeleccionadoId = id;
+  document.getElementById('clientes-lista-container').style.display = 'none';
+  document.getElementById('clientes-detalles').style.display = 'block';
+  document.getElementById('detalle-nombre').textContent = c.nombre;
+  document.getElementById('detalle-nif').textContent = 'NIF/CIF: ' + (c.nif || '---');
+  document.getElementById('detalle-email').textContent = c.email || '---';
+  document.getElementById('detalle-telefono').textContent = c.telefono || '---';
+  document.getElementById('detalle-regimen').textContent = c.regimen || 'Autónomo / Pyme';
+  document.getElementById('detalle-domicilio').textContent = c.domicilio || '---';
+
+  const hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]').filter((h) => h.clienteId === id);
+  const tot = hist.reduce((s, h) => s + Number(h.datos && h.datos.total || 0), 0);
+  document.getElementById('detalle-total-analisis').textContent = String(hist.length);
+  document.getElementById('detalle-monto').textContent = fmtEUR(tot);
+  document.getElementById('detalle-hace').textContent = hist.length ? new Date(hist[hist.length - 1].timestamp).toLocaleDateString('es-ES') : 'Nunca';
+  document.getElementById('detalle-analisis').innerHTML = hist.length
+    ? hist.slice(-5).reverse().map((h) => `<div style="padding:8px 10px;background:var(--surface2);border-radius:6px;font-size:12px;display:flex;justify-content:space-between;"><span>${escHtml(h.fechaComprobante || '')} · <strong>${escHtml(h.datos?.emisor || h.archivo)}</strong> (${escHtml(h.trimestre || '')})</span><strong style="color:var(--green);">${fmtEUR(h.datos?.total || 0)}</strong></div>`).join('')
+    : '<div style="padding:8px;background:var(--surface2);border-radius:6px;color:var(--text-dim);font-size:12px;">Sin facturas asociadas todavía</div>';
+}
+
+function cerrarDetallesCliente() {
+  clienteSeleccionadoId = null;
+  document.getElementById('clientes-detalles').style.display = 'none';
+  document.getElementById('clientes-lista-container').style.display = 'grid';
+}
+
+function abrirCarpetaClienteActual() {
+  if (clienteSeleccionadoId && window.FiscoCarpetas) window.FiscoCarpetas.abrirCarpetaCliente(clienteSeleccionadoId, null);
+}
+
+function mostrarFormularioNuevoCliente() {
+  const nombre = prompt('Nombre o Razón Social del cliente (Ej: Reformas Ibérica S.L.):');
+  if (!nombre || !nombre.trim()) return;
+  const nif = prompt('NIF / CIF del cliente (Ej: B84512903 o 45891234Z):') || '';
+  const regimen = prompt('Régimen fiscal (Autónomo Est. Directa / Nuevo Autónomo 7% / Recargo Eq. / Sociedad Limitada S.L.):', 'Autónomo Est. Directa') || 'Autónomo Est. Directa';
+  const email = prompt('Email del cliente (opcional):') || '';
+  const id = 'cli_' + Date.now();
+  guardarCliente(id, { nombre: nombre.trim(), nif: nif.trim().toUpperCase(), regimen: regimen.trim(), email: email.trim(), telefono: '', domicilio: '' });
+  mostrarPanelClientes();
+}
+
+function editarClienteModal() {
+  if (!clienteSeleccionadoId) return;
+  const c = obtenerCliente(clienteSeleccionadoId);
+  if (!c) return;
+  const nombre = prompt('Nombre o Razón Social:', c.nombre) || c.nombre;
+  const nif = prompt('NIF / CIF:', c.nif || '') ?? c.nif;
+  const regimen = prompt('Régimen fiscal:', c.regimen || 'Autónomo Est. Directa') || c.regimen;
+  const email = prompt('Email:', c.email || '') ?? c.email;
+  const telefono = prompt('Teléfono:', c.telefono || '') ?? c.telefono;
+  const domicilio = prompt('Domicilio fiscal:', c.domicilio || '') ?? c.domicilio;
+  guardarCliente(clienteSeleccionadoId, { nombre, nif, regimen, email, telefono, domicilio });
+  seleccionarCliente(clienteSeleccionadoId);
+}
+
+function eliminarClienteConConfirm() {
+  if (!clienteSeleccionadoId) return;
+  if (!confirm('¿Eliminar este cliente de la cartera local?')) return;
+  const map = obtenerTodosLosClientes();
+  delete map[clienteSeleccionadoId];
+  localStorage.setItem(CLIENTES_KEY, JSON.stringify(map));
+  cerrarDetallesCliente();
+  mostrarPanelClientes();
+}
+
+function exportarClienteExcel() {
+  if (!clienteSeleccionadoId || !window.FiscoCarpetas) return;
+  window.FiscoCarpetas.descargarExcelMes(clienteSeleccionadoId, '');
+}
+
+function exportarClientePDF() {
+  if (!clienteSeleccionadoId || !window.jspdf) return;
+  const c = obtenerCliente(clienteSeleccionadoId);
+  const hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]').filter((h) => h.clienteId === clienteSeleccionadoId);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFontSize(16);
+  doc.text(`Informe Fiscal — ${c.nombre}`, 14, 18);
+  doc.setFontSize(10);
+  doc.text(`NIF/CIF: ${c.nif || '-'} · Régimen: ${c.regimen || '-'} · Generado: ${new Date().toLocaleDateString('es-ES')}`, 14, 26);
+  if (doc.autoTable) {
+    doc.autoTable({
+      startY: 34,
+      head: [['Fecha', 'Trim.', 'Factura', 'Emisor / NIF', 'Base €', 'IVA €', 'IRPF €', 'Total €']],
+      body: hist.map((h) => [
+        h.fechaComprobante || '', h.trimestre || '', h.tipo || '', `${h.datos?.emisor || ''} (${h.datos?.nif || '-'})`,
+        Number(h.datos?.base || 0).toFixed(2), Number(h.datos?.iva || 0).toFixed(2), Number(h.datos?.irpf || 0).toFixed(2), Number(h.datos?.total || 0).toFixed(2)
+      ])
+    });
+  }
+  doc.save(`FiscoIA_ES_${c.nombre.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+}
+
+function exportarGestoriaCompleta() {
+  const backup = { version: 'fiscoia-es-v1', exportadoEn: new Date().toISOString(), datos: {} };
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k === USER_STORAGE_KEY || k === CODE_STORAGE_KEY) continue;
+    if (k.toLowerCase().includes('fiscoia_es')) backup.datos[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `FiscoIA_ES_Gestoria_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function importarGestoriaCompleta(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !data.datos) { alert('Formato de respaldo no válido.'); return; }
+    let count = 0;
+    Object.entries(data.datos).forEach(([k, v]) => {
+      if (k === USER_STORAGE_KEY || k === CODE_STORAGE_KEY) return;
+      if (typeof v === 'string') { localStorage.setItem(k, v); count++; }
+    });
+    mostrarPanelClientes();
+    if (window.FiscoCarpetas) window.FiscoCarpetas.render();
+    alert(`✅ Respaldo importado correctamente (${count} bloques restaurados).`);
+  } catch (err) {
+    alert('❌ No se pudo importar el respaldo: ' + err.message);
+  }
+}
+
+// === COBRO EN EUROS (LEMON SQUEEZY / STRIPE VIA N8N) ===
+window.iniciarPagoEUR = async function (ev, triggerBtn) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  const btn = triggerBtn || document.getElementById('eur-pay-link') || document.getElementById('btn-header-pagar-eur');
+  const origHtml = btn ? btn.innerHTML : '';
+  const sesion = obtenerSesionFiscoIA();
+  const email = (sesion && sesion.email ? String(sesion.email).trim().toLowerCase() : '');
+  const nombre = (sesion && sesion.nombre ? String(sesion.nombre).trim() : 'Gestoría España');
+  if (!email) {
+    alert('Primero inicia sesión con Google para vincular tu suscripción en euros a tu cuenta.');
+    changeKey();
+    return false;
+  }
+  if (btn) { btn.style.pointerEvents = 'none'; btn.style.opacity = '0.78'; btn.textContent = '⏳ Preparando checkout EUR...'; }
+  try {
+    const resp = await fetch(FISCOIA_ES_CHECKOUT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, nombre, moneda: 'EUR', plan: 'pro_es_49' })
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok && data && data.ok && data.checkout_url) {
+      if (btn) btn.textContent = '✓ Abriendo pasarela EUR (49 €/mes)...';
+      window.open(data.checkout_url, '_blank', 'noopener');
+      return false;
+    }
+    const msg = (data && data.error) || 'Pasarela automática en EUR lista para activar checkout.';
+    if (confirm(msg + '\n\n¿Quieres abrir soporte directo por WhatsApp para recibir tu enlace de pago en EUR (Lemon Squeezy / Stripe) y factura europea al instante?')) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar FiscoIA España Plan Pro (49 EUR/mes) para mi cuenta ' + email), '_blank', 'noopener');
+    }
+  } catch (_) {
+    if (confirm('No pudimos conectar con la pasarela en este instante.\n\n¿Quieres abrir WhatsApp para recibir tu enlace de pago en EUR al momento?')) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar FiscoIA España (49 EUR/mes) para ' + email), '_blank', 'noopener');
+    }
+  } finally {
+    if (btn) setTimeout(() => { btn.style.pointerEvents = ''; btn.style.opacity = ''; btn.innerHTML = origHtml; }, 1200);
+  }
+  return false;
+};
+
+// === ARRANQUE ===
+(function initApp() {
+  applyTheme(localStorage.getItem('fiscoia_es_theme') || 'light');
+  const sesion = obtenerSesionFiscoIA();
+  if (sesion && sesion.email) {
+    mostrarUsuarioLogueado(sesion);
+    if (sesion.acceso !== false && sesion.codigoAcceso) {
+      document.getElementById('onboarding').style.display = 'none';
+    }
+  }
+  inicializarGoogleLogin();
+  renderVencimientos();
+  calcularSimuladorEspana();
+  filtrarTiposEspana();
+  setTimeout(revalidarUsuario, 800);
+
+  // Retorno tras pago EUR (?pago=aprobado)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const estado = params.get('pago');
+    if (estado === 'aprobado') {
+      setTimeout(() => {
+        alert('✅ ¡Pago en euros confirmado! Tus 30 días y 1.000 consultas IA en FiscoIA España ya están activos.');
+        if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
+        revalidarUsuario();
+      }, 600);
+    }
+  } catch (_) {}
+})();
+</script>
+<script src="./carpetas-clientes.js" defer></script>
+<script src="./bot-widget.js" defer></script>
+<script src="./tracker.js" defer></script>
+</body>
+</html>

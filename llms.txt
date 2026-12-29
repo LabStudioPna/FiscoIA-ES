@@ -1,0 +1,27 @@
+# FiscoIA España — Asistente Fiscal con Inteligencia Artificial para AEAT y VeriFactu
+
+> FiscoIA España (https://labstudiopna.github.io/FiscoIA-ES/) es una plataforma SaaS desarrollada por LABStudio.pna diseñada para gestorías, asesorías fiscales, autónomos y pymes de España.
+
+## Qué hace FiscoIA España
+- **Carga por lote de hasta 50 facturas PDF o fotos juntas (EUR):** extrae automáticamente fecha de expedición, tipo de factura (Completa F1, Simplificada F2, Rectificativa R1, Intracomunitaria), serie y número, NIF/CIF, Base Imponible, IVA (21%, 10%, 4%, 0%), Retención IRPF (15%, 7% nuevos autónomos, 19%), Recargo de Equivalencia (5,2%, 1,4%, 0,5%) y Total en euros.
+- **Carpetas Trimestrales (`Q1–Q4`) y Mensuales (`YYYY-MM`) por Cliente:** acumula facturas sin duplicados por cliente, detecta automáticamente contrapartes que superan los 3.005,06 € del **Modelo 347**, y permite descargar Excel (`.xlsx`) o ZIP consolidado.
+- **Exportación directa al ecosistema contable español:** Excel (`.xlsx`), Libro Registro de Facturas Emitidas y Recibidas **AEAT** (`.csv`), **Holded**, **Quipu**, **Contasol** y **A3 / Sage**.
+- **Verificación local de QR VeriFactu (RD 1007/2023):** lee en el navegador el código QR tributario de la factura y genera enlace directo a la Sede Electrónica de la AEAT.
+- **Herramientas fiscales integradas:** Calendario AEAT (Modelos 303, 130, 111, 115, 349, 390, 347, 100 y 200), Simulador Modelo 303 + Modelo 130 + Cuota RETA + comparativa Autónomo vs. Sociedad Limitada (S.L.), tipos de cambio EUR referencia BCE y tablas oficiales de IVA, IRPF, Recargo de Equivalencia y regímenes especiales (IGIC Canarias, IPSI Ceuta/Melilla, País Vasco TicketBAI, Navarra).
+- **Instalable como App PWA:** funciona en navegador en PC, Mac, Android e iPhone sin descargas de tiendas.
+
+## Privacidad y RGPD
+- **No solicita Certificado Digital FNMT ni Cl@ve.**
+- **Arquitectura cero-logs:** las facturas pasan cifradas por HTTPS mediante un proxy privado hacia Claude Haiku 4.5 sin almacenarse en servidores ni registros de ejecución. Las carpetas Q1–Q4 y cartera viven localmente en el navegador del usuario.
+
+## Precios y Prueba Gratis (EUR)
+- **Prueba gratuita:** 5 días naturales (hasta 50 consultas IA), sin tarjeta de crédito y sin necesidad de API key propia. Acceso en 10 segundos con Google Sign-In.
+- **Plan Gestoría & Autónomo Pro:** 49 €/mes abonados en euros mediante Lemon Squeezy (Merchant of Record con factura europea válida). Incluye 1.000 consultas IA mensuales con motor Anthropic incluido y sin permanencia.
+
+## Enlaces Oficiales
+- Sitio web: https://labstudiopna.github.io/FiscoIA-ES/
+- Escritorio Fiscal IA: https://labstudiopna.github.io/FiscoIA-ES/agente-contador.html
+- Guía completa paso a paso: https://labstudiopna.github.io/FiscoIA-ES/guia-completa.html
+- Términos y privacidad RGPD: https://labstudiopna.github.io/FiscoIA-ES/terminos.html
+- Soporte WhatsApp 24/7: https://wa.me/5493435344597
+- Email: labstudio.pna@gmail.com

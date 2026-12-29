@@ -1,0 +1,15 @@
+(function() {
+  const WEBHOOK_URL = 'https://vps-6064485-x.dattaweb.com/webhook/labstudio-visitas';
+  const trackView = () => {
+    const params = new URLSearchParams({
+      landing: 'FiscoIA-ES',
+      pagina: window.location.href
+    });
+    fetch(`${WEBHOOK_URL}?${params.toString()}`, { method: 'GET' }).catch(() => {});
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', trackView);
+  } else {
+    trackView();
+  }
+})();
