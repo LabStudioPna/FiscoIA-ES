@@ -1,5 +1,5 @@
 /* FiscoIA España PWA Service Worker v1.3 — Privacy-First RGPD (never caches webhooks/APIs/invoices/admin) */
-const CACHE_NAME = 'fiscoia-es-tabs-v4';
+const CACHE_NAME = 'fiscoia-es-mp-v5';
 const STATIC_ASSETS = [
   './',
   './index.html',
