@@ -1,5 +1,5 @@
 /* FiscoIA España PWA Service Worker v1.3 — Privacy-First RGPD (never caches webhooks/APIs/invoices/admin) */
-const CACHE_NAME = 'fiscoia-es-static-v1.3';
+const CACHE_NAME = 'fiscoia-es-static-v1.3-pwa-hardened-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -21,7 +21,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS).catch(() => {}))
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((u) => cache.add(u).catch(() => {}))).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
