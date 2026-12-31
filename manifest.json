@@ -1,7 +1,7 @@
 {
-  "name": "FiscoIA España — Escritorio Fiscal con IA (AEAT · VeriFactu)",
+  "name": "FiscoIA España — Escritorio Fiscal con IA",
   "short_name": "FiscoIA ES",
-  "description": "Procesa lotes de 50 facturas en EUR, valida QR VeriFactu, organiza carpetas Q1–Q4 y exporta a Libro Registro AEAT, Holded, Quipu, Contasol y A3/Sage.",
+  "description": "Procesa lotes de 50 facturas en EUR, valida QR VeriFactu, organiza carpetas Q1-Q4 y exporta a AEAT, Holded y Quipu.",
   "start_url": "./agente-contador.html?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -16,28 +16,16 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
@@ -47,39 +35,21 @@
       "url": "./agente-contador.html",
       "icons": [
         {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "icon-192.png",
+          "sizes": "192x192"
         }
       ]
     },
     {
-      "name": "Guía Completa España",
+      "name": "Guía Completa",
       "short_name": "Guía",
       "url": "./guia-completa.html",
       "icons": [
         {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "icon-192.png",
+          "sizes": "192x192"
         }
       ]
-    }
-  ],
-  "id": "./",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
-  "prefer_related_applications": false,
-  "screenshots": [
-    {
-      "src": "./og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "FiscoIA España — Escritorio"
     }
   ]
 }
