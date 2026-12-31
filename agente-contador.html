@@ -1936,7 +1936,7 @@ function calcularSimuladorEspana() {
   out.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
       <strong style="color:${convieneSL ? '#D97706' : 'var(--green)'};font-size:14px;">${convieneSL ? '🟡 Rendimiento neto anual estimado ≥ 50.000 € — Conviene estudiar paso a Sociedad Limitada (S.L.)' : '🟢 Tramo eficiente como Autónomo en Estimación Directa'}</strong>
-      <button type="button" onclick="pedirEstrategiaEspanaIA(${ingQ}, ${gasQ}, ${rendNetoAnual})" style="background:var(--navy);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">🤖 Pedir estrategia fiscal a FiscoIA →</button>
+      <button type="button" onclick="pedirEstrategiaEspanaIA(${ingQ}, ${gasQ}, ${rendNetoAnual})" style="background:var(--navy);color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="currentColor" fill-opacity="0.28"/></svg>Pedir estrategia fiscal a FiscoIA →</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;color:var(--text);">
       <div style="background:var(--surface);padding:11px;border-radius:8px;border:1px solid var(--border);">
